@@ -1,0 +1,3139 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050407">
+<title>zeynep</title>
+<meta property="og:title" content="✿ zeynep">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050407'/%3E%3Cg transform='translate(16 16)'%3E%3Cg fill='%23800020'%3E%3Cellipse rx='3.3' ry='10'/%3E%3Cellipse rx='3.3' ry='10' transform='rotate(45)'/%3E%3Cellipse rx='3.3' ry='10' transform='rotate(90)'/%3E%3Cellipse rx='3.3' ry='10' transform='rotate(135)'/%3E%3C/g%3E%3Cg fill='%23b3364d' transform='rotate(22.5)'%3E%3Cellipse rx='2.4' ry='6.6'/%3E%3Cellipse rx='2.4' ry='6.6' transform='rotate(45)'/%3E%3Cellipse rx='2.4' ry='6.6' transform='rotate(90)'/%3E%3Cellipse rx='2.4' ry='6.6' transform='rotate(135)'/%3E%3C/g%3E%3Ccircle r='2.6' fill='%234a0a17'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  html, body { margin: 0; height: 100%; background: #050407; overflow: hidden; }
+  body { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+  html.ia body { touch-action: none; cursor: grab; }
+  html.ia body:active { cursor: grabbing; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #fx { mix-blend-mode: screen; pointer-events: none; }
+  #ly { pointer-events: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  #start {
+    position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) max(9vh, env(safe-area-inset-bottom)) env(safe-area-inset-left);
+    box-sizing: border-box; background: #050407;
+    color: #e2c6cc; font: 15px/1.4 Consolas, 'Cascadia Mono', 'SF Mono', Menlo, 'DejaVu Sans Mono', monospace;
+    letter-spacing: .38em; text-transform: lowercase; transition: opacity 1.1s ease;
+  }
+  #start .label { animation: blink 2.6s ease-in-out infinite; text-shadow: 0 0 14px rgba(179, 54, 77, .55); padding-left: .38em; }
+  #start .hint { font-size: 11px; opacity: .45; letter-spacing: .28em; padding-left: .28em; }
+  #start.hide { opacity: 0; pointer-events: none; }
+  #start .dahlia {
+    margin: 0 0 8px; padding: 18px 26px 6px; font: 12px/1.12 Consolas, 'Cascadia Mono', 'SF Mono', Menlo, 'DejaVu Sans Mono', monospace;
+    background: radial-gradient(ellipse 56% 40% at 50% 34%, rgba(128, 0, 32, .16), rgba(58, 8, 18, .05) 55%, transparent 75%);
+    letter-spacing: 0; text-transform: none; white-space: pre; text-align: left;
+    animation: float 4.6s ease-in-out infinite;
+  }
+  #start .o { color: #800020; text-shadow: 0 0 6px rgba(128, 0, 32, .75), 0 0 16px rgba(90, 0, 24, .45); }
+  #start .h { color: #a8324a; text-shadow: 0 0 7px rgba(128, 0, 32, .6), 0 0 18px rgba(80, 0, 22, .3); }
+  #start .s { color: #3a0812; text-shadow: 0 0 6px rgba(58, 8, 18, .6); }
+  #start .c { color: #5a0a1c; text-shadow: 0 0 5px rgba(168, 50, 74, .35); }
+  #start .g { color: #24503a; text-shadow: 0 0 6px rgba(36, 80, 58, .4); }
+  #start .w { color: #2c3a58; opacity: .9; }
+  @keyframes blink { 0%, 100% { opacity: .28; } 50% { opacity: 1; } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  #endbar {
+    position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom));
+    display: flex; align-items: center; gap: 2px; pointer-events: none;
+  }
+  #endbar button {
+    color: #e2c6cc; font: 13px/1 Consolas, 'Cascadia Mono', 'SF Mono', Menlo, monospace; letter-spacing: .2em;
+    padding: 0 12px; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+  }
+  #endbar button.show { opacity: .7; pointer-events: auto; }
+  #notebtn.show { animation: letterCall 2.2s ease-in-out 1.6s 3; }
+  @keyframes letterCall {
+    0%, 100% { opacity: .7; text-shadow: none; }
+    50% { opacity: 1; text-shadow: 0 0 9px rgba(168, 50, 74, .95), 0 0 22px rgba(128, 0, 32, .6); }
+  }
+  @media (prefers-reduced-motion: reduce) { #notebtn.show { animation: none; } }
+  #note {
+    position: fixed; left: 0; right: 0; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 11vh); padding: 0 max(18px, env(safe-area-inset-left));
+    text-align: center; color: #c9a0a8; opacity: 0; pointer-events: none;
+    font: italic clamp(15px, 2.05vh, 19px)/1.4 Georgia, 'Times New Roman', serif; letter-spacing: .045em; text-transform: lowercase;
+    text-shadow: 0 0 10px rgba(110, 0, 28, .9), 0 0 24px rgba(90, 0, 24, .55);
+  }
+  #poem {
+    position: fixed; inset: 0; display: none; align-items: center; justify-content: center; box-sizing: border-box;
+    padding: max(48px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
+    background: rgba(5, 4, 7, .86); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+    color: #d8b4bb; font: italic min(2.15vh, 3.7vw, 19px)/1.55 Georgia, 'Times New Roman', serif; letter-spacing: .02em;
+    opacity: 0; transition: opacity .7s ease; touch-action: manipulation; cursor: default; z-index: 5;
+  }
+  #poem.on { display: flex; }
+  #poem.open { opacity: 1; }
+  #poem .body { text-align: center; text-shadow: 0 0 12px rgba(110, 0, 28, .75); max-width: 34em; }
+  #poem .t { font-size: 1.3em; letter-spacing: .32em; margin: 0 0 1.1em; padding-left: .32em; color: #e3c1c7; }
+  #poem .l { display: block; min-height: 1.55em; opacity: 0; }
+  #poem.open .l { animation: lineIn 1.1s ease forwards; }
+  @keyframes lineIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  #poemx {
+    position: absolute; top: max(10px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right));
+    color: #e2c6cc; font: 26px/1 Georgia, serif; padding: 10px 14px; opacity: .65;
+  }
+  #hint {
+    position: fixed; left: 0; right: 0; bottom: max(62px, calc(env(safe-area-inset-bottom) + 52px)); text-align: center;
+    color: #e2c6cc; font: 12px/1 Consolas, 'Cascadia Mono', 'SF Mono', Menlo, monospace; letter-spacing: .32em;
+    opacity: 0; pointer-events: none; transition: opacity 2.6s ease;
+  }
+  #hint.show { opacity: .3; }
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="c" aria-hidden="true"></canvas>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="ly" aria-hidden="true"></canvas>
+<button id="start" aria-label="başlat">
+<span class="dahlia" aria-hidden="true">      <span class="o">_.-'''-._</span>
+   <span class="o">.-'</span><span class="h"> (  |  ) </span><span class="o">'-.</span>
+ <span class="o">.'</span><span class="h"> (  </span><span class="s">\  |  /</span><span class="h">  ) </span><span class="o">'.</span>
+<span class="o">/</span><span class="h">  -.  </span><span class="s">\ \|/ /</span><span class="h">  .-  </span><span class="o">\</span>
+<span class="o">(</span><span class="h"> --   </span><span class="s">--</span><span class="c">(@)</span><span class="s">--</span><span class="h">   -- </span><span class="o">)</span>
+<span class="o">\</span><span class="h">  -'  </span><span class="s">/ /|\ \</span><span class="h">  '-  </span><span class="o">/</span>
+ <span class="o">'.</span><span class="h"> (  </span><span class="s">/  |  \</span><span class="h">  ) </span><span class="o">.'</span>
+   <span class="o">'-.</span><span class="h"> (  |  ) </span><span class="o">.-'</span>
+      <span class="o">'-.___.-'</span>
+          <span class="g">|</span>
+     <span class="g">.--. |</span>
+      <span class="g">'-.\|</span>
+          <span class="g">|</span>
+ <span class="w">~ ~~  ~-~-~-~  ~~ ~</span></span>
+  <span class="label">tıkla</span>
+  <span class="hint">sesi aç ♪</span>
+</button>
+<div id="hint" aria-hidden="true">sürükle · tıkla</div>
+<div id="note" aria-live="polite"></div>
+<div id="endbar"><button id="notebtn" aria-label="mektubu aç">✉︎ mektup</button><button id="replay">↻ tekrar</button></div>
+<div id="poem" role="dialog" aria-modal="true" aria-label="Solmayan"><button id="poemx" aria-label="kapat">×</button><div class="body"></div></div>
+<audio id="music" src="music.m4a" preload="auto" playsinline></audio>
+<script>
+(() => {
+'use strict';
+const TAU = Math.PI * 2;
+const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, u) => a + (b - a) * u;
+const smoothU = u => u * u * (3 - 2 * u);
+const smooth = (a, b, x) => smoothU(clamp01((x - a) / (b - a)));
+const easeOut = u => 1 - (1 - u) * (1 - u) * (1 - u);
+const easeInOut = u => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+
+function hash(a, b, c) {
+  let h = Math.imul(a | 0, 0x27d4eb2d) ^ Math.imul(b | 0, 0x165667b1) ^ Math.imul((c | 0) + 0x3c6ef372, 0x9e3779b1);
+  h = Math.imul(h ^ (h >>> 15), 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+  h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+}
+
+function mulberry(a) {
+  a = a >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), 1 | t);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function spline(keys) {
+  const n = keys.length;
+  const tan = keys.map((k, i) => {
+    const a = keys[Math.max(0, i - 1)], b = keys[Math.min(n - 1, i + 1)];
+    const dt = b[0] - a[0] || 1;
+    return [(b[1] - a[1]) / dt, (b[2] - a[2]) / dt, (b[3] - a[3]) / dt];
+  });
+  return t => {
+    if (t <= keys[0][0]) return keys[0].slice(1);
+    if (t >= keys[n - 1][0]) return keys[n - 1].slice(1);
+    let i = 0;
+    while (keys[i + 1][0] < t) i++;
+    const a = keys[i], b = keys[i + 1], h = b[0] - a[0], u = (t - a[0]) / h;
+    const u2 = u * u, u3 = u2 * u;
+    const h00 = 2 * u3 - 3 * u2 + 1, h10 = u3 - 2 * u2 + u, h01 = -2 * u3 + 3 * u2, h11 = u3 - u2;
+    return [1, 2, 3].map(j => h00 * a[j] + h10 * h * tan[i][j - 1] + h01 * b[j] + h11 * h * tan[i + 1][j - 1]);
+  };
+}
+
+function sines(seed, n, fMin, fMax) {
+  const r = mulberry(seed * 7919 + 17);
+  const f = [], p = [], a = [];
+  let sum = 0;
+  for (let i = 0; i < n; i++) {
+    f.push(TAU * (fMin + (fMax - fMin) * r()));
+    p.push(TAU * r());
+    const ai = 0.5 + 0.5 * r();
+    a.push(ai);
+    sum += ai;
+  }
+  for (let i = 0; i < n; i++) a[i] /= sum;
+  return t => {
+    let v = 0;
+    for (let i = 0; i < n; i++) v += a[i] * Math.sin(f[i] * t + p[i]);
+    return v;
+  };
+}
+
+const RAMP = " .'`:-~=+<>()[]{}icuneaosxzQ0O#%&8B$@";
+const EXTRA = "|/\\_=·*✦°˙•;,!";
+const BRAILLE_CHARS = Array.from({ length: 256 }, (_, b) => String.fromCharCode(0x2800 + b)).join('');
+const GLYPHS = Array.from(new Set(Array.from(RAMP + EXTRA + BRAILLE_CHARS)));
+const GI = new Map(GLYPHS.map((ch, i) => [ch, i]));
+const gid = ch => (GI.has(ch) ? GI.get(ch) : -1);
+const RL = RAMP.length;
+const rampId = d => gid(RAMP[d <= 0 ? 0 : d >= 1 ? RL - 1 : Math.round(d * (RL - 1))]);
+function makeRamp(str) {
+  const ids = Int16Array.from(Array.from(str), ch => gid(ch));
+  if (ids.some(v => v < 0)) throw new Error(`ramp "${str}" has a glyph outside GLYPHS`);
+  return ids;
+}
+
+const ORIENT = ['-', '\\', '|', '/'];
+function orientGlyph(angle) {
+  let a = angle % Math.PI;
+  if (a < 0) a += Math.PI;
+  return ORIENT[Math.round(a / (Math.PI / 4)) % 4];
+}
+const orientId = angle => gid(orientGlyph(angle));
+
+const BRAILLE0 = gid('\u2800');
+const BRAILLE_BIT = [0x01, 0x08, 0x02, 0x10, 0x04, 0x20, 0x40, 0x80];
+const brailleId = bits => BRAILLE0 + (bits & 255);
+const isBraille = gi => gi >= BRAILLE0 && gi < BRAILLE0 + 256;
+const BRAILLE_LOOK = { dot: 0.74, square: 0.68, roundFrom: 4.5 };
+
+function paintGlyph(ctx, gi, x, y, w, h) {
+  if (!isBraille(gi)) { ctx.fillText(GLYPHS[gi], x + w / 2, y + h * 0.54); return; }
+  const bits = gi - BRAILLE0;
+  if (!bits) return;
+  const px = w / 2, py = h / 4, d = Math.min(px, py);
+  const round = d >= BRAILLE_LOOK.roundFrom;
+  if (round) ctx.beginPath();
+  for (let k = 0; k < 8; k++) {
+    if (!(bits & BRAILLE_BIT[k])) continue;
+    const cx = x + ((k & 1) + 0.5) * px, cy = y + ((k >> 1) + 0.5) * py;
+    if (round) {
+      const r = 0.5 * BRAILLE_LOOK.dot * d;
+      ctx.moveTo(cx + r, cy);
+      ctx.arc(cx, cy, r, 0, 6.283185307179586);
+    } else {
+      const s = Math.max(1, Math.round(BRAILLE_LOOK.square * d));
+      ctx.fillRect(Math.round(cx - s / 2), Math.round(cy - s / 2), s, s);
+    }
+  }
+  if (round) ctx.fill();
+}
+
+function makeGrid(cols, rows) {
+  const N = cols * rows;
+  const g = { cols, rows, N, G: new Int16Array(N), RGB: new Float32Array(N * 3), BG: new Float32Array(N) };
+  g.G.fill(-1);
+  return g;
+}
+
+function gridClear(g) {
+  g.G.fill(-1);
+  g.BG.fill(0);
+}
+
+function gridPut(g, i, gi, r, gr, b) {
+  g.G[i] = gi;
+  g.BG[i] = 0;
+  const o = i * 3;
+  g.RGB[o] = r; g.RGB[o + 1] = gr; g.RGB[o + 2] = b;
+}
+
+function gridAdd(g, i, gi, r, gr, b) {
+  if (g.G[i] >= 0) {
+    const o = i * 3;
+    if (g.RGB[o] + g.RGB[o + 1] + g.RGB[o + 2] >= r + gr + b) return;
+  }
+  gridPut(g, i, gi, r, gr, b);
+}
+
+function eulerMat(yaw, pitch, roll) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const cp = Math.cos(-pitch), sp = Math.sin(-pitch);
+  const cr = Math.cos(roll), sr = Math.sin(roll);
+  const a00 = cr, a01 = -sr, a10 = cp * sr, a11 = cp * cr, a12 = -sp, a20 = sp * sr, a21 = sp * cr, a22 = cp;
+  return new Float32Array([
+    cy * a00 + sy * a20, cy * a01 + sy * a21, sy * a22,
+    a10, a11, a12,
+    -sy * a00 + cy * a20, -sy * a01 + cy * a21, cy * a22,
+  ]);
+}
+
+function mulMV(m, v, out) {
+  const x = v[0], y = v[1], z = v[2];
+  out[0] = m[0] * x + m[1] * y + m[2] * z;
+  out[1] = m[3] * x + m[4] * y + m[5] * z;
+  out[2] = m[6] * x + m[7] * y + m[8] * z;
+  return out;
+}
+
+function makeCamera({ pos, target, fovY, w, h, px = 1, near = 0.05 }) {
+  let fx = target[0] - pos[0], fy = target[1] - pos[1], fz = target[2] - pos[2];
+  const fl = Math.hypot(fx, fy, fz) || 1;
+  fx /= fl; fy /= fl; fz /= fl;
+  let rx = -fz, rz = fx;
+  const rl = Math.hypot(rx, rz) || 1;
+  rx /= rl; rz /= rl;
+  const ux = -rz * fy, uy = rz * fx - rx * fz, uz = rx * fy;
+  const focal = (h / 2) / Math.tan(fovY / 2);
+  return { pos: pos.slice(), f: [fx, fy, fz], r: [rx, 0, rz], u: [ux, uy, uz], focal, w, h, px, near };
+}
+
+function project(cam, p, out) {
+  const dx = p[0] - cam.pos[0], dy = p[1] - cam.pos[1], dz = p[2] - cam.pos[2];
+  const z = dx * cam.f[0] + dy * cam.f[1] + dz * cam.f[2];
+  if (z < cam.near) return false;
+  const x = dx * cam.r[0] + dz * cam.r[2];
+  const y = dx * cam.u[0] + dy * cam.u[1] + dz * cam.u[2];
+  out[0] = cam.w / 2 + (cam.focal * x) / z / cam.px;
+  out[1] = cam.h / 2 - (cam.focal * y) / z;
+  out[2] = z;
+  return true;
+}
+
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function norm(a) {
+  const l = Math.hypot(a[0], a[1], a[2]) || 1;
+  a[0] /= l; a[1] /= l; a[2] /= l;
+  return a;
+}
+
+function unproject(cam, sx, sy, depth) {
+  const x = ((sx - cam.w / 2) * cam.px * depth) / cam.focal;
+  const y = ((cam.h / 2 - sy) * depth) / cam.focal;
+  return [
+    cam.pos[0] + cam.f[0] * depth + cam.r[0] * x + cam.u[0] * y,
+    cam.pos[1] + cam.f[1] * depth + cam.r[1] * x + cam.u[1] * y,
+    cam.pos[2] + cam.f[2] * depth + cam.r[2] * x + cam.u[2] * y,
+  ];
+}
+
+function makeSub(cols, rows, SX, SY) {
+  const w = cols * SX, h = rows * SY, n = w * h;
+  const s = {
+    cols, rows, SX, SY, w, h,
+    z: new Float32Array(n), lum: new Float32Array(n), rgb: new Float32Array(n * 3),
+    id: new Int16Array(n), mark: new Uint8Array(n),
+  };
+  subClear(s);
+  return s;
+}
+
+function subClear(s) {
+  s.z.fill(Infinity);
+  s.id.fill(-1);
+  s.mark.fill(0);
+}
+
+function tri(s, A, B, C, id, mode = 0) {
+  const ax = A[0], ay = A[1], bx = B[0], by = B[1], cx = C[0], cy = C[1];
+  const area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+  if (!(Math.abs(area) > 1e-9)) return;
+  const inv = 1 / area;
+  let x0 = Math.floor(Math.min(ax, bx, cx)), x1 = Math.ceil(Math.max(ax, bx, cx));
+  let y0 = Math.floor(Math.min(ay, by, cy)), y1 = Math.ceil(Math.max(ay, by, cy));
+  if (x0 < 0) x0 = 0; if (y0 < 0) y0 = 0;
+  if (x1 > s.w) x1 = s.w; if (y1 > s.h) y1 = s.h;
+  if (x0 >= x1 || y0 >= y1) return;
+  const { w, z, lum, rgb, mark } = s;
+  const ids = s.id;
+  const dax = -(cy - by) * inv, dbx = -(ay - cy) * inv;
+  const Az = A[2], Bz = B[2], Cz = C[2], dzx = dax * Az + dbx * Bz - (dax + dbx) * Cz;
+  for (let y = y0; y < y1; y++) {
+    const py = y + 0.5, px0 = x0 + 0.5;
+    let wa = ((bx - px0) * (cy - py) - (by - py) * (cx - px0)) * inv;
+    let wb = ((cx - px0) * (ay - py) - (cy - py) * (ax - px0)) * inv;
+    let d = wa * Az + wb * Bz + (1 - wa - wb) * Cz;
+    let i = y * w + x0;
+    for (let x = x0; x < x1; x++, i++, wa += dax, wb += dbx, d += dzx) {
+      const wc = 1 - wa - wb;
+      if (wa < -1e-9 || wb < -1e-9 || wc < -1e-9) continue;
+      if (d >= z[i]) continue;
+      z[i] = d;
+      ids[i] = id;
+      lum[i] = wa * A[3] + wb * B[3] + wc * C[3];
+      const o = i * 3;
+      rgb[o] = wa * A[4] + wb * B[4] + wc * C[4];
+      rgb[o + 1] = wa * A[5] + wb * B[5] + wc * C[5];
+      rgb[o + 2] = wa * A[6] + wb * B[6] + wc * C[6];
+      const m7 = wa * A[7] + wb * B[7] + wc * C[7];
+      if (mode === 1) {
+        const u = wa * A[8] + wb * B[8] + wc * C[8];
+        const k = Math.round(m7);
+        mark[i] = u > 0.965 ? 1 : 0;
+        if (u > 0.14 && u < 0.86 && k >= 1 && k <= 5 && Math.abs(m7 - k) < 0.07) {
+          lum[i] *= 0.72; rgb[o] *= 0.8; rgb[o + 1] *= 0.8; rgb[o + 2] *= 0.85;
+        }
+      } else mark[i] = m7 > 0.5 ? 1 : 0;
+    }
+  }
+}
+
+function seg(s, x0, y0, z0, x1, y1, z1, l, r, g, b, id) {
+  const steps = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * 1.5));
+  const { w, h, z, lum, rgb, mark } = s;
+  for (let k = 0; k <= steps; k++) {
+    const u = k / steps;
+    const x = Math.floor(x0 + (x1 - x0) * u), y = Math.floor(y0 + (y1 - y0) * u);
+    if (x < 0 || y < 0 || x >= w || y >= h) continue;
+    const i = y * w + x, d = z0 + (z1 - z0) * u;
+    if (d >= z[i]) continue;
+    z[i] = d; s.id[i] = id; lum[i] = l; mark[i] = 1;
+    const o = i * 3;
+    rgb[o] = r; rgb[o + 1] = g; rgb[o + 2] = b;
+  }
+}
+
+
+const DOT_ID = gid('.'), TICK_ID = gid("'"), DASH_ID = gid('-'), LOW_ID = gid('_');
+
+function resolve(s, grid, opt = {}) {
+  const { SX, SY, w, cols, rows } = s;
+  const edges = !!opt.edges, dj = opt.depthJump ?? 0.04, zb = s.z, hh = s.h, em = opt.edgeMask || null;
+  const ax = opt.ax || 1, ay = opt.ay || 1;
+  const minCov = opt.minCov ?? 0.15, gamma = opt.gamma ?? 0.85, gain = opt.gain ?? 1, dither = opt.dither ?? 0, bright = opt.bright ?? 1;
+  const ramp = opt.ramp || null, rn1 = ramp ? ramp.length - 1 : 0, rk = opt.rampRGB || 0;
+  const total = SX * SY;
+  const cxm = (SX - 1) / 2, cym = (SY - 1) / 2;
+  const { id, lum, rgb, mark } = s;
+  const G = grid.G, RGB = grid.RGB, BGA = grid.BG || null, bgK = BGA ? opt.bg || 0 : 0, bgM = opt.bgMask || null;
+  const DXT = new Float64Array(SX), DYT = new Float64Array(SY);
+  for (let k = 0; k < SX; k++) DXT[k] = (k - cxm) * ax;
+  for (let j = 0; j < SY; j++) DYT[j] = (j - cym) * ay;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      let n = 0, L = 0, R_ = 0, Gc = 0, B = 0, sx = 0, sy = 0, nb = 0;
+      let m = 0, mx = 0, my = 0, mxx = 0, myy = 0, mxy = 0;
+      const base = r * SY * w + c * SX;
+      for (let j = 0; j < SY; j++) {
+        let i = base + j * w;
+        const dy = DYT[j];
+        for (let k = 0; k < SX; k++, i++) {
+          if (id[i] < 0) continue;
+          n++;
+          if (bgM && bgM[id[i]]) nb++;
+          L += lum[i];
+          const o = i * 3;
+          R_ += rgb[o]; Gc += rgb[o + 1]; B += rgb[o + 2];
+          const dx = DXT[k];
+          sx += dx; sy += dy;
+          let mk = mark[i];
+          if (edges && !mk) {
+            const idi = id[i], zt = zb[i] * dj;
+            const ei = em ? em[idi] : 1;
+            if (c * SX + k + 1 < w) {
+              const jd = id[i + 1];
+              if (jd >= 0 && (jd !== idi ? ei || em[jd] : Math.abs(zb[i + 1] - zb[i]) > zt)) mk = 1;
+            }
+            if (!mk && r * SY + j + 1 < hh) {
+              const jd = id[i + w];
+              if (jd >= 0 && (jd !== idi ? ei || em[jd] : Math.abs(zb[i + w] - zb[i]) > zt)) mk = 1;
+            }
+          }
+          if (mk) { m++; mx += dx; my += dy; mxx += dx * dx; myy += dy * dy; mxy += dx * dy; }
+        }
+      }
+      const gi = grid.cols * r + c;
+      if (gi >= G.length) continue;
+      if (n === 0) { G[gi] = -1; if (BGA) BGA[gi] = 0; continue; }
+      const cov = n / total;
+      L /= n; R_ /= n; Gc /= n; B /= n;
+      let glyph;
+      if (m >= 2 && m >= 0.12 * total) {
+        mx /= m; my /= m;
+        const vxx = mxx / m - mx * mx, vyy = myy / m - my * my, vxy = mxy / m - mx * my;
+        glyph = orientId(0.5 * Math.atan2(2 * vxy, vxx - vyy));
+      } else if (cov < minCov) {
+        if (L * gain < 0.05) { G[gi] = -1; if (BGA) BGA[gi] = 0; continue; }
+        glyph = L > 0.5 ? TICK_ID : DOT_ID;
+      } else if (cov < 0.9) {
+        glyph = orientId(Math.atan2(sy / n, sx / n) + Math.PI / 2);
+        if (glyph === DASH_ID && ((sy > 0 && cov < 0.45) || (sy < 0 && cov > 0.55))) glyph = LOW_ID;
+      } else {
+        const tone = rk ? Math.max(R_, Gc, B) * rk : L * gain;
+        const d = Math.pow(Math.min(1, tone), gamma) + (dither ? (hash(c, r, 5) - 0.5) * 2 * dither : 0);
+        glyph = ramp ? ramp[d <= 0 ? 0 : d >= 1 ? rn1 : Math.round(d * rn1)] : rampId(d);
+      }
+      const k = (0.35 + 0.65 * Math.min(1, cov)) * gain * bright;
+      G[gi] = glyph;
+      if (BGA) BGA[gi] = bgK * (bgM ? Math.min(1, 2 * nb / total) : cov > 0.5 ? 1 : cov * 2) * (m >= 2 && m >= 0.12 * total ? 0.75 : 1);
+      RGB[gi * 3] = R_ * k; RGB[gi * 3 + 1] = Gc * k; RGB[gi * 3 + 2] = B * k;
+    }
+  }
+}
+
+function occlude(s, opt = {}) {
+  const r = opt.radius ?? 2, amt = opt.amount ?? 0.5, dj = opt.depth ?? 0.004, mask = opt.mask || null;
+  const rx = Math.max(1, Math.round(r * (opt.ay || 1) / (opt.ax || 1))), ry = r;
+  const { w, h, id, z, lum, rgb } = s;
+  const norm = 1 / (rx + ry);
+  for (let y = 0; y < h; y++) {
+    let i = y * w;
+    for (let x = 0; x < w; x++, i++) {
+      const me = id[i];
+      if (me < 0 || (mask && !mask[me])) continue;
+      const zt = z[i] * (1 - dj);
+      let occ = 0;
+      for (let d = 1; d <= rx; d++) {
+        const wg = 1 - (d - 1) / rx;
+        if (x + d < w) { const q = id[i + d]; if (q >= 0 && q !== me && z[i + d] < zt) occ += wg; }
+        if (x >= d) { const q = id[i - d]; if (q >= 0 && q !== me && z[i - d] < zt) occ += wg; }
+      }
+      for (let d = 1; d <= ry; d++) {
+        const wg = 1 - (d - 1) / ry, o = d * w;
+        if (y + d < h) { const q = id[i + o]; if (q >= 0 && q !== me && z[i + o] < zt) occ += wg; }
+        if (y >= d) { const q = id[i - o]; if (q >= 0 && q !== me && z[i - o] < zt) occ += wg; }
+      }
+      if (occ > 0) {
+        const k = 1 - amt * Math.min(1, occ * norm * 1.6);
+        lum[i] *= k; rgb[i * 3] *= k; rgb[i * 3 + 1] *= k; rgb[i * 3 + 2] *= k;
+      }
+    }
+  }
+}
+
+
+const DOT_GROUP = new Int16Array(32768);
+const DOT_FLAGS = new Uint8Array(32768);
+const DOT_BG = new Float32Array(32768);
+const DOT_PART = 1, DOT_FX = 2, DOT_TOP = 4;
+const DOT_STATS = { cells: 0, dots: 0 };
+
+const DT_BAYER = Float32Array.from([0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], v => (v + 0.5) / 16);
+const DT_G = new Int32Array(8), DT_F = new Uint8Array(8), DT_Z = new Float64Array(8), DT_I = new Int32Array(8), DT_ON = new Uint8Array(8), DT_DG = new Int32Array(8);
+
+const dtGroup = id => DOT_GROUP[id] || id;
+
+function resolveDots(s, grid, opt = {}) {
+  const { SX, SY, w, h, cols, rows, id, z, lum, rgb, mark } = s;
+  const dj = 1 - (opt.depthGap ?? 0.012), dp = opt.partGap ?? 0.004, floor = opt.floor ?? 0.15, gain = opt.gain ?? 1, bgK = opt.bg ?? 1;
+  const G = grid.G, RGB = grid.RGB, BGA = grid.BG;
+  const gcols = grid.cols;
+  let nCells = 0, nDots = 0;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const gi = r * gcols + c;
+      if (gi >= G.length) continue;
+      let n = 0;
+      for (let k = 0; k < 8; k++) {
+        const row = k >> 1, col = k & 1;
+        const yy = r * SY + ((row * SY) >> 2), xx = c * SX + ((col * SX) >> 1);
+        const i = yy * w + xx, me = id[i];
+        if (me < 0) continue;
+        let off = false;
+        const fm = DOT_FLAGS[me];
+        if (!(fm & DOT_FX)) {
+          const zi = z[i], gm = dtGroup(me);
+          for (let e = 0; e < 4 && !off; e++) {
+            let q;
+            if (e === 0) { if (xx + 1 >= w) continue; q = i + 1; }
+            else if (e === 1) { if (xx === 0) continue; q = i - 1; }
+            else if (e === 2) { if (yy + 1 >= h) continue; q = i + w; }
+            else { if (yy === 0) continue; q = i - w; }
+            const qi = id[q];
+            if (qi < 0 || qi === me || (DOT_FLAGS[qi] & DOT_FX)) continue;
+            const zq = z[q];
+            if (dtGroup(qi) !== gm) { if (zq < zi * dj) off = true; }
+            else if (fm & DOT_PART) { if (zq < zi * (1 - dp) || (qi > me && Math.abs(zq - zi) <= zi * dp)) off = true; }
+          }
+        }
+        const dx = c * 2 + col, dy = r * 4 + row;
+        DT_ON[n] = !off && (mark[i] || lum[i] + floor > DT_BAYER[((dy & 3) << 2) | (dx & 3)]) ? 1 : 0;
+        DT_I[n] = i; DT_DG[n] = dtGroup(me); DT_Z[n] = z[i]; DT_F[n] = fm;
+        DT_G[n] = k;
+        n++;
+      }
+      if (n === 0) { G[gi] = -1; if (BGA) BGA[gi] = 0; continue; }
+      let best = -1, bestScore = -1, bestZ = Infinity;
+      for (let a = 0; a < n; a++) {
+        const g = DT_DG[a];
+        let seen = false;
+        for (let b = 0; b < a; b++) if (DT_DG[b] === g) { seen = true; break; }
+        if (seen) continue;
+        let lit = 0, cov = 0, zmin = Infinity, top = 0;
+        for (let b = a; b < n; b++) if (DT_DG[b] === g) { cov++; lit += DT_ON[b]; top |= DT_F[b] & DOT_TOP; if (DT_Z[b] < zmin) zmin = DT_Z[b]; }
+        const score = lit * 16 + cov + (top && lit ? 1000 : 0);
+        if (score > bestScore || (score === bestScore && zmin < bestZ)) { best = g; bestScore = score; bestZ = zmin; }
+      }
+      let bits = 0, nr = 0, R_ = 0, Gc = 0, B = 0, nc = 0, cr = 0, cg = 0, cb = 0, bgs = 0;
+      for (let a = 0; a < n; a++) {
+        if (DT_DG[a] !== best) continue;
+        const i = DT_I[a], o = i * 3;
+        nc++; cr += rgb[o]; cg += rgb[o + 1]; cb += rgb[o + 2]; bgs += DOT_BG[id[i]];
+        if (!DT_ON[a]) continue;
+        bits |= BRAILLE_BIT[DT_G[a]];
+        nr++; R_ += rgb[o]; Gc += rgb[o + 1]; B += rgb[o + 2];
+      }
+      const back = bgK * bgs / 8;
+      if (!bits && back < 0.004) { G[gi] = -1; if (BGA) BGA[gi] = 0; continue; }
+      const o = gi * 3;
+      if (nr) { RGB[o] = R_ / nr * gain; RGB[o + 1] = Gc / nr * gain; RGB[o + 2] = B / nr * gain; }
+      else { RGB[o] = cr / nc * gain; RGB[o + 1] = cg / nc * gain; RGB[o + 2] = cb / nc * gain; }
+      G[gi] = bits ? brailleId(bits) : BRAILLE0;
+      if (BGA) BGA[gi] = back;
+      nCells++; nDots += nr;
+    }
+  }
+  DOT_STATS.cells = nCells; DOT_STATS.dots = nDots;
+}
+
+function dotProject(cam, x, y, zz, out, o = 0) {
+  const P = cam.pos, f = cam.f, r = cam.r, u = cam.u;
+  const dx = x - P[0], dy = y - P[1], dz = zz - P[2];
+  const d = dx * f[0] + dy * f[1] + dz * f[2];
+  if (d < cam.near) return false;
+  out[o] = cam.w / 2 + (cam.focal * (dx * r[0] + dz * r[2])) / d / cam.px;
+  out[o + 1] = cam.h / 2 - (cam.focal * (dx * u[0] + dy * u[1] + dz * u[2])) / d;
+  out[o + 2] = d;
+  return true;
+}
+
+function makeMesh(maxV) {
+  return { max: maxV, P: new Float64Array(maxV * 3), N: new Float64Array(maxV * 3), C: new Float64Array(maxV * 3), L: new Float64Array(maxV), K: new Float64Array(maxV), S: new Float64Array(maxV * 3), ok: new Uint8Array(maxV) };
+}
+
+function meshNormals(M, nu, nv) {
+  const P = M.P, N = M.N, W = nv + 1;
+  for (let k = 0; k <= nu; k++) {
+    const k0 = k > 0 ? k - 1 : k, k1 = k < nu ? k + 1 : k;
+    for (let j = 0; j <= nv; j++) {
+      const j0 = j > 0 ? j - 1 : j, j1 = j < nv ? j + 1 : j;
+      const a = (k1 * W + j) * 3, b = (k0 * W + j) * 3, c = (k * W + j1) * 3, d = (k * W + j0) * 3;
+      const ux = P[a] - P[b], uy = P[a + 1] - P[b + 1], uz = P[a + 2] - P[b + 2];
+      const vx = P[c] - P[d], vy = P[c + 1] - P[d + 1], vz = P[c + 2] - P[d + 2];
+      let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+      const l = Math.hypot(nx, ny, nz) || 1;
+      const q = (k * W + j) * 3;
+      N[q] = nx / l; N[q + 1] = ny / l; N[q + 2] = nz / l;
+    }
+  }
+}
+
+const DT_V = [new Float64Array(9), new Float64Array(9), new Float64Array(9), new Float64Array(9)];
+function dtVert(M, q, out) {
+  const S = M.S, C = M.C;
+  out[0] = S[q * 3]; out[1] = S[q * 3 + 1]; out[2] = S[q * 3 + 2];
+  out[3] = M.L[q]; out[4] = C[q * 3]; out[5] = C[q * 3 + 1]; out[6] = C[q * 3 + 2]; out[7] = M.K[q]; out[8] = 0;
+}
+
+function drawMesh(sub, cam, M, nu, nv, id) {
+  const n = (nu + 1) * (nv + 1), P = M.P, S = M.S, ok = M.ok;
+  let vis = 0;
+  for (let q = 0; q < n; q++) {
+    ok[q] = dotProject(cam, P[q * 3], P[q * 3 + 1], P[q * 3 + 2], S, q * 3) ? 1 : 0;
+    vis += ok[q];
+  }
+  if (!vis) return 0;
+  const W = nv + 1, [A, B, C, D] = DT_V;
+  for (let k = 0; k < nu; k++) {
+    for (let j = 0; j < nv; j++) {
+      const a = k * W + j, b = a + 1, c = a + W, d = c + 1;
+      if (!(ok[a] && ok[b] && ok[c] && ok[d])) continue;
+      dtVert(M, a, A); dtVert(M, b, B); dtVert(M, c, C); dtVert(M, d, D);
+      tri(sub, A, C, B, id, 0);
+      tri(sub, B, C, D, id, 0);
+    }
+  }
+  return vis;
+}
+
+function dotPut(s, x, y, zz, l, r, g, b, id, solid) {
+  const xi = Math.floor(x), yi = Math.floor(y);
+  if (xi < 0 || yi < 0 || xi >= s.w || yi >= s.h) return false;
+  const i = yi * s.w + xi;
+  if (zz >= s.z[i]) return false;
+  s.z[i] = zz; s.id[i] = id; s.lum[i] = l; s.mark[i] = solid ? 1 : 0;
+  const o = i * 3;
+  s.rgb[o] = r; s.rgb[o + 1] = g; s.rgb[o + 2] = b;
+  return true;
+}
+
+function dotDark(s, x, y, zz, id, slack = 0.02) {
+  const xi = Math.floor(x), yi = Math.floor(y);
+  if (xi < 0 || yi < 0 || xi >= s.w || yi >= s.h) return;
+  const i = yi * s.w + xi;
+  if (s.id[i] !== id || s.z[i] < zz * (1 - slack)) return;
+  s.lum[i] = 0; s.mark[i] = 0;
+}
+
+function dotLine(s, x0, y0, z0, x1, y1, z1, l, r, g, b, id, solid, thick = 1) {
+  const dx = x1 - x0, dy = y1 - y0, len = Math.max(Math.abs(dx), Math.abs(dy));
+  const steps = Math.max(1, Math.ceil(len * 1.4));
+  const ll = Math.hypot(dx, dy) || 1, nx = -dy / ll, ny = dx / ll;
+  const half = (thick - 1) / 2;
+  for (let k = 0; k <= steps; k++) {
+    const u = k / steps, x = x0 + dx * u, y = y0 + dy * u, zz = z0 + (z1 - z0) * u;
+    if (half <= 0) { dotPut(s, x, y, zz, l, r, g, b, id, solid); continue; }
+    for (let o = -half; o <= half + 1e-9; o += 0.75) dotPut(s, x + nx * o, y + ny * o, zz, l, r, g, b, id, solid);
+  }
+}
+
+const CLIP_OFFSET = 160.115;
+const BAR = 2.105263;
+const BEAT = 0.526316;
+const DOWNBEAT = 0;
+const T = {wake: 0, fadeIn: 0.4, firstDrop: 1.315, rise: 4.211, leaf1: 6.316, leaf2: 8.421, riseEnd: 10.526, swell: 10.526, orbitFrom: 10.526, hush: 12.632, slowDrop: 14.737, pickup: 16.316, bloom: 16.842, layerStep: 0.263, bloomEnd: 21.053, centerOpen: 25.263, topView: 29.474, nameFrom: 33.684, lift: 37.895, petalFall: 37.895, fadeFrom: 40, noteFrom: 40, hint: 42.105, end: 44.21};
+const NOTE = '';
+const PHRASES = [0,8.421,16.842,25.263,33.684,42.105];
+const HITS = [[1.315,0.505],[1.842,0.496],[2.105,0.455],[3.421,0.489],[3.684,0.473],[4.079,0.471],[4.736,0.452],[5.263,0.504],[6.315,0.496],[7.631,0.465],[7.894,0.57],[8.157,0.483],[9.473,0.524],[9.736,0.52],[10.263,0.598],[11.973,0.555],[12.236,0.575],[12.5,0.627],[16.973,0.611],[17.894,0.798],[18.947,0.829],[19.21,0.553],[19.473,0.496],[19.736,0.704],[20,0.748],[20.789,0.762],[21.184,0.724],[21.579,0.516],[22.105,0.751],[23.157,0.864],[23.421,0.531],[23.684,0.494],[24.21,0.806],[24.736,0.765],[25,0.794],[25.263,0.767],[25.526,0.477],[25.789,0.525],[26.315,0.727],[27.105,0.459],[27.5,0.688],[27.894,0.516],[28.157,0.595],[28.421,0.739],[29.21,0.779],[29.473,0.775],[29.736,0.611],[30,0.662],[30.526,0.818],[31.71,0.692],[32.631,0.813],[32.894,0.473],[33.157,0.697],[33.421,0.739],[33.815,0.576],[34.21,0.598],[34.473,0.475],[34.736,0.792],[35.526,0.496],[35.789,0.729],[36.052,0.496],[36.315,0.533],[36.579,0.796],[36.842,0.736],[37.631,0.778],[37.894,0.996],[38.157,0.642],[38.421,0.531],[38.684,0.69],[38.947,0.84],[39.21,0.632],[39.473,0.507],[39.736,0.773],[40,0.826],[40.131,0.93],[40.394,0.829],[41.052,0.8],[41.447,0.731],[41.71,0.507],[41.842,0.663],[42.105,0.653],[42.894,0.556],[43.157,0.747]];
+const HIT_T = HITS.map(h => h[0]);
+const BIG_T = [17.894,18.947,20.789,22.105,23.157,24.21,24.736,25,25.263,29.21,29.473,30.526,32.631,34.736,36.579,37.631,37.894,38.947,39.736,40,40.131,40.394,41.052];
+const KICK_T = [16.842,18.947,20.789,21.053,23.158,25,25.263,27.368,29.21,29.474,31.579,33.421,33.684,35.789,37.631,37.895,39.736,40,41.842,42.105];
+const SNARE_T = [17.895,20,22.106,24.211,26.316,28.421,30.527,32.632,34.737,36.842,38.948,41.053,43.158];
+
+function hitIndex(t, hits) {
+  let lo = 0, hi = hits.length;
+  while (lo < hi) {
+    const m = (lo + hi) >> 1;
+    if (hits[m] <= t) lo = m + 1; else hi = m;
+  }
+  return lo;
+}
+
+function impulse(t, hits, decay) {
+  const k = hitIndex(t, hits);
+  if (k === 0) return 0;
+  return Math.exp(-(t - hits[k - 1]) / decay);
+}
+
+const barAt = t => (t - DOWNBEAT) / BAR;
+function beatPhase(t) {
+  const b = (t - DOWNBEAT) / BEAT;
+  return b - Math.floor(b);
+}
+const phraseAt = t => (t - DOWNBEAT) / (4 * BAR);
+
+function env(t, a, b, rise, fall) {
+  const ri = rise ?? Math.min(0.5, (b - a) / 4), fa = fall ?? ri;
+  const up = ri > 0 ? Math.min(1, Math.max(0, (t - a) / ri)) : (t >= a ? 1 : 0);
+  const dn = fa > 0 ? Math.min(1, Math.max(0, (b - t) / fa)) : (t <= b ? 1 : 0);
+  const u = Math.min(up, dn);
+  return u * u * (3 - 2 * u);
+}
+
+
+const LIGHT = (() => { const v = [-0.45, 0.75, 0.5], l = Math.hypot(...v); return v.map(x => x / l); })();
+const SPARK = ['.', '·', '+', '*', '✦'].map(gid);
+
+function drawSparks(grid, view, cam, parts, tint = [0.8, 0.92, 1]) {
+  const o = [0, 0, 0];
+  for (const p of parts) {
+    if (!project(cam, [p.x, p.y, p.z], o)) continue;
+    const c = Math.floor(o[0] / view.SX), r = Math.floor(o[1] / view.SY);
+    if (c < 0 || r < 0 || c >= grid.cols || r >= grid.rows) continue;
+    const a = clamp01(p.a * (0.6 + 0.6 * p.s));
+    const gi = SPARK[Math.min(4, Math.floor(a * 4.6))];
+    gridAdd(grid, r * grid.cols + c, gi, tint[0] * a, tint[1] * a, tint[2] * a);
+  }
+}
+
+function trail(path, t, seed, opt = {}) {
+  const rate = opt.rate ?? 30, life = opt.life ?? 1.6, from = opt.from ?? -Infinity, to = opt.to ?? Infinity;
+  const spread = opt.spread ?? 0.06, fall = opt.fall ?? 0.14;
+  const out = [];
+  const k0 = Math.ceil((t - life) * rate), k1 = Math.floor(t * rate);
+  for (let k = k0; k <= k1; k++) {
+    const tb = k / rate;
+    if (tb < from || tb > to) continue;
+    const age = t - tb;
+    if (age < 0 || age > life) continue;
+    const h1 = hash(k, seed, 1), h2 = hash(k, seed, 2), h3 = hash(k, seed, 3), h4 = hash(k, seed, 4);
+    const p = path(tb);
+    const vx = (h1 - 0.5) * 0.12, vy = -fall * (0.5 + h2), vz = (h3 - 0.5) * 0.12;
+    const tw = Math.sin(age * 9 + h4 * 6.283);
+    const a = Math.pow(1 - age / life, 1.4) * (0.55 + 0.45 * tw * tw);
+    out.push({
+      k,
+      x: p[0] + (h1 - 0.5) * spread + vx * age,
+      y: p[1] + (h2 - 0.5) * spread + vy * age,
+      z: p[2] + (h3 - 0.5) * spread + vz * age,
+      a,
+      s: h4,
+    });
+  }
+  return out;
+}
+
+
+const CAM_DEG = Math.PI / 180;
+const PITCH_MIN = -5 * CAM_DEG;
+const PITCH_MAX = 70 * CAM_DEG;
+const CAM_MIN_Y = -1.5;
+const CAM_FOV_P = 0.98, CAM_FOV_L = 0.64, CAM_SAFE = 1.14;
+
+const CAM_KEYS = [
+  { t: 0, yaw: -7, pitch: 4.5, w: 0.44, h: 0.9, ty: 0.92, tz: 0.05, sink: 0.6, refl: 0 },
+  { t: T.rise, yaw: -5, pitch: 5, w: 0.46, h: 0.92, ty: 0.92, tz: 0.05, sink: 0.6, refl: 0 },
+  { t: T.leaf2, yaw: 1, pitch: 6, w: 0.55, h: 1.0, ty: 0.95, tz: 0, sink: 0.55, refl: 0 },
+  { t: T.hush, yaw: 4.5, pitch: 6.5, w: 0.55, h: 1.0, ty: 0.97, tz: 0, sink: 0.55, refl: 0 },
+  { t: T.pickup, yaw: 5, pitch: 6.5, w: 0.535, h: 0.98, ty: 0.98, tz: 0, sink: 0.55, refl: 0 },
+  { t: T.bloom, yaw: 5, pitch: 6.5, w: 0.535, h: 0.98, ty: 0.98, tz: 0, sink: 0.55, refl: 0 },
+  { t: T.bloom + 0.6 * BAR, yaw: 2, pitch: 7, w: 0.57, h: 1.02, ty: 0.95, tz: 0, sink: 0.55, refl: 0, ease: 'out' },
+  { t: T.centerOpen, yaw: -7, pitch: 8, w: 0.57, h: 1.02, ty: 0.95, tz: 0, sink: 0.55, refl: 0 },
+  { t: T.topView, yaw: 8, pitch: 8.5, w: 0.575, h: 1.03, ty: 0.95, tz: 0, sink: 0.55, refl: 0 },
+  { t: T.nameFrom, yaw: 2, pitch: 6, w: 0.63, h: 1.315, ty: 0.565, tz: 0, sink: 1, refl: 0 },
+  { t: T.lift, yaw: 0, pitch: 6, w: 0.63, h: 1.315, ty: 0.565, tz: 0, sink: 1, refl: 0 },
+  { t: T.fadeFrom, yaw: -1, pitch: 6.5, w: 0.645, h: 1.33, ty: 0.565, tz: 0, sink: 1, refl: 0 },
+  { t: T.end, yaw: -2, pitch: 7, w: 0.67, h: 1.36, ty: 0.565, tz: 0, sink: 1, refl: 0 },
+];
+const CAM_FIELDS = ['yaw', 'pitch', 'w', 'h', 'ty', 'tz', 'sink', 'refl'];
+const CAM_EASE = { out: easeOut, inout: easeInOut };
+
+function camTangents(ts, vs, keys) {
+  const n = ts.length, d = [], m = new Array(n).fill(0);
+  for (let i = 0; i < n - 1; i++) d.push((vs[i + 1] - vs[i]) / (ts[i + 1] - ts[i]));
+  for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+  for (let i = 0; i < n - 1; i++) {
+    if (d[i] === 0) { m[i] = 0; m[i + 1] = 0; continue; }
+    const a = m[i] / d[i], b = m[i + 1] / d[i], s = a * a + b * b;
+    if (s > 9) { const k = 3 / Math.sqrt(s); m[i] = k * a * d[i]; m[i + 1] = k * b * d[i]; }
+  }
+  for (let i = 1; i < n; i++) if (keys[i].ease) m[i] = 0;
+  return m;
+}
+
+function camTrack(keys, fields) {
+  const ts = keys.map(k => k.t);
+  for (let i = 1; i < ts.length; i++) if (!(ts[i] > ts[i - 1])) throw new Error(`camera keys out of order at ${i}`);
+  const tans = fields.map(f => camTangents(ts, keys.map(k => k[f]), keys));
+  const n = keys.length, out = {};
+  return t => {
+    let i = 0;
+    if (t <= ts[0]) i = -1;
+    else if (t >= ts[n - 1]) i = -2;
+    else while (ts[i + 1] < t) i++;
+    for (let f = 0; f < fields.length; f++) {
+      const name = fields[f];
+      if (i === -1) { out[name] = keys[0][name]; continue; }
+      if (i === -2) { out[name] = keys[n - 1][name]; continue; }
+      const a = keys[i], b = keys[i + 1], h = b.t - a.t, u = (t - a.t) / h;
+      if (b.ease) { out[name] = lerp(a[name], b[name], CAM_EASE[b.ease](u)); continue; }
+      const u2 = u * u, u3 = u2 * u, m = tans[f];
+      out[name] = (2 * u3 - 3 * u2 + 1) * a[name] + (u3 - 2 * u2 + u) * h * m[i] + (-2 * u3 + 3 * u2) * b[name] + (u3 - u2) * h * m[i + 1];
+    }
+    return out;
+  };
+}
+
+const CAM_STORY = camTrack(CAM_KEYS, CAM_FIELDS);
+const CAM_DRIFT_Y = sines(41, 3, 0.05, 0.16), CAM_DRIFT_P = sines(42, 3, 0.06, 0.2);
+
+function fovFor(aspect) {
+  return lerp(CAM_FOV_P, CAM_FOV_L, smooth(0.62, 1.35, aspect || 1));
+}
+
+function framingDist(w, h, fov, aspect) {
+  const tv = Math.tan(fov / 2);
+  return CAM_SAFE * Math.max(w / (tv * aspect), h / tv);
+}
+
+function clampPitch(p) {
+  return clamp(p, PITCH_MIN, PITCH_MAX);
+}
+
+function camPlace(target, yaw, pitch, dist) {
+  const cp = Math.cos(pitch);
+  const pos = [target[0] + dist * Math.sin(yaw) * cp, target[1] + dist * Math.sin(pitch), target[2] + dist * Math.cos(yaw) * cp];
+  if (pos[1] < CAM_MIN_Y) pos[1] = CAM_MIN_Y;
+  return pos;
+}
+
+function storyCamera(t, aspect = 390 / 844) {
+  const k = CAM_STORY(Math.min(t, T.end));
+  const fov = fovFor(aspect);
+  const portrait = 1 - smooth(0.75, 1.1, aspect), land = (1 - portrait) * k.refl * 0.5;
+  const dist = framingDist(k.w, k.h + land, fov, aspect);
+  const spare = Math.max(0, dist * Math.tan(fov / 2) - CAM_SAFE * (k.h + land));
+  const quiet = 1 - 0.75 * (smooth(T.hush, T.hush + 0.5, t) - smooth(T.bloom, T.bloom + 0.3, t));
+  const live = quiet * (1 - smooth(T.hint, T.end, t));
+  const yaw = (k.yaw + 0.9 * live * CAM_DRIFT_Y(t)) * CAM_DEG;
+  const pitch = clampPitch((k.pitch + 0.5 * live * CAM_DRIFT_P(t)) * CAM_DEG);
+  const target = [0, k.ty - (portrait * k.sink * spare + land) * Math.cos(pitch), k.tz];
+  return { pos: camPlace(target, yaw, pitch, dist), target, fov, orbit: { yaw, pitch, dist, target } };
+}
+
+const END_TARGET = [0, 0.56, 0];
+
+function orbitCamera(o, aspect = 390 / 844) {
+  const target = o.target ? o.target.slice() : END_TARGET.slice();
+  const pitch = clampPitch(o.pitch);
+  return { pos: camPlace(target, o.yaw, pitch, Math.max(0.2, o.dist)), target, fov: o.fov || fovFor(aspect) };
+}
+
+function blendCamera(a, b, u) {
+  const L = (p, q) => [lerp(p[0], q[0], u), lerp(p[1], q[1], u), lerp(p[2], q[2], u)];
+  return { pos: L(a.pos, b.pos), target: L(a.target, b.target), fov: lerp(a.fov, b.fov, u) };
+}
+
+function shotCamera(t, aspect, ia) {
+  if (ia && ia.active && ia.orbit) return orbitCamera(ia.orbit, aspect);
+  return storyCamera(t, aspect);
+}
+
+function viewAspect(view) {
+  return (view.sub.w * view.px) / view.sub.h;
+}
+
+function rayWater(cam, sx, sy, waterY = 0, maxDist = 60) {
+  const p = unproject(cam, sx, sy, 1);
+  const dx = p[0] - cam.pos[0], dy = p[1] - cam.pos[1], dz = p[2] - cam.pos[2];
+  if (dy > -1e-6) return null;
+  const s = (waterY - cam.pos[1]) / dy;
+  if (!(s > 0) || s * Math.hypot(dx, dy, dz) > maxDist) return null;
+  return { x: cam.pos[0] + dx * s, z: cam.pos[2] + dz * s };
+}
+
+
+
+const LILY_DEEP = [0.165, 0.024, 0.063];
+const LILY_BODY = [0.52, 0.0, 0.13];
+const LILY_ROSE = [0.62, 0.12, 0.23];
+const LILY_ROSE_HI = [0.72, 0.22, 0.31];
+const LILY_CREAM = [0.86, 0.7, 0.68];
+const LILY_CREAM_HI = [0.94, 0.84, 0.8];
+const LILY_GREEN = [0.15, 0.30, 0.17];
+const LILY_FILAMENT = [0.86, 0.74, 0.68];
+const LILY_ANTHER = [0.88, 0.5, 0.13];
+const LILY_LOOK = { base: 0.42, key: 0.58, back: 0.8, hiFrom: 0.84, hiK: 2.6, stamen: 0.92, freckles: 9, flutter: 1 };
+const LL_LIGHT = (() => { const v = [-0.45, 0.55, 0.7], l = Math.hypot(...v); return v.map(x => x / l); })();
+
+const LL_MAXU = 17, LL_MAXV = 9;
+const LL_M = makeMesh((LL_MAXU + 1) * (LL_MAXV + 1));
+const easeOutBack = x => { x = clamp01(x); const c = 1.2; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+
+function lilyStatic(seed, style, kind) {
+  const h = k => hash(seed, k, 4111);
+  const P = { seed, style, kind, phase: TAU * h(1), own: 0.8 + 0.45 * h(2), spin: TAU * h(3), budFat: kind === 'bud' ? 1.45 : 1,
+    tphase: [], tdelay: [], tjit: [], ttwist: [], tlen: [], freck: [] };
+  for (let k = 0; k < 6; k++) {
+    const g = j => hash(seed * 7 + k, j, 4113);
+    P.tphase.push(TAU * g(1)); P.tdelay.push(0.08 * g(2)); P.tjit.push(0.1 * (g(3) - 0.5));
+    P.ttwist.push(0.5 * (g(4) - 0.5)); P.tlen.push(0.96 + 0.08 * g(5));
+    const f = [];
+    for (let s = 0; s < 14; s++) {
+      const cu = 0.12 + 0.38 * hash(k, s, seed * 13 + 5), cv = (hash(k, s, seed * 13 + 6) - 0.5) * 1.4;
+      if (Math.abs(cv) > 0.2) f.push(cu, cv);
+    }
+    P.freck.push(f);
+  }
+  return P;
+}
+
+const llBudBulge = u => 0.105 * Math.pow(Math.max(0, Math.sin(Math.PI * Math.pow(u, 1.7))), 0.8);
+const llOpenW = u => {
+  const rise = 0.24 + 0.76 * Math.pow(Math.sin(clamp01(u / 0.4) * Math.PI / 2), 0.8);
+  const x = clamp01((u - 0.4) / 0.6);
+  return rise * Math.pow(Math.max(0, 1 - Math.pow(x, 1.7)), 0.85) + 0.012;
+};
+const llThetaOpen = u => 0.3 + 1.0 * smooth(0, 1, (u - 0.02) / 0.4) + 0.42 * Math.pow(clamp01((u - 0.58) / 0.42), 1.6);
+const llShade = (u, v) => {
+  let s = 0.66 + 0.34 * clamp01(u / 0.28);
+  s *= 1 - 0.3 * clamp01((Math.abs(v) - 0.84) / 0.16);
+  s *= 1 + 0.1 * Math.exp(-(((u - 0.55) / 0.2) ** 2));
+  return s;
+};
+
+function llFrame(d0, d, spin, out) {
+  let x0 = -d0[1], x1 = d0[0], x2 = 0;
+  let l = Math.hypot(x0, x1) || 1;
+  x0 /= l; x1 /= l;
+  let y0 = d0[1] * x2 - d0[2] * x1, y1 = d0[2] * x0 - d0[0] * x2, y2 = d0[0] * x1 - d0[1] * x0;
+  const kx = d0[1] * d[2] - d0[2] * d[1], ky = d0[2] * d[0] - d0[0] * d[2], kz = d0[0] * d[1] - d0[1] * d[0];
+  const s = Math.hypot(kx, ky, kz), c = d0[0] * d[0] + d0[1] * d[1] + d0[2] * d[2];
+  const rot = (vx, vy, vz, o) => {
+    if (s < 1e-9) { out[o] = vx; out[o + 1] = vy; out[o + 2] = vz; return; }
+    const ax = kx / s, ay = ky / s, az = kz / s, dt = ax * vx + ay * vy + az * vz;
+    const cx = ay * vz - az * vy, cy = az * vx - ax * vz, cz = ax * vy - ay * vx;
+    out[o] = vx * c + cx * s + ax * dt * (1 - c);
+    out[o + 1] = vy * c + cy * s + ay * dt * (1 - c);
+    out[o + 2] = vz * c + cz * s + az * dt * (1 - c);
+  };
+  rot(x0, x1, x2, 0); rot(y0, y1, y2, 3);
+  const cs = Math.cos(spin), sn = Math.sin(spin);
+  const a0 = out[0], a1 = out[1], a2 = out[2], b0 = out[3], b1 = out[4], b2 = out[5];
+  out[0] = cs * a0 + sn * b0; out[1] = cs * a1 + sn * b1; out[2] = cs * a2 + sn * b2;
+  out[3] = -sn * a0 + cs * b0; out[4] = -sn * a1 + cs * b1; out[5] = -sn * a2 + cs * b2;
+  out[6] = d[0]; out[7] = d[1]; out[8] = d[2];
+  return out;
+}
+const LL_F = new Float64Array(9);
+const LL_SP = new Float64Array((LL_MAXU + 1) * 3);
+const LL_NW = new Float64Array((LL_MAXU + 1) * 3);
+const LL_EW = new Float64Array((LL_MAXU + 1) * 3);
+const LL_W = new Float64Array(LL_MAXU + 1);
+const LL_C = new Float64Array(3);
+const LL_PO = new Float64Array(6);
+
+function llWorld(F, tip, sc, x, y, z, out, o) {
+  out[o] = tip[0] + (F[0] * x + F[3] * y + F[6] * z) * sc;
+  out[o + 1] = tip[1] + (F[1] * x + F[4] * y + F[7] * z) * sc;
+  out[o + 2] = tip[2] + (F[2] * x + F[5] * y + F[8] * z) * sc;
+}
+
+function llColour(P, u, budAmt, out) {
+  let c0, c1, c2;
+  if (P.style === 'cream') {
+    const m = smooth(0.16, 0.52, u);
+    c0 = lerp(LILY_BODY[0], LILY_CREAM[0], m); c1 = lerp(LILY_BODY[1], LILY_CREAM[1], m); c2 = lerp(LILY_BODY[2], LILY_CREAM[2], m);
+    const th = 1 - smooth(0, 0.14, u);
+    c0 = lerp(c0, LILY_DEEP[0] * 2, th); c1 = lerp(c1, LILY_DEEP[1] * 2, th); c2 = lerp(c2, LILY_DEEP[2] * 2, th);
+  } else {
+    const m = smooth(0, 0.42, u);
+    c0 = lerp(LILY_DEEP[0], LILY_BODY[0], m); c1 = lerp(LILY_DEEP[1], LILY_BODY[1], m); c2 = lerp(LILY_DEEP[2], LILY_BODY[2], m);
+    const sh = 0.3 * Math.exp(-(((u - 0.62) / 0.24) ** 2));
+    c0 = lerp(c0, LILY_ROSE[0], sh); c1 = lerp(c1, LILY_ROSE[1], sh); c2 = lerp(c2, LILY_ROSE[2], sh);
+  }
+  if (budAmt > 0) {
+    const g = budAmt * (1 - smooth(0.22, 0.52, u)) * (P.kind === 'bud' ? 1 : 0.85);
+    c0 = lerp(c0, LILY_GREEN[0], g); c1 = lerp(c1, LILY_GREEN[1], g); c2 = lerp(c2, LILY_GREEN[2], g);
+  }
+  out[0] = c0; out[1] = c1; out[2] = c2;
+}
+
+function drawLilyHead(sub, cam, P, pose) {
+  const prog = clamp01(pose.progress), t = pose.t, sc = pose.scale;
+  if (!(sc > 1e-4) || pose.alpha <= 0.01) return 0;
+  const F = llFrame(pose.d0, pose.d, pose.spin, LL_F);
+  const o = LL_PO;
+  if (!dotProject(cam, pose.tip[0], pose.tip[1], pose.tip[2], o, 0)) return 0;
+  const span = (cam.focal / o[2]) * sc;
+  const lodK = [1, 0.78, 0.58][pose.lod | 0] || 0.58;
+  const nu = Math.max(5, Math.min(LL_MAXU - 1, Math.round(span * 0.34 * lodK)));
+  let nv = Math.max(2, Math.min(LL_MAXV - 1, Math.round(span * 0.16 * lodK * (0.4 + 0.6 * Math.min(1, prog * 1.5)))));
+  if (nv & 1) nv++;
+  const M = LL_M, Pm = M.P, Cm = M.C, Lm = M.L, Km = M.K, Nm = M.N, W = nv + 1;
+  const LK = LILY_LOOK, Lx = LL_LIGHT[0], Ly = LL_LIGHT[1], Lz = LL_LIGHT[2];
+  const cp = pose.camPos;
+  const closed = prog <= 0.2 * 0.76;
+  const alpha = pose.alpha, bright = pose.bright ?? 1, tone = pose.tone ?? 1;
+  const flut = (pose.flutter ?? 1) * LK.flutter * smooth(0, 0.5, prog);
+  const breathe = 0.035 * Math.sin(t * 0.7 + P.phase);
+  let drawn = 0;
+  for (let k = 0; k < 6; k++) {
+    const inner = k & 1;
+    const pb = easeOutBack((prog - 0.16 * inner - P.tdelay[k]) / 0.76), pbc = clamp01(pb);
+    const phi = k * Math.PI / 3 + P.tjit[k];
+    const cph = Math.cos(phi), sph = Math.sin(phi);
+    const len = (inner ? 1 : 0.96) * P.tlen[k];
+    const ma = flut * (0.065 * Math.sin(t * 1.6 * P.own + P.tphase[k]) + breathe);
+    const mb = flut * 0.04 * Math.sin(t * 1.15 + 2 * P.tphase[k]);
+    const ca = Math.cos(ma), sa = Math.sin(ma), cb = Math.cos(mb), sb = Math.sin(mb);
+    let sx = 0.03 * cph, sy = 0.03 * sph, sz = 0;
+    for (let i = 0; i <= nu; i++) {
+      const u = i / nu;
+      const th = pb * llThetaOpen(u), st = Math.sin(th), ct = Math.cos(th);
+      const bulge = (1 - pbc) * llBudBulge(u) * P.budFat;
+      if (i > 0) {
+        const um = (i - 0.5) / nu, thm = pb * llThetaOpen(um), stm = Math.sin(thm), ctm = Math.cos(thm);
+        sx += stm * cph * len / nu; sy += stm * sph * len / nu; sz += ctm * len / nu;
+      }
+      LL_SP[i * 3] = sx + bulge * cph; LL_SP[i * 3 + 1] = sy + bulge * sph; LL_SP[i * 3 + 2] = sz;
+      const nix = -ct * cph, niy = -ct * sph, niz = st;
+      const tw = (0.6 * P.ttwist[k]) * u * pbc, ctw = Math.cos(tw), stw = Math.sin(tw);
+      LL_EW[i * 3] = -ctw * sph + stw * nix; LL_EW[i * 3 + 1] = ctw * cph + stw * niy; LL_EW[i * 3 + 2] = stw * niz;
+      LL_NW[i * 3] = stw * sph + ctw * nix; LL_NW[i * 3 + 1] = -stw * cph + ctw * niy; LL_NW[i * 3 + 2] = ctw * niz;
+      const wOpen = (inner ? 0.25 : 0.2) * llOpenW(u), wBud = 1.12 * llBudBulge(u) * P.budFat + 0.015;
+      LL_W[i] = wBud + (wOpen - wBud) * pbc;
+    }
+    const cup = 0.5 - 0.25 * pbc;
+    for (let i = 0; i <= nu; i++) {
+      const u = i / nu, w = LL_W[i];
+      const ruff = (0.03 + 0.025 * inner) * Math.sin(u * 19 + t * 2 + P.phase) * clamp01(u / 0.3) * pbc;
+      const furrowU = clamp01(1 - u / 0.7);
+      for (let j = 0; j <= nv; j++) {
+        const v = -1 + 2 * j / nv, av = Math.abs(v);
+        const lift = (cup * v * v - (0.14 * av * av * av + 0.09 * Math.exp(-((v / 0.18) ** 2)) * furrowU) * pbc) * w + ruff * av * av * av;
+        let x = LL_SP[i * 3] + v * w * LL_EW[i * 3] + lift * LL_NW[i * 3];
+        let y = LL_SP[i * 3 + 1] + v * w * LL_EW[i * 3 + 1] + lift * LL_NW[i * 3 + 1];
+        let z = LL_SP[i * 3 + 2] + v * w * LL_EW[i * 3 + 2] + lift * LL_NW[i * 3 + 2];
+        if (flut > 0) {
+          const ex = -sph, ey = cph;
+          const dt = ex * x + ey * y;
+          const cx = ey * z, cy = -ex * z, cz = ex * y - ey * x;
+          const rx = x * ca + cx * sa + ex * dt * (1 - ca), ry = y * ca + cy * sa + ey * dt * (1 - ca), rz = z * ca + cz * sa;
+          x = rx * cb - ry * sb; y = rx * sb + ry * cb; z = rz;
+        }
+        llWorld(F, pose.tip, sc, x, y, z, Pm, (i * W + j) * 3);
+      }
+    }
+    meshNormals(M, nu, nv);
+    for (let i = 0; i <= nu; i++) {
+      const u = i / nu;
+      llColour(P, u, 1 - pbc, LL_C);
+      for (let j = 0; j <= nv; j++) {
+        const q = i * W + j, v = -1 + 2 * j / nv;
+        const nx = Nm[q * 3], ny = Nm[q * 3 + 1], nz = Nm[q * 3 + 2];
+        const facing = (cp[0] - Pm[q * 3]) * nx + (cp[1] - Pm[q * 3 + 1]) * ny + (cp[2] - Pm[q * 3 + 2]) * nz;
+        const light = LK.base + LK.key * Math.abs(nx * Lx + ny * Ly + nz * Lz);
+        let b = Math.pow(light * llShade(u, v) * (inner ? 0.96 : 1), 0.85) * 1.07 * bright;
+        if (facing < 0) b *= LK.back;
+        b = Math.min(1.1, b);
+        const lit = (0.3 + 0.7 * Math.min(1, b)) * tone * alpha;
+        let r = LL_C[0] * lit, g = LL_C[1] * lit, bl = LL_C[2] * lit;
+        const hl = clamp01((b - LK.hiFrom) * LK.hiK) * 0.5 * alpha;
+        if (hl > 0) {
+          const H = P.style === 'cream' ? LILY_CREAM_HI : LILY_ROSE_HI;
+          const m = u < 0.2 && P.style === 'cream' ? hl * u / 0.2 : hl;
+          r = lerp(r, H[0] * tone, m); g = lerp(g, H[1] * tone, m); bl = lerp(bl, H[2] * tone, m);
+        }
+        Cm[q * 3] = r; Cm[q * 3 + 1] = g; Cm[q * 3 + 2] = bl;
+        Lm[q] = Math.min(1, b) * alpha; Km[q] = 0;
+      }
+    }
+    const id = pose.idBase + (closed ? 7 : k);
+    if (drawMesh(sub, cam, M, nu, nv, id)) drawn++;
+    if (pbc > 0.45 && span > 9) {
+      const step = Math.max(1, Math.floor(nu / Math.max(4, Math.round(span * 0.35))));
+      const jc = nv >> 1;
+      for (let i = 1; i < nu - 1; i += step) {
+        const q = i * W + jc;
+        if (!M.ok[q] || i / nu > 0.8) continue;
+        const nx = Nm[q * 3], ny = Nm[q * 3 + 1], nz = Nm[q * 3 + 2];
+        if ((cp[0] - Pm[q * 3]) * nx + (cp[1] - Pm[q * 3 + 1]) * ny + (cp[2] - Pm[q * 3 + 2]) * nz < 0) continue;
+        dotDark(sub, M.S[q * 3], M.S[q * 3 + 1], M.S[q * 3 + 2], id, 0.03);
+      }
+      const fr = P.freck[k], nf = Math.min(fr.length >> 1, Math.round(LK.freckles * (pose.lod ? 0.6 : 1)));
+      if (pbc > 0.6) for (let f = 0; f < nf; f++) {
+        const fu = fr[f * 2], fv = fr[f * 2 + 1];
+        const i = Math.min(nu, Math.round(fu * nu)), j = Math.min(nv, Math.max(0, Math.round((fv + 1) / 2 * nv)));
+        const q = i * W + j;
+        if (!M.ok[q]) continue;
+        const nx = Nm[q * 3], ny = Nm[q * 3 + 1], nz = Nm[q * 3 + 2];
+        if ((cp[0] - Pm[q * 3]) * nx + (cp[1] - Pm[q * 3 + 1]) * ny + (cp[2] - Pm[q * 3 + 2]) * nz < 0) continue;
+        dotDark(sub, M.S[q * 3], M.S[q * 3 + 1], M.S[q * 3 + 2], id, 0.03);
+      }
+    }
+  }
+  const open = clamp01(prog * 1.25 - 0.25);
+  if (open > 0 && span > 5) llStamens(sub, cam, P, F, pose, open, flut, span);
+  return drawn;
+}
+
+const LL_A = new Float64Array(3), LL_B = new Float64Array(3), LL_Q = new Float64Array(6);
+function llStamens(sub, cam, P, F, pose, open, flut, span) {
+  const t = pose.t, sc = pose.scale, alpha = pose.alpha * (pose.tone ?? 1);
+  const id = pose.idBase + 6, ns = Math.max(5, Math.min(12, Math.round(span * 0.18)));
+  const g = flut * 0.05 * Math.sin(t * 1.9 + P.phase), hsw = flut * 0.08 * Math.sin(t * 1.3 + 2 * P.phase);
+  const kL = LILY_LOOK.stamen * alpha * (pose.bright ?? 1);
+  const thick = span > 40 ? 2 : 1;
+  for (let s6 = 0; s6 < 7; s6++) {
+    const pistil = s6 === 6;
+    const ang = pistil ? Math.PI / 6 : s6 * Math.PI / 3 + Math.PI / 6 + 0.05 * Math.sin(s6 * 2.3) + hsw;
+    const er0 = Math.cos(ang), er1 = Math.sin(ang);
+    const ln = (0.3 + 0.5 * open) * (pistil ? 0.85 : 0.84);
+    let x = 0, y = 0, z = 0;
+    llWorld(F, pose.tip, sc, 0, 0, 0, LL_Q, 0);
+    if (!dotProject(cam, LL_Q[0], LL_Q[1], LL_Q[2], LL_Q, 3)) continue;
+    let px = LL_Q[3], py = LL_Q[4], pz = LL_Q[5];
+    for (let i = 1; i <= ns; i++) {
+      const s = i / ns;
+      const th = pistil ? 0.03 + 0.06 * open * s : 0.3 * open + 0.55 * open * s * s + g;
+      x += Math.sin(th) * er0 * ln / ns; y += Math.sin(th) * er1 * ln / ns; z += Math.cos(th) * ln / ns;
+      llWorld(F, pose.tip, sc, x, y, z, LL_Q, 0);
+      if (!dotProject(cam, LL_Q[0], LL_Q[1], LL_Q[2], LL_Q, 3)) break;
+      const nx = LL_Q[3], ny = LL_Q[4], nz = LL_Q[5] * 0.995;
+      const k = kL * (0.55 + 0.25 * s);
+      dotLine(sub, px, py, pz, nx, ny, nz, 0.7, LILY_FILAMENT[0] * k, LILY_FILAMENT[1] * k, LILY_FILAMENT[2] * k, id, 1, 1);
+      px = nx; py = ny; pz = nz;
+    }
+    const swing = 0.3 * Math.sin(s6 * 1.7);
+    const ex0 = -er1 * Math.cos(swing), ex1 = er0 * Math.cos(swing), ex2 = Math.sin(swing);
+    const half = pistil ? 0.03 : 0.055;
+    llWorld(F, pose.tip, sc, x - ex0 * half, y - ex1 * half, z - ex2 * half, LL_A, 0);
+    llWorld(F, pose.tip, sc, x + ex0 * half, y + ex1 * half, z + ex2 * half, LL_B, 0);
+    if (!dotProject(cam, LL_A[0], LL_A[1], LL_A[2], LL_Q, 0) || !dotProject(cam, LL_B[0], LL_B[1], LL_B[2], LL_Q, 3)) continue;
+    const C = pistil ? LILY_CREAM : LILY_ANTHER, kk = alpha * (pose.bright ?? 1) * (pistil ? 0.9 : 1);
+    dotLine(sub, LL_Q[0], LL_Q[1], LL_Q[2] * 0.99, LL_Q[3], LL_Q[4], LL_Q[5] * 0.99, 1, C[0] * kk, C[1] * kk, C[2] * kk, id, 1, thick + 1);
+    if (pistil) dotPut(sub, (LL_Q[0] + LL_Q[3]) / 2, (LL_Q[1] + LL_Q[4]) / 2 - 1, LL_Q[2] * 0.985, 1, C[0] * kk, C[1] * kk, C[2] * kk, id, 1);
+  }
+}
+
+function lilyTop(P, pose, out) {
+  const F = llFrame(pose.d0, pose.d, pose.spin, LL_F), prog = clamp01(pose.progress);
+  const m = smooth(0, 0.7, prog), d = pose.d;
+  let ux = -d[1] * d[0], uy = 1 - d[1] * d[1], uz = -d[1] * d[2];
+  const ul = Math.hypot(ux, uy, uz) || 1;
+  ux /= ul; uy /= ul; uz /= ul;
+  const reach = lerp(1.02, 0.28, m), rim = 0.66 * m, sc = pose.scale;
+  out[0] = pose.tip[0] + (F[6] * reach + ux * rim) * sc;
+  out[1] = pose.tip[1] + (F[7] * reach + uy * rim) * sc;
+  out[2] = pose.tip[2] + (F[8] * reach + uz * rim) * sc;
+  return out;
+}
+
+
+
+const BQ_LEN = 0.25;               // world length of one tepal of a front lily
+const BQ_TIE_Y = 0.44;
+const BQ_GROW_HERO = 2.6, BQ_GROW = 3.3, BQ_BLOOM = 2.2, BQ_SPREAD = 3.4;
+const BQ_STEM_W = 0.019, BQ_LEAF_LEN = 0.235, BQ_SPRIG = 0.027;
+const BQ_TABLE = [
+  [-20, 505, 'open', 268, 78, 'burgundy', T.bloom],          // hero: the big flower in front, the butterfly's bud
+  [-60, 165, 'open', 98, 50, 'cream', 23.157],               // top of the mound, looking up
+  [-125, 305, 'open', 145, 68, 'burgundy', 18.947],          // upper left
+  [105, 312, 'open', 42, 70, 'burgundy', 17.894],            // upper right
+  [-275, 360, 'open', 196, 34, 'burgundy', 24.21],           // left, seen from the side
+  [285, 392, 'half', -18, 36, 'cream', 24.736],              // right, half open, from the side
+  [-205, 478, 'open', 212, 70, 'cream', 22.105],             // lower left
+  [200, 490, 'open', 322, 70, 'burgundy', 20.789],           // lower right
+  [-285, 205, 'bud', 16, 0, 'burgundy', Infinity],
+  [112, 175, 'bud', 0, 0, 'cream', Infinity],
+  [28, 222, 'bud', -6, 0, 'burgundy', Infinity],
+  [215, 262, 'bud', -34, 0, 'burgundy', Infinity],
+];
+const BQ_HERO = 0;
+const BQ_COUNT = BQ_TABLE.length;
+
+const BQ_IDS = { lily: 1, stem: 100, leaf: 120, sprig: 200, floret: 260, tie: 330, end: 340 };
+
+const bqDesign = (x, y) => {
+  const X = x * 0.00155, Y = 1.0 + (505 - y) * 0.00185;
+  const Z = 0.25 * ((y - 165) / 340) - 0.12 - 0.18 * (x / 285) ** 2;
+  return [X, Y, Z];
+};
+const bqNorm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; v[0] /= l; v[1] /= l; v[2] /= l; return v; };
+
+const BQ_STEMS = (() => {
+  const ys = BQ_TABLE.map(r => r[1]), top = Math.min(...ys), low = Math.max(...ys);
+  const out = [];
+  const hero = bqDesign(BQ_TABLE[0][0], BQ_TABLE[0][1]);
+  BQ_TABLE.forEach(([x, y, kind, facing, tilt, style, opens], k) => {
+    const rnd = mulberry(1000 + k * 37);
+    const H = bqDesign(x, y);
+    const back = (low - y) / (low - top);
+    const ang = Math.atan2(H[0], H[1] - BQ_TIE_Y);
+    const tie = [0.014 * (rnd() - 0.5) * 2 + 0.01 * Math.sin(ang), BQ_TIE_Y + 0.012 * rnd(), 0.012 * (rnd() - 0.5) + 0.02 * H[2]];
+    const root = [-0.06 * Math.sin(ang) + 0.01 * (rnd() - 0.5), 0.015 * rnd(), -0.04 * H[2] + 0.01 * (rnd() - 0.5)];
+    const fa = facing * Math.PI / 180, fu = tilt * Math.PI / 180;
+    const s = {
+      k, kind, style, H, tie, root, back, ang,
+      size: (1 - 0.12 * back) * (kind === 'bud' ? 1 : 1),
+      dim: 1 - 0.08 * back, tone: 1 - 0.2 * back,
+      maxOpen: kind === 'open' ? 1 : kind === 'half' ? 0.55 : 0,
+      face: [Math.cos(fu) * Math.cos(fa), Math.cos(fu) * Math.sin(fa), Math.sin(fu)],
+      lean: kind === 'bud' ? fa : 0,
+      phase: TAU * rnd(), own: 0.8 + 0.45 * rnd(), lag: 0.15 + 0.3 * rnd(),
+      P: lilyStatic(k + 1, style, kind),
+      bloomAt: opens,
+      born: 0, leaves: [], sprigs: [],
+    };
+    const dist = Math.hypot(H[0] - hero[0], H[1] - hero[1], H[2] - hero[2]);
+    s.born = k === BQ_HERO ? T.firstDrop - 0.25 : T.rise + 0.35 + dist * BQ_SPREAD;
+    s.grow = k === BQ_HERO ? BQ_GROW_HERO : BQ_GROW;
+    const nl = kind === 'bud' ? 1 + (rnd() < 0.5 ? 1 : 0) : 2 + (rnd() < 0.5 ? 1 : 0);
+    const first = rnd() < 0.5 ? -1 : 1;
+    for (let j = 0; j < nl; j++) {
+      const f = nl === 1 ? 0.25 + 0.3 * rnd() : lerp(0.12, 0.6, j / (nl - 1)) + 0.04 * (rnd() - 0.5);
+      s.leaves.push(bqLeaf(rnd, f, first * (j & 1 ? -1 : 1), 1, k));
+    }
+    const outSide = Math.abs(H[0]) > 0.06 ? Math.sign(H[0]) : (rnd() < 0.5 ? -1 : 1);
+    if (kind !== 'bud') for (let j = 0; j < 2; j++) {
+      const L = bqLeaf(rnd, 0.72 + 0.12 * rnd(), j === 0 ? outSide : -outSide, j === 0 ? 1.25 : 0.95, k);
+      L.angle0 = 0.5 + 0.4 * rnd(); L.droop = 0.3 + 0.5 * rnd(); L.width = 0.1 + 0.03 * rnd();
+      s.leaves.push(L);
+    }
+    out.push(s);
+  });
+  const hosts = out.filter(s => s.kind !== 'bud');
+  const rnd = mulberry(777);
+  for (let j = 0; j < 14; j++) {
+    const s = hosts[j % hosts.length];
+    const outS = s.ang > 0.05 ? 1 : s.ang < -0.05 ? -1 : (j & 1 ? 1 : -1);
+    s.sprigs.push(bqSprig(rnd, 0.5 + 0.35 * rnd(), rnd() < 0.7 ? outS : -outS, rnd() < 0.5 ? 'rose' : 'cream', j));
+  }
+  const byAng = hosts.slice().sort((a, b) => a.ang - b.ang);
+  for (let j = 0; j < 5; j++) {
+    const s = byAng[Math.min(byAng.length - 1, Math.floor((j + 0.5) / 5 * byAng.length))];
+    const sp = bqSprig(rnd, 0.2 + 0.15 * rnd(), s.ang < 0 ? -1 : 1, rnd() < 0.5 ? 'rose' : 'cream', 14 + j);
+    sp.angle = 0.7 + 0.45 * rnd();
+    s.sprigs.push(sp);
+  }
+  return out;
+})();
+
+function bqLeaf(rnd, f, side, lenK, k) {
+  return {
+    f, side, len: BQ_LEAF_LEN * (0.8 + 0.4 * rnd()) * (1.05 - 0.3 * f) * lenK, width: 0.12 + 0.03 * rnd(),
+    angle0: 0.35 + 0.4 * rnd(), droop: 0.7 + 0.8 * rnd(), twist0: 1.2 * (rnd() - 0.5), twist: 2.4 * (rnd() - 0.5),
+    lean: -0.25 + 0.7 * rnd(), az: 0.9 * (rnd() - 0.5), phase: TAU * rnd(), id: 0, k,
+  };
+}
+function bqSprig(rnd, f, side, style, n) {
+  const fl = [{ u: 1, side: 0, ped: 0, size: 1.05, spin: TAU * rnd(), delay: 0.9 }];
+  const m = 4 + Math.floor(rnd() * 3);
+  for (let j = 0; j < m - 1; j++) fl.push({ u: 0.4 + 0.5 * rnd(), side: j & 1 ? -1 : 1, ped: 0.022 + 0.018 * rnd(), size: 0.7 + 0.25 * rnd(), spin: TAU * rnd(), delay: 0.2 + 1.1 * rnd() });
+  return { f, side, style, n, len: 0.14 + 0.08 * rnd(), angle: 0.5 + 0.5 * rnd(), curl: 0.2 + 0.4 * rnd(), phase: TAU * rnd(), az: 0.8 * (rnd() - 0.5), florets: fl, open: T.swell + 1.9 * rnd() };
+}
+
+(() => {
+  let n = 0;
+  for (const s of BQ_STEMS) for (const L of s.leaves) L.id = BQ_IDS.leaf + n++;
+  for (let k = 0; k < BQ_COUNT; k++) {
+    for (let p = 0; p < 8; p++) {
+      const id = BQ_IDS.lily + 8 * k + p;
+      DOT_GROUP[id] = 1000 + k; DOT_FLAGS[id] = p === 6 ? 0 : DOT_PART; DOT_BG[id] = p === 6 ? 0.05 : 0.16;
+    }
+    DOT_GROUP[BQ_IDS.stem + k] = 1100; DOT_BG[BQ_IDS.stem + k] = 0.1;
+  }
+  for (let i = BQ_IDS.leaf; i < BQ_IDS.sprig; i++) DOT_BG[i] = 0.1;
+  for (let i = BQ_IDS.sprig; i < BQ_IDS.floret; i++) DOT_BG[i] = 0.03;
+  for (let i = BQ_IDS.floret; i < BQ_IDS.tie; i++) DOT_BG[i] = 0.08;
+  DOT_BG[BQ_IDS.tie] = 0.18;
+})();
+
+function bqWind(t) {
+  const base = (Math.sin(t * 0.8) + 0.45 * Math.sin(t * 1.9 + 1.3) + 0.2 * Math.sin(t * 3.7 + 0.4)) / 1.65;
+  const g = Math.max(0, Math.sin(t * 0.31 + 1.0));
+  return base + g * g * g * g * g * g * 1.2;
+}
+function bqWindAmt(t) {
+  if (t >= T.end) return 0.8;
+  const grow = 0.55 + 0.45 * smooth(T.rise, T.leaf2, t);
+  const hush = 1 - 0.78 * smooth(T.hush, T.hush + 0.8, t) * (1 - smooth(T.bloom - 0.1, T.bloom + 0.6, t));
+  return grow * hush * (1 - 0.2 * smooth(T.fadeFrom, T.end, t));
+}
+function bqGust(t, x) {
+  const a = t - T.lift - 0.35 * (x + 0.6);
+  if (a <= 0) return 0;
+  return Math.exp(-a / 1.3) * Math.sin(TAU * 0.55 * a) * smooth(0, 0.25, a);
+}
+
+const BQ_ST = BQ_STEMS.map(() => ({ age: 0, grow: 0, H: [0, 0, 0], C: [0, 0, 0], sA: 0, lenA: 0, push: 0, tip: [0, 0, 0], tipDir: [0, 1, 0], visible: false,
+  pose: { tip: [0, 0, 0], d0: [0, 1, 0], d: [0, 1, 0], spin: 0, scale: 0, progress: 0, t: 0, alpha: 0, bright: 1, tone: 1, flutter: 1, lod: 0, idBase: 1, camPos: [0, 0, 5] }, head: false }));
+
+function bqStemAt(s, st, q, out, tan) {
+  const R = s.root, Tt = s.tie;
+  if (q <= st.sA) {
+    const u = st.sA > 0 ? q / st.sA : 0;
+    out[0] = R[0] + (Tt[0] - R[0]) * u; out[1] = R[1] + (Tt[1] - R[1]) * u; out[2] = R[2] + (Tt[2] - R[2]) * u;
+    if (tan) { tan[0] = Tt[0] - R[0]; tan[1] = Tt[1] - R[1]; tan[2] = Tt[2] - R[2]; }
+    return out;
+  }
+  const u = (q - st.sA) / (1 - st.sA), m = 1 - u, C = st.C, H = st.H;
+  for (let i = 0; i < 3; i++) {
+    out[i] = m * m * Tt[i] + 2 * m * u * C[i] + u * u * H[i];
+    if (tan) tan[i] = 2 * m * (C[i] - Tt[i]) + 2 * u * (H[i] - C[i]);
+  }
+  return out;
+}
+
+const bqReach = (s, q) => s.grow * (1 - Math.pow(1 - Math.min(q, 0.999), 1 / 3));
+
+function bqProgress(k, t) {
+  const s = BQ_STEMS[k];
+  if (!(t > s.bloomAt)) return 0;
+  return Math.min(s.maxOpen, clamp01((t - s.bloomAt) / BQ_BLOOM));
+}
+
+function bqTapShake(k, t, taps) {
+  let v = 0;
+  if (taps) for (const p of taps) {
+    if (p.lily !== k || t < p.t) continue;
+    const a = t - p.t;
+    if (a < 3) v += Math.exp(-a / 0.55) * Math.sin(TAU * 2.1 * a);
+  }
+  return v;
+}
+
+const BQ_TMP = [0, 0, 0];
+function bouquetState(t, opt = {}) {
+  const windAmt = opt.windAmt ?? bqWindAmt(t), taps = opt.taps || null;
+  const tr = smooth(T.pickup - 0.05, T.pickup + 0.08, t) * (1 - smooth(T.bloom - 0.1, T.bloom + 0.15, t));
+  const swell = smooth(T.hush, T.pickup, t) * (1 - smooth(T.bloom, T.bloom + 1, t));
+  const kick = t > T.bloom + 0.5 ? impulse(t, KICK_T, 0.16) * (1 - 0.5 * smooth(T.fadeFrom, T.end, t)) : 0;
+  for (let k = 0; k < BQ_COUNT; k++) {
+    const s = BQ_STEMS[k], st = BQ_ST[k];
+    st.age = t - s.born;
+    st.visible = st.age > 0;
+    if (!st.visible) { st.head = false; continue; }
+    st.grow = easeOut(clamp01(st.age / s.grow));
+    const tw = t - 0.3 * s.ang - s.lag;
+    const lagged = 0.6 * bqWind(tw - 0.3) + 0.4 * bqWind(tw - 0.65);
+    const reach = Math.hypot(s.H[0] - s.tie[0], s.H[1] - s.tie[1]) / 0.7;
+    let push = 0.042 * reach * (0.75 * lagged + 0.25 * Math.sin(t * s.own * 1.6 + s.phase)) * windAmt;
+    push += 0.07 * reach * bqGust(t, s.H[0]);
+    push += 0.018 * bqTapShake(k, t, taps);
+    push += 0.013 * (1 - st.grow) * Math.sin(st.age * 6 + s.phase);
+    push += 0.006 * tr * Math.sin(TAU * 11 * (t - T.pickup) + k);
+    st.push = push;
+    st.H[0] = s.H[0] + push; st.H[1] = s.H[1] - 0.2 * Math.abs(push); st.H[2] = s.H[2] + 0.25 * push * Math.sin(s.phase);
+    const Tt = s.tie, R = s.root;
+    const ax = Tt[0] - R[0], ay = Tt[1] - R[1], az = Tt[2] - R[2], la = Math.hypot(ax, ay, az) || 1;
+    const lb = Math.hypot(st.H[0] - Tt[0], st.H[1] - Tt[1], st.H[2] - Tt[2]);
+    st.C[0] = Tt[0] + ax / la * 0.34 * lb + 0.35 * push; st.C[1] = Tt[1] + ay / la * 0.34 * lb; st.C[2] = Tt[2] + az / la * 0.34 * lb;
+    st.lenA = la;
+    st.sA = la / (la + lb);
+    bqStemAt(s, st, st.grow, st.tip, st.tipDir);
+    bqNorm(st.tipDir);
+    const budStart = s.grow * 0.45;
+    st.head = st.age > budStart;
+    if (!st.head) continue;
+    const ps = st.pose;
+    const prog = bqProgress(k, t);
+    const opened = prog > 0 ? smoothU(clamp01(prog / Math.max(s.maxOpen, 1e-6) * 1.3)) : 0;
+    const bud = easeOut(clamp01((st.age - budStart) / (s.grow - budStart + 0.5)));
+    let grown = s.kind === 'bud' ? 0.3 + 0.7 * bud : 0.25 + 0.55 * bud + 0.2 * smoothU(clamp01(prog / Math.max(s.maxOpen, 1e-6)));
+    if (prog <= 0) grown *= 1 + 0.07 * swell;
+    const pop = 1 + 0.06 * Math.sin(Math.PI * clamp01(prog * 1.4));
+    ps.scale = BQ_LEN * s.size * grown * pop * (1 + 0.012 * Math.sin(t * 2 + s.phase)) * (1 + 0.035 * kick * opened);
+    ps.progress = prog;
+    ps.tip[0] = st.tip[0]; ps.tip[1] = st.tip[1]; ps.tip[2] = st.tip[2];
+    const d0 = ps.d0;
+    d0[0] = st.tipDir[0]; d0[1] = st.tipDir[1]; d0[2] = st.tipDir[2];
+    const nod = 0.07 * Math.sin(t * 0.83 * s.own + s.phase) + 0.03 * Math.sin(t * 1.9 + 2 * s.phase) + 0.05 * tr * Math.sin(TAU * 13 * (t - T.pickup) + k);
+    const bx = BQ_TMP;
+    if (s.kind === 'bud') {
+      const c = Math.cos(s.lean + nod), sn = Math.sin(s.lean + nod);
+      bx[0] = d0[0] * c - d0[1] * sn; bx[1] = d0[0] * sn + d0[1] * c; bx[2] = d0[2] + 0.12;
+    } else {
+      bx[0] = d0[0]; bx[1] = d0[1]; bx[2] = d0[2] + 0.22;
+      bqNorm(bx);
+      const f = s.face, e = 0.07 * Math.sin(t * 0.61 + 2 * s.phase);
+      const fx = f[0] + 0.08 * Math.sin(nod), fy = f[1] + nod * 0.5, fz = f[2] + e;
+      bx[0] = lerp(bx[0], fx, opened); bx[1] = lerp(bx[1], fy, opened); bx[2] = lerp(bx[2], fz, opened);
+      const c = Math.cos(nod * (1 - opened)), sn = Math.sin(nod * (1 - opened));
+      const x0 = bx[0], y0 = bx[1];
+      bx[0] = x0 * c - y0 * sn; bx[1] = x0 * sn + y0 * c;
+    }
+    bqNorm(bx);
+    ps.d[0] = bx[0]; ps.d[1] = bx[1]; ps.d[2] = bx[2];
+    ps.spin = s.P.spin + 0.22 * Math.sin(t * 0.45 + s.phase) + 0.06 * Math.sin(t * 1.1 + 3 * s.phase);
+    let alpha = clamp01((st.age - budStart) / 0.6);
+    if (s.kind !== 'bud' && t < s.bloomAt && st.age > s.grow) alpha *= 0.88 + 0.12 * Math.sin(t * 3.5 + s.phase);
+    ps.alpha = alpha;
+    ps.tone = s.tone;
+    ps.t = t;
+    ps.idBase = BQ_IDS.lily + 8 * k;
+  }
+  return BQ_ST;
+}
+
+function bqPerch(k, out) {
+  const st = BQ_ST[k];
+  if (!st.head) { bqStemAt(BQ_STEMS[k], st, Math.max(0.01, st.grow), out); return out; }
+  return lilyTop(BQ_STEMS[k].P, st.pose, out);
+}
+const bqState = k => BQ_ST[k];
+
+const BQ_M = makeMesh(64 * 4);
+const BQ_P = [0, 0, 0], BQ_TN = [0, 0, 0], BQ_Q = new Float64Array(6);
+const BQ_LIGHT = (() => { const v = [-0.45, 0.55, 0.7], l = Math.hypot(...v); return v.map(x => x / l); })();
+const BQ_LOOK = { green: LILY_GREEN, stemShine: 0.25, leafBase: 0.55, leafKey: 0.45, sprigRose: [0.78, 0.36, 0.45], sprigCream: [0.92, 0.84, 0.8], eye: [0.9, 0.62, 0.22], tie: [0.5, 0.03, 0.12] };
+
+function bqDrawStem(sub, cam, s, st, opt) {
+  const M = BQ_M, n = Math.max(4, Math.min(40, Math.round((opt.lod ? 18 : 28) * st.grow + 3)));
+  const cp = cam.pos, G = BQ_LOOK.green, k = opt.bright * s.dim;
+  bqStemAt(s, st, 0.5 * st.grow, BQ_P);
+  if (!dotProject(cam, BQ_P[0], BQ_P[1], BQ_P[2], BQ_Q, 0)) return;
+  const pxw = cam.focal / BQ_Q[2];
+  for (let i = 0; i <= n; i++) {
+    const q = (i / n) * st.grow;
+    bqStemAt(s, st, q, BQ_P, BQ_TN);
+    bqNorm(BQ_TN);
+    const vx = cp[0] - BQ_P[0], vy = cp[1] - BQ_P[1], vz = cp[2] - BQ_P[2];
+    let sx = BQ_TN[1] * vz - BQ_TN[2] * vy, sy = BQ_TN[2] * vx - BQ_TN[0] * vz, sz = BQ_TN[0] * vy - BQ_TN[1] * vx;
+    const sl = Math.hypot(sx, sy, sz) || 1;
+    sx /= sl; sy /= sl; sz /= sl;
+    const wq = Math.max(BQ_STEM_W * (1 - 0.5 * Math.max(0, (q - st.sA) / (1 - st.sA))) * (0.8 + 0.2 * s.size), 1.25 / pxw);
+    for (let j = 0; j < 3; j++) {
+      const o = j - 1, v = (i * 3 + j);
+      M.P[v * 3] = BQ_P[0] + sx * o * wq / 2; M.P[v * 3 + 1] = BQ_P[1] + sy * o * wq / 2; M.P[v * 3 + 2] = BQ_P[2] + sz * o * wq / 2;
+      const round = o === 0 ? 1 : 0;
+      const light = Math.min(1, (0.55 + 0.45 * round) * (1 - 0.2 * o) + BQ_LOOK.stemShine * Math.exp(-(((o + 0.4) / 0.35) ** 2)));
+      const b = light * k;
+      M.L[v] = Math.min(1, b * 0.95);
+      const lit = (0.35 + 0.65 * b) * s.tone;
+      M.C[v * 3] = G[0] * lit; M.C[v * 3 + 1] = G[1] * lit; M.C[v * 3 + 2] = G[2] * lit;
+      M.K[v] = wq * pxw < 2.6 ? 1 : 0;
+    }
+  }
+  drawMesh(sub, cam, M, n, 2, BQ_IDS.stem + s.k);
+}
+
+function bqDrawLeaf(sub, cam, s, st, L, t, unfurl, opt) {
+  const M = BQ_M;
+  const q = st.sA + L.f * (1 - st.sA);
+  bqStemAt(s, st, q, BQ_P, BQ_TN);
+  bqNorm(BQ_TN);
+  const Tn = BQ_TN;
+  let ox = L.side * Math.cos(L.az), oy = 0, oz = Math.sin(L.az);
+  const dp = ox * Tn[0] + oy * Tn[1] + oz * Tn[2];
+  ox -= dp * Tn[0]; oy -= dp * Tn[1]; oz -= dp * Tn[2];
+  const ol = Math.hypot(ox, oy, oz) || 1;
+  ox /= ol; oy /= ol; oz /= ol;
+  let bx = Tn[1] * oz - Tn[2] * oy, by = Tn[2] * ox - Tn[0] * oz, bz = Tn[0] * oy - Tn[1] * ox;
+  if (bz < 0) { bx = -bx; by = -by; bz = -bz; }
+  const len = L.len * (0.25 + 0.75 * unfurl);
+  const nu = opt.lod ? 9 : 13, nv = 4, W = nv + 1;
+  const sway = 0.11 * bqWind(t - 0.3 + L.phase * 0.1) * opt.windAmt + 0.07 * Math.sin(t * 1.3 + L.phase) * opt.windAmt + 0.03 * Math.sin(t * 2.7 + 2 * L.phase) - 1.6 * st.push;
+  let px = BQ_P[0], py = BQ_P[1], pz = BQ_P[2];
+  const G = BQ_LOOK.green, cp = cam.pos, kb = opt.bright * s.dim;
+  for (let i = 0; i <= nu; i++) {
+    const u = i / nu;
+    const h = L.angle0 + L.droop * unfurl * Math.pow(u, 1.4) + (sway * Math.pow(u, 1.5) + 0.06 * Math.sin(u * 5 - t * 2.1 + L.phase) * u) * L.side;
+    const ch = Math.cos(h), sh = Math.sin(h);
+    let dx = ch * Tn[0] + sh * ox + L.lean * bx, dy = ch * Tn[1] + sh * oy + L.lean * by, dz = ch * Tn[2] + sh * oz + L.lean * bz;
+    const dl = Math.hypot(dx, dy, dz) || 1;
+    dx /= dl; dy /= dl; dz /= dl;
+    if (i > 0) { px += dx * len / nu; py += dy * len / nu; pz += dz * len / nu; }
+    const n2x = -sh * Tn[0] + ch * ox, n2y = -sh * Tn[1] + ch * oy, n2z = -sh * Tn[2] + ch * oz;
+    const tw = L.twist0 + L.twist * u, ct = Math.cos(tw), st2 = Math.sin(tw);
+    const ewx = ct * n2x + st2 * bx, ewy = ct * n2y + st2 * by, ewz = ct * n2z + st2 * bz;
+    let enx = dy * ewz - dz * ewy, eny = dz * ewx - dx * ewz, enz = dx * ewy - dy * ewx;
+    const wid = L.width * len * (Math.pow(Math.max(0, Math.sin(Math.PI * Math.pow(u, 0.7))), 0.8) + 0.12 * (1 - u) ** 3) * unfurl;
+    for (let j = 0; j <= nv; j++) {
+      const v = -1 + 2 * j / nv, fold = 0.3 * Math.abs(v) * wid, q2 = (i * W + j) * 3;
+      M.P[q2] = px + v * wid * ewx + fold * enx; M.P[q2 + 1] = py + v * wid * ewy + fold * eny; M.P[q2 + 2] = pz + v * wid * ewz + fold * enz;
+    }
+  }
+  meshNormals(M, nu, nv);
+  for (let i = 0; i <= nu; i++) {
+    const u = i / nu;
+    for (let j = 0; j <= nv; j++) {
+      const q2 = i * W + j, v = -1 + 2 * j / nv;
+      const nx = M.N[q2 * 3], ny = M.N[q2 * 3 + 1], nz = M.N[q2 * 3 + 2];
+      const light = BQ_LOOK.leafBase + BQ_LOOK.leafKey * Math.abs(nx * BQ_LIGHT[0] + ny * BQ_LIGHT[1] + nz * BQ_LIGHT[2]);
+      let b = Math.min(1, light * (1 - 0.25 * Math.pow(Math.abs(v), 4)) * (0.8 + 0.2 * Math.pow(u, 0.3)) * 1.12) * kb;
+      const facing = (cp[0] - M.P[q2 * 3]) * nx + (cp[1] - M.P[q2 * 3 + 1]) * ny + (cp[2] - M.P[q2 * 3 + 2]) * nz;
+      if (facing < 0) b *= 0.85;
+      M.L[q2] = Math.min(1, b);
+      const lit = (0.32 + 0.68 * b) * s.tone;
+      M.C[q2 * 3] = G[0] * lit; M.C[q2 * 3 + 1] = G[1] * lit; M.C[q2 * 3 + 2] = G[2] * lit;
+      M.K[q2] = 0;
+    }
+  }
+  drawMesh(sub, cam, M, nu, nv, L.id);
+}
+
+function bqDrawSprig(sub, cam, s, st, sp, t, age, opt) {
+  const g = easeOut(clamp01(age / 1.0));
+  if (g <= 0) return;
+  const q = st.sA + sp.f * (1 - st.sA);
+  bqStemAt(s, st, q, BQ_P, BQ_TN);
+  bqNorm(BQ_TN);
+  const Tn = BQ_TN;
+  let ox = sp.side * Math.cos(sp.az), oy = 0, oz = Math.sin(sp.az);
+  const dp = ox * Tn[0] + oz * Tn[2] + oy * Tn[1];
+  ox -= dp * Tn[0]; oy -= dp * Tn[1]; oz -= dp * Tn[2];
+  const ol = Math.hypot(ox, oy, oz) || 1;
+  ox /= ol; oy /= ol; oz /= ol;
+  const n = 8, ln = sp.len * g, sway = (0.12 * Math.sin(t * 1.3 + sp.phase) + 0.04 * Math.sin(t * 2.6 + 2 * sp.phase)) * opt.windAmt - 1.2 * st.push;
+  let px = BQ_P[0], py = BQ_P[1], pz = BQ_P[2];
+  const pts = BQ_SPTS;
+  pts[0] = px; pts[1] = py; pts[2] = pz;
+  const k = opt.bright * s.dim * s.tone, G = BQ_LOOK.green;
+  const id = BQ_IDS.sprig + sp.n;
+  for (let i = 1; i <= n; i++) {
+    const u = i / n, h = sp.angle - sp.curl * u - sway * u;
+    const ch = Math.cos(h), sh = Math.sin(h);
+    px += (ch * Tn[0] + sh * ox) * ln / n; py += (ch * Tn[1] + sh * oy) * ln / n; pz += (ch * Tn[2] + sh * oz) * ln / n;
+    pts[i * 3] = px; pts[i * 3 + 1] = py; pts[i * 3 + 2] = pz;
+  }
+  for (let i = 0; i < n; i++) {
+    if (!dotProject(cam, pts[i * 3], pts[i * 3 + 1], pts[i * 3 + 2], BQ_Q, 0) || !dotProject(cam, pts[i * 3 + 3], pts[i * 3 + 4], pts[i * 3 + 5], BQ_Q, 3)) continue;
+    dotLine(sub, BQ_Q[0], BQ_Q[1], BQ_Q[2], BQ_Q[3], BQ_Q[4], BQ_Q[5], 0.8 * k, G[0] * 0.85 * k, G[1] * 0.85 * k, G[2] * 0.85 * k, id, 1, 1);
+  }
+  const petal = sp.style === 'rose' ? BQ_LOOK.sprigRose : BQ_LOOK.sprigCream;
+  const fid = BQ_IDS.floret + sp.n;
+  for (const fl of sp.florets) {
+    if (fl.u > g) continue;
+    const i = Math.min(n, Math.round(fl.u * n));
+    let fx = pts[i * 3], fy = pts[i * 3 + 1], fz = pts[i * 3 + 2];
+    if (fl.ped > 0) { fy += fl.ped * 0.7; fx += fl.side * fl.ped * 0.7 * ox; fz += fl.side * fl.ped * 0.7 * oz; }
+    if (!dotProject(cam, fx, fy, fz, BQ_Q, 0)) continue;
+    if (fl.ped > 0 && dotProject(cam, pts[i * 3], pts[i * 3 + 1], pts[i * 3 + 2], BQ_Q, 3)) dotLine(sub, BQ_Q[3], BQ_Q[4], BQ_Q[5], BQ_Q[0], BQ_Q[1], BQ_Q[2], 0.7 * k, G[0] * 0.8 * k, G[1] * 0.8 * k, G[2] * 0.8 * k, id, 1, 1);
+    const op = clamp01((t - sp.open - fl.delay * 0.6) / 0.9);
+    const ob = 1 + 2.2 * (op - 1) ** 3 + 1.2 * (op - 1) ** 2;
+    const r = BQ_SPRIG * fl.size * (0.3 + 0.7 * ob) * cam.focal / BQ_Q[2];
+    const spin = fl.spin + 0.3 * Math.sin(t * 0.9 + sp.phase + i);
+    const sq = 0.75 + 0.25 * Math.sin(fl.spin);
+    if (op < 0.15 || r < 1.2) {
+      dotPut(sub, BQ_Q[0], BQ_Q[1], BQ_Q[2] * 0.999, 1, petal[0] * 0.8 * k, petal[1] * 0.8 * k, petal[2] * 0.8 * k, fid, 1);
+      continue;
+    }
+    const rr = Math.ceil(r);
+    for (let yy = -rr; yy <= rr; yy++) for (let xx = -rr; xx <= rr; xx++) {
+      const X = xx * cam.px, Y = yy;
+      const lx = (X * Math.cos(spin) + Y * Math.sin(spin)), ly = (-X * Math.sin(spin) + Y * Math.cos(spin)) / sq;
+      const rho = Math.hypot(lx, ly) / r, th = Math.atan2(ly, lx);
+      const lobe = 0.28 + 0.72 * Math.pow(Math.abs(Math.cos(2.5 * th)), 0.8);
+      if (rho > lobe) continue;
+      const eye = rho < 0.24;
+      const C = eye ? BQ_LOOK.eye : petal, b = eye ? 1 : 1 - 0.35 * (rho / lobe) ** 4;
+      dotPut(sub, BQ_Q[0] + xx, BQ_Q[1] + yy, BQ_Q[2] * 0.999, b * k, C[0] * b * k, C[1] * b * k, C[2] * b * k, fid, eye ? 1 : 0);
+    }
+  }
+}
+const BQ_SPTS = new Float64Array(30);
+
+function bqDrawTie(sub, cam, t, amt, opt) {
+  if (amt <= 0.01) return;
+  const M = BQ_M, nu = 8, nv = 2, W = nv + 1, cp = cam.pos, C = BQ_LOOK.tie;
+  const h = 0.05 * amt, r = 0.032;
+  for (let i = 0; i <= nu; i++) {
+    const a = Math.PI * (i / nu);                    // the front half of the band, as a ribbon facing the camera
+    const yaw = Math.atan2(cp[0], cp[2]);
+    const x = Math.cos(a) * r, z = Math.sin(a) * r;
+    const wx = x * Math.cos(yaw) + z * Math.sin(yaw), wz = -x * Math.sin(yaw) + z * Math.cos(yaw);
+    for (let j = 0; j <= nv; j++) {
+      const q = (i * W + j) * 3, y = BQ_TIE_Y - h / 2 + h * j / nv + 0.006 * Math.sin(3 * a + t);
+      M.P[q] = wx; M.P[q + 1] = y; M.P[q + 2] = wz;
+      const lit = 0.45 + 0.55 * Math.sin(a) * (0.85 + 0.15 * Math.cos(a + 0.6));
+      M.L[i * W + j] = lit * opt.bright;
+      M.C[q] = C[0] * (0.4 + 0.8 * lit) * opt.bright; M.C[q + 1] = C[1] * (0.4 + 0.8 * lit) * opt.bright + 0.02 * lit; M.C[q + 2] = C[2] * (0.4 + 0.8 * lit) * opt.bright;
+      M.K[i * W + j] = 0;
+    }
+  }
+  drawMesh(sub, cam, M, nu, nv, BQ_IDS.tie);
+}
+
+const BQ_STATS = { heads: 0, open: 0, leaves: 0, stems: 0 };
+function drawBouquet(sub, cam, t, opt) {
+  const st = BQ_ST;
+  BQ_STATS.heads = 0; BQ_STATS.open = 0; BQ_STATS.leaves = 0; BQ_STATS.stems = 0;
+  for (let k = 0; k < BQ_COUNT; k++) {
+    const s = BQ_STEMS[k], S = st[k];
+    if (!S.visible) continue;
+    bqDrawStem(sub, cam, s, S, opt);
+    BQ_STATS.stems++;
+    for (const L of s.leaves) {
+      const q = S.sA + L.f * (1 - S.sA);
+      if (S.grow < q) continue;
+      const accent = L.id & 1 ? T.leaf2 : T.leaf1;
+      const start = Math.max(s.born + bqReach(s, q) + 0.1, Math.min(accent + 0.06 * (L.id % 5), s.born + bqReach(s, q) + 2.5));
+      const unfurl = easeOut(clamp01((t - start) / 1.3));
+      if (unfurl <= 0.02) continue;
+      bqDrawLeaf(sub, cam, s, S, L, t, unfurl, opt);
+      BQ_STATS.leaves++;
+    }
+    for (const sp of s.sprigs) {
+      const q = S.sA + sp.f * (1 - S.sA);
+      if (S.grow < q) continue;
+      let age = t - (s.born + bqReach(s, q) + 0.2);
+      if (k === BQ_HERO) age = Math.min(age, t - (T.rise + 1.2));
+      bqDrawSprig(sub, cam, s, S, sp, t, age, opt);
+    }
+    if (S.head) {
+      const ps = S.pose;
+      ps.camPos = cam.pos; ps.lod = opt.lod; ps.bright = opt.bright * s.dim;
+      ps.flutter = 0.5 + 0.5 * opt.windAmt;
+      if (drawLilyHead(sub, cam, s.P, ps)) { BQ_STATS.heads++; if (ps.progress > 0.5) BQ_STATS.open++; }
+    }
+  }
+  bqDrawTie(sub, cam, t, opt.tie ?? 1, opt);
+  return BQ_STATS;
+}
+
+const BQ_CENTER = [0, 1.05, 0];
+function bqHeadWorld(k) { const S = BQ_ST[k]; return S.head ? S.pose.tip : BQ_STEMS[k].H; }
+
+
+
+const SCRIPT_FONT = {
+  z: { adv: 0.80, p: [-0.02, 0.70, 0.06, 0.98, 0.38, 1.06, 0.56, 0.90, 0.66, 0.80, 0.30, 0.35, 0.06, 0.04, 0.25, 0.16, 0.40, -0.06, 0.58, 0.02, 0.70, 0.06, 0.76, 0.16, 0.80, 0.26] },
+  e: { adv: 0.68, p: [0.00, 0.20, 0.18, 0.32, 0.46, 0.46, 0.50, 0.66, 0.54, 0.88, 0.38, 0.98, 0.27, 0.96, 0.08, 0.92, 0.00, 0.55, 0.07, 0.28, 0.13, 0.04, 0.34, -0.04, 0.50, 0.04, 0.58, 0.08, 0.64, 0.14, 0.68, 0.22] },
+  y: { adv: 0.84, p: [0.00, 0.22, 0.05, 0.45, 0.10, 0.80, 0.14, 0.98, 0.10, 0.55, 0.14, 0.04, 0.34, 0.04, 0.50, 0.04, 0.58, 0.50, 0.62, 0.98, 0.60, 0.40, 0.58, -0.55, 0.42, -0.82, 0.32, -0.96, 0.16, -0.84, 0.24, -0.62, 0.34, -0.30, 0.60, -0.02, 0.84, 0.22] },
+  n: { adv: 0.82, p: [0.00, 0.20, 0.06, 0.60, 0.10, 0.98, 0.16, 0.96, 0.20, 0.92, 0.18, 0.40, 0.16, 0.00, 0.20, 0.60, 0.34, 0.98, 0.48, 0.96, 0.62, 0.94, 0.58, 0.40, 0.58, 0.14, 0.58, 0.00, 0.72, 0.02, 0.82, 0.22] },
+  p: { adv: 0.96, p: [0.00, 0.20, 0.08, 0.55, 0.14, 0.85, 0.20, 1.04, 0.18, 0.40, 0.14, -0.40, 0.10, -0.90, 0.14, -0.40, 0.18, 0.30, 0.19, 0.62, 0.30, 0.92, 0.52, 1.00, 0.60, 0.78, 0.68, 0.55, 0.58, 0.12, 0.36, 0.04, 0.26, 0.02, 0.20, 0.08, 0.18, 0.16, 0.36, 0.10, 0.66, 0.12, 0.96, 0.34] },
+};
+const SCR_SLANT = 0.17;
+const SCRIPT_ID = 450;
+DOT_FLAGS[SCRIPT_ID] = DOT_FX | DOT_TOP;
+const SCRIPT_LOOK = { y: -0.16, z: 0.26, width: 0.74, tint: [0.93, 0.72, 0.77], thick: 2 };
+
+function scrWord(word) {
+  const pts = [];
+  let pen = 0, last = null;
+  const cubic = (x0, y0, x1, y1, x2, y2, x3, y3, n, skipFirst) => {
+    for (let k = skipFirst ? 1 : 0; k <= n; k++) {
+      const q = k / n, m = 1 - q;
+      const a = m * m * m, b = 3 * m * m * q, c = 3 * m * q * q, d = q * q * q;
+      pts.push(a * x0 + b * x1 + c * x2 + d * x3, a * y0 + b * y1 + c * y2 + d * y3);
+    }
+  };
+  for (const ch of word) {
+    const L = SCRIPT_FONT[ch];
+    if (!L) { pen += 0.5; last = null; continue; }
+    const p = L.p;
+    const sx = pen + p[0], sy = p[1];
+    if (last) {
+      const ex = last[0], ey = last[1], gap = Math.hypot(sx - ex, sy - ey);
+      if (gap > 0.01) {
+        const tin = [p[2] - p[0], p[3] - p[1]], tl = Math.hypot(tin[0], tin[1]) || 1;
+        const k = gap / 3;
+        cubic(ex, ey, ex + last[2] * k, ey + last[3] * k, sx - tin[0] / tl * k, sy - tin[1] / tl * k, sx, sy, 6, true);
+      }
+    } else pts.push(sx, sy);
+    for (let j = 2; j + 5 < p.length; j += 6) {
+      const x0 = pen + p[j - 2], y0 = p[j - 1];
+      cubic(x0, y0, pen + p[j], p[j + 1], pen + p[j + 2], p[j + 3], pen + p[j + 4], p[j + 5], 22, true);
+    }
+    const n = p.length, dxo = p[n - 2] - p[n - 4], dyo = p[n - 1] - p[n - 3], dlo = Math.hypot(dxo, dyo) || 1;
+    last = [pen + p[n - 2], p[n - 1], dxo / dlo, dyo / dlo];
+    pen += L.adv;
+  }
+  const n = pts.length / 2, out = new Float64Array(n * 3);
+  let s = 0, minX = Infinity, maxX = -Infinity;
+  for (let k = 0; k < n; k++) {
+    const x = pts[2 * k] + SCR_SLANT * pts[2 * k + 1], y = pts[2 * k + 1];
+    if (k) s += Math.hypot(x - out[3 * k - 3], y - out[3 * k - 2]);
+    out[3 * k] = x; out[3 * k + 1] = y; out[3 * k + 2] = s;
+    if (x < minX) minX = x; if (x > maxX) maxX = x;
+  }
+  return { pts: out, n, len: s, minX, maxX };
+}
+const SCR_WORDS = new Map();
+function scriptWord(word = 'zeynep') { let w = SCR_WORDS.get(word); if (!w) { w = scrWord(word); SCR_WORDS.set(word, w); } return w; }
+
+function scriptFrame(cam, out = { o: [0, 0, 0], r: [1, 0, 0], k: 1 }) {
+  const L = SCRIPT_LOOK, W = scriptWord();
+  out.o[0] = 0; out.o[1] = L.y; out.o[2] = L.z;
+  let rx = cam ? cam.r[0] : 1, rz = cam ? cam.r[2] : 0;
+  const rl = Math.hypot(rx, rz) || 1;
+  out.r[0] = rx / rl; out.r[1] = 0; out.r[2] = rz / rl;
+  out.k = L.width / (W.maxX - W.minX);
+  out.cx = 0.5 * (W.minX + W.maxX); out.cy = 0.42;
+  return out;
+}
+
+function scriptPoint(frame, f, out) {
+  const W = scriptWord(), s = clamp01(f) * W.len;
+  let lo = 0, hi = W.n - 1;
+  while (lo < hi - 1) { const m = (lo + hi) >> 1; if (W.pts[3 * m + 2] <= s) lo = m; else hi = m; }
+  const s0 = W.pts[3 * lo + 2], s1 = W.pts[3 * hi + 2], q = s1 > s0 ? (s - s0) / (s1 - s0) : 0;
+  const x = W.pts[3 * lo] + (W.pts[3 * hi] - W.pts[3 * lo]) * q, y = W.pts[3 * lo + 1] + (W.pts[3 * hi + 1] - W.pts[3 * lo + 1]) * q;
+  return scrWorld(frame, x, y, out);
+}
+function scrWorld(F, x, y, out) {
+  const u = (x - F.cx) * F.k, v = (y - F.cy) * F.k;
+  out[0] = F.o[0] + F.r[0] * u; out[1] = F.o[1] + v; out[2] = F.o[2] + F.r[2] * u;
+  return out;
+}
+
+const SCR_P = new Float64Array(3), SCR_Q = new Float64Array(6);
+function drawScript(sub, cam, t, progress, alpha, frame) {
+  const prog = clamp01(progress);
+  if (prog <= 0 || alpha <= 0.01) return 0;
+  const W = scriptWord(), head = prog * W.len, L = SCRIPT_LOOK, tint = L.tint;
+  let drawn = 0, havePrev = false, px = 0, py = 0, pz = 0;
+  const done = prog >= 1;
+  for (let k = 0; k < W.n; k++) {
+    const s = W.pts[3 * k + 2];
+    let x = W.pts[3 * k], y = W.pts[3 * k + 1];
+    if (s > head) {
+      if (k === 0) break;
+      const s0 = W.pts[3 * k - 1], q = (head - s0) / (s - s0 || 1);
+      x = W.pts[3 * k - 3] + (x - W.pts[3 * k - 3]) * q; y = W.pts[3 * k - 2] + (y - W.pts[3 * k - 2]) * q;
+    }
+    scrWorld(frame, x, y, SCR_P);
+    if (!dotProject(cam, SCR_P[0], SCR_P[1], SCR_P[2], SCR_Q, 0)) { havePrev = false; continue; }
+    if (havePrev) {
+      const behind = (head - Math.min(s, head)) / W.len;
+      let b = 0.92 + (done ? 0 : 0.5 * Math.exp(-behind / 0.03));
+      b *= 1 + 0.1 * Math.sin(t * 1.9 - s * 7.5) + 0.06 * Math.sin(t * 3.1 + s * 13 + 1.3);
+      b *= alpha;
+      dotLine(sub, px, py, pz, SCR_Q[0], SCR_Q[1], SCR_Q[2], 1, tint[0] * b, tint[1] * b, tint[2] * b, SCRIPT_ID, 1, L.thick);
+      drawn++;
+    }
+    px = SCR_Q[0]; py = SCR_Q[1]; pz = SCR_Q[2]; havePrev = true;
+    if (s > head) break;
+  }
+  if (!done && havePrev) {
+    const fl = 0.85 + 0.15 * Math.sin(t * 31);
+    for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) dotPut(sub, px + dx, py + dy, pz * 0.99, 1, 1.0 * fl * alpha, 0.92 * fl * alpha, 0.9 * fl * alpha, SCRIPT_ID, 1);
+    for (let m = 0; m < 6; m++) {
+      const ph = Math.floor(t * 9) + m * 13, life = hash(m, ph, 41);
+      const ox = (hash(m, ph, 42) - 0.5) * 9, oy = (hash(m, ph, 43) - 0.6) * 7;
+      const b = alpha * (0.3 + 0.6 * life);
+      dotPut(sub, px + ox, py + oy, pz * 0.99, 1, tint[0] * b, tint[1] * b, tint[2] * b, SCRIPT_ID, 1);
+    }
+  }
+  return drawn;
+}
+
+function scriptProgress(t, t0, t1) {
+  const u = clamp01((t - t0) / (t1 - t0));
+  return u <= 0 ? 0 : u >= 1 ? 1 : 0.5 * u + 0.5 * smooth(0, 1, u);
+}
+
+
+const BF_ID = 420;
+for (let i = 0; i < 5; i++) { DOT_GROUP[BF_ID + i] = BF_ID; DOT_FLAGS[BF_ID + i] = i < 4 ? DOT_PART : 0; DOT_BG[BF_ID + i] = 0.12; }
+const BF_LOOK = { size: 0.19, wing: [0.74, 0.2, 0.32], pale: [0.9, 0.6, 0.64], cream: [0.96, 0.88, 0.8], body: [0.6, 0.32, 0.3] };
+const BF_TIMES = {
+  arrive: 1.3, land: T.rise, lift: T.pickup + 0.05, settle: T.bloom + 1.9, takeoff: T.centerOpen,
+  write0: T.nameFrom + 0.3, write1: T.lift - 0.35, leave: T.lift, gone: T.lift + 3.4,
+};
+const BF_TB = BF_TIMES;
+
+const BF_SF = scriptFrame(null);
+const BF_PEN_END = scriptPoint(BF_SF, 1, [0, 0, 0]);
+
+const BF_ANCHOR = (() => {
+  bouquetState(BF_TB.land);
+  const bud = bqPerch(BQ_HERO, [0, 0, 0]).slice();
+  bouquetState(BF_TB.settle + 1);
+  const open = bqPerch(BQ_HERO, [0, 0, 0]).slice();
+  const pen0 = scriptPoint(BF_SF, 0, [0, 0, 0]);
+  return { bud, open, pen0 };
+})();
+const BF_ABOVE = [0, 0.042, 0.03];
+const BF_WAY = [
+  [0.0, 0.0, 0.0],                        // filled in: the open hero (where it sits)
+  [0.0, 0.0, 0.0],                        // filled in: take-off point (above the open hero)
+  [0.6, 1.55, 0.4], [0.78, 1.15, -0.4], [0.05, 1.98, -0.5], [-0.72, 1.4, -0.25], [-0.66, 0.92, 0.5],
+  [0.42, 0.62, 0.62], [-0.6, 0.2, 0.55],
+  [0.0, 0.0, 0.0],                        // filled in: the start of the name
+];
+BF_WAY[0] = BF_ANCHOR.open.slice();
+BF_WAY[1] = [BF_ANCHOR.open[0] + 0.05, BF_ANCHOR.open[1] + 0.22, BF_ANCHOR.open[2] + 0.12];
+BF_WAY[BF_WAY.length - 1] = [BF_ANCHOR.pen0[0] + BF_ABOVE[0], BF_ANCHOR.pen0[1] + BF_ABOVE[1], BF_ANCHOR.pen0[2] + BF_ABOVE[2]];
+const BF_WAY_PAD = [BF_ANCHOR.open, ...BF_WAY, BF_WAY[BF_WAY.length - 1]];
+
+const catmull = (p0, p1, p2, p3, f, i) => 0.5 * (2 * p1[i] + (-p0[i] + p2[i]) * f + (2 * p0[i] - 5 * p1[i] + 4 * p2[i] - p3[i]) * f * f + (-p0[i] + 3 * p1[i] - 3 * p2[i] + p3[i]) * f * f * f);
+const bfWobble = (t, s, out) => {
+  out[0] = (Math.sin(t * 1.7 + s) + 0.5 * Math.sin(t * 3.1 + 2 * s)) / 1.5;
+  out[1] = (Math.sin(t * 2.3 + 3 * s) + 0.6 * Math.sin(t * 4.3 + s)) / 1.5;
+  out[2] = Math.sin(t * 1.3 + 5 * s);
+  return out;
+};
+const BF_SEED = 3.7, BF_W = [0, 0, 0];
+
+function bfPath(t, out) {
+  const B = BF_TB;
+  if (t < B.arrive || t > B.gone) return 0;
+  if (t < B.land) {
+    const s = clamp01((t - B.arrive) / (B.land - B.arrive)), e = s * s * (3 - 2 * s), m = 1 - e;
+    const P = BF_ANCHOR.bud;
+    const p0 = [1.45, 2.0, 0.45], c1 = [1.0, 2.15, 0.35], c2 = [P[0] + 0.38, P[1] + 0.28, P[2] + 0.12];
+    for (let i = 0; i < 3; i++) out[i] = m * m * m * p0[i] + 3 * m * m * e * c1[i] + 3 * m * e * e * c2[i] + e * e * e * P[i];
+    const amp = Math.pow(1 - s, 1.3);
+    bfWobble(t, BF_SEED, BF_W);
+    out[0] += (0.5 * Math.cos(s * Math.PI * 3) * 0.055 + BF_W[0] * 0.022) * amp;
+    out[1] += (Math.sin(s * Math.PI * 4) * 0.055 + BF_W[1] * 0.022) * amp;
+    out[2] += BF_W[2] * 0.03 * amp;
+    return 1;
+  }
+  if (t < B.lift) { out[0] = BF_ANCHOR.bud[0]; out[1] = BF_ANCHOR.bud[1]; out[2] = BF_ANCHOR.bud[2]; return 2; }
+  if (t < B.settle) {
+    const u = (t - B.lift) / (B.settle - B.lift), w = Math.pow(Math.sin(Math.PI * u), 0.75);
+    const a = BF_ANCHOR.bud, b = BF_ANCHOR.open, k = smooth(0.2, 0.85, u);
+    bfWobble(t, BF_SEED + 1, BF_W);
+    for (let i = 0; i < 3; i++) out[i] = lerp(a[i], b[i], k);
+    out[0] += w * (0.1 + 0.03 * BF_W[0]); out[1] += w * (0.2 + 0.03 * BF_W[1]); out[2] += w * (0.16 + 0.04 * BF_W[2]);
+    return 1;
+  }
+  if (t < B.takeoff) { out[0] = BF_ANCHOR.open[0]; out[1] = BF_ANCHOR.open[1]; out[2] = BF_ANCHOR.open[2]; return 3; }
+  if (t < B.write0) {
+    const W = BF_WAY_PAD, nseg = BF_WAY.length - 1;
+    const tt = (t - B.takeoff) / (B.write0 - B.takeoff);
+    const w = clamp01(tt + 0.012 * Math.sin(tt * TAU * 3)) * nseg;
+    const i = Math.min(nseg - 1, Math.floor(w)), f = w - i;
+    for (let c = 0; c < 3; c++) out[c] = catmull(W[i], W[i + 1], W[i + 2], W[i + 3], f, c);
+    const fade = smooth(0, 0.08, tt) * (1 - smooth(0.9, 1, tt));
+    bfWobble(t, BF_SEED + 2, BF_W);
+    out[0] += BF_W[0] * 0.025 * fade; out[1] += BF_W[1] * 0.025 * fade; out[2] += BF_W[2] * 0.03 * fade;
+    return 1;
+  }
+  if (t < B.write1) {
+    const pen = scriptPoint(BF_SF, scriptProgress(t, B.write0, B.write1), out);
+    out[0] = pen[0] + BF_ABOVE[0]; out[1] = pen[1] + BF_ABOVE[1]; out[2] = pen[2] + BF_ABOVE[2];
+    return 1;
+  }
+  const end = BF_PEN_END;
+  const s = clamp01((t - B.write1) / (B.gone - B.write1)), go = smooth(0, 1, (t - B.leave) / (B.gone - B.leave));
+  bfWobble(t, BF_SEED + 3, BF_W);
+  out[0] = end[0] + BF_ABOVE[0] + 0.03 * BF_W[0] * (1 - go) + go * go * 1.9;
+  out[1] = end[1] + BF_ABOVE[1] + 0.05 * Math.sin(Math.PI * s) + go * go * 2.4;
+  out[2] = end[2] + BF_ABOVE[2] + go * 0.5;
+  return 1;
+}
+
+function bfRest(t) {
+  const B = BF_TB, r = 0.3;
+  const a = smooth(B.land - r, B.land, t) * (1 - smooth(B.lift, B.lift + r, t));
+  const b = smooth(B.settle - r, B.settle, t) * (1 - smooth(B.takeoff, B.takeoff + r, t));
+  return Math.max(a, b);
+}
+
+function bfWing(t) {
+  const ph = TAU * 3.4 * (t - 0.12 * Math.cos(0.7 * t + BF_SEED) / 0.7);
+  const wave = 0.5 + 0.5 * Math.cos(ph + 0.4 * Math.sin(ph));
+  const glide = smooth(0, 1, (Math.sin(t * 0.9 + BF_SEED) - 0.6) / 0.3) * (t > BF_TB.write0 && t < BF_TB.write1 ? 0.4 : 1);
+  const fly = lerp(lerp(1.4, 0.13, wave), 0.34 + 0.06 * Math.sin(t * 2), glide);
+  const rest = 0.1 + 0.55 * Math.pow(0.5 - 0.5 * Math.cos(TAU * 0.42 * t), 1.5);
+  return { theta: lerp(fly, rest, bfRest(t)), phase: ph, glide };
+}
+
+const BF_P0 = [0, 0, 0], BF_P1 = [0, 0, 0], BF_LIVE = [0, 0, 0];
+const BF_POSE = { mode: 0, pos: [0, 0, 0], dir: [-0.85, 0.5], pitch: 0.4, theta: 0.5, omega: 0, bank: 0, rest: 0 };
+function butterflyPose(t, live) {
+  const mode = bfPath(t, BF_POSE.pos);
+  BF_POSE.mode = mode;
+  if (!mode) return null;
+  const rest = bfRest(t);
+  BF_POSE.rest = rest;
+  if (live && rest > 0) {
+    const A = t < BF_TB.lift + 0.5 ? BF_ANCHOR.bud : BF_ANCHOR.open;
+    for (let i = 0; i < 3; i++) BF_POSE.pos[i] += rest * (live[i] - A[i]);
+  }
+  const m0 = bfPath(t - 0.2, BF_P0), m1 = bfPath(t + 0.2, BF_P1);
+  let vx = 0, vy = 0, vz = 0;
+  if (m0 && m1) { vx = (BF_P1[0] - BF_P0[0]) / 0.4; vy = (BF_P1[1] - BF_P0[1]) / 0.4; vz = (BF_P1[2] - BF_P0[2]) / 0.4; }
+  const sp = Math.hypot(vx, vz), w = smooth(0.04, 0.25, sp) * (1 - rest);
+  let dx = lerp(-0.82, sp > 1e-6 ? vx / sp : -0.82, w), dz = lerp(0.57, sp > 1e-6 ? vz / sp : 0.57, w);
+  let psi = Math.atan2(dz, -dx);
+  const base = Math.abs(psi) < Math.PI / 2 ? 0 : (psi > 0 ? Math.PI : -Math.PI);
+  psi = base + Math.max(-0.95, Math.min(0.95, psi - base));
+  psi += 0.42 * Math.cos(psi) * (1 - rest);
+  BF_POSE.dir[0] = -Math.cos(psi); BF_POSE.dir[1] = Math.sin(psi);
+  const wg = bfWing(t);
+  BF_POSE.theta = wg.theta;
+  BF_POSE.omega = (bfWing(t + 0.01).theta - bfWing(t - 0.01).theta) / 0.02;
+  const climb = Math.max(-0.4, Math.min(0.4, vy / 0.7));
+  const fly = 0.55 + 0.45 * climb + 0.07 * Math.sin(wg.phase - 1.2) * (1 - wg.glide);
+  BF_POSE.pitch = lerp(fly, 0.32 + 0.03 * Math.sin(t * 1.3), rest);
+  BF_POSE.pos[1] += -Math.sin(wg.phase) * 0.011 * (1 - wg.glide) * (1 - rest);
+  BF_POSE.bank = 0.06 * Math.sin(t * 1.7 + BF_SEED);
+  return BF_POSE;
+}
+
+const BF_FORE = [[-0.24, 0.96], [-0.16, 1.02], [-0.05, 1.0], [0.15, 0.9], [0.35, 0.78], [0.55, 0.66], [0.75, 0.56], [0.9, 0.42], [1.0, 0.25], [1.05, 0.1]];
+const BF_HIND = [[0.45, 0.3], [0.62, 0.52], [0.85, 0.64], [1.15, 0.69], [1.45, 0.67], [1.75, 0.58], [1.98, 0.44], [2.15, 0.25], [2.22, 0.1]];
+const BF_RHO = [0.04, 0.24, 0.44, 0.58, 0.72, 0.84, 0.9, 1.0];
+function bfInterp(keys, phi) {
+  if (phi <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) if (phi <= keys[i][0]) { const a = keys[i - 1], b = keys[i]; return a[1] + (b[1] - a[1]) * (phi - a[0]) / (b[0] - a[0]); }
+  return keys[keys.length - 1][1];
+}
+const BF_M = makeMesh(16 * 10);
+const BF_Q = new Float64Array(6), BF_A = [0, 0, 0];
+function bfWorld(R, pos, sz, x, y, z, out) {
+  out[0] = pos[0] + (R[0] * x + R[1] * y + R[2] * z) * sz;
+  out[1] = pos[1] + (R[3] * x + R[4] * y + R[5] * z) * sz;
+  out[2] = pos[2] + (R[6] * x + R[7] * y + R[8] * z) * sz;
+  return out;
+}
+const BF_R = new Float64Array(9);
+function bfRot(dir, pitch, out) {
+  const psi = Math.atan2(dir[1], -dir[0]);
+  const cy = Math.cos(psi), sy = Math.sin(psi), cx = Math.cos(-0.18), sx = Math.sin(-0.18), cz = Math.cos(-pitch), sz = Math.sin(-pitch);
+  const Ry = [cy, 0, sy, 0, 1, 0, -sy, 0, cy], Rx = [1, 0, 0, 0, cx, -sx, 0, sx, cx], Rz = [cz, -sz, 0, sz, cz, 0, 0, 0, 1];
+  const mul = (A, B) => { const C = new Array(9); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) C[r * 3 + c] = A[r * 3] * B[c] + A[r * 3 + 1] * B[3 + c] + A[r * 3 + 2] * B[6 + c]; return C; };
+  const M = mul(mul(Ry, Rx), Rz);
+  for (let i = 0; i < 9; i++) out[i] = M[i];
+  return out;
+}
+
+function bfWingColour(fore, phi, rho, L, out) {
+  let c = L.wing;
+  const pale = 1 - smooth(0.22, 0.45, rho);
+  const band = fore ? smooth(0.48, 0.56, rho) * (1 - smooth(0.7, 0.78, rho)) * (1 - smooth(0.55, 0.8, phi)) : 0;
+  out[0] = lerp(lerp(c[0], L.pale[0], pale), L.cream[0], band);
+  out[1] = lerp(lerp(c[1], L.pale[1], pale), L.cream[1], band);
+  out[2] = lerp(lerp(c[2], L.pale[2], pale), L.cream[2], band);
+  return 1 - smooth(0.86, 0.9, rho);
+}
+const BF_C = [0, 0, 0];
+
+function drawButterfly(sub, cam, pose, t, opt) {
+  if (!pose) return 0;
+  const R = bfRot(pose.dir, pose.pitch, BF_R), sz = BF_LOOK.size, L = BF_LOOK, k = (opt.alpha ?? 1) * (opt.bright ?? 1);
+  if (!dotProject(cam, pose.pos[0], pose.pos[1], pose.pos[2], BF_Q, 0)) return 0;
+  const span = cam.focal / BF_Q[2] * sz;
+  const nphi = opt.lod ? 8 : 12, nr = BF_RHO.length - 1, W = nr + 1, M = BF_M;
+  let drawn = 0;
+  for (let side = 1, wi = 0; side >= -1; side -= 2) {
+    for (let hw = 0; hw < 2; hw++, wi++) {
+      const fore = hw === 1, keys = fore ? BF_FORE : BF_HIND;
+      const p0 = keys[0][0], p1 = keys[keys.length - 1][0], root = fore ? -0.02 : 0.06, lift = fore ? 0.02 : 0, extra = fore ? 0 : 0.03;
+      const wingAt = (phi, rho, out) => {
+        const r = bfInterp(keys, phi) * rho, a = r * Math.sin(phi), b = r * Math.cos(phi);
+        const lag = 0.06 * Math.pow(Math.abs(b), 1.4) + extra;
+        const th = Math.max(-0.1, Math.min(1.9, pose.theta + side * pose.bank - pose.omega * lag * 0.6));
+        const uy = Math.cos(th), uz = side * Math.sin(th), ny = -Math.sin(th) * side, nz = Math.cos(th) * side;
+        return bfWorld(R, pose.pos, sz, root + a, 0.03 + (b + 0.035) * uy + lift * ny, (b + 0.035) * uz + lift * nz, out);
+      };
+      for (let i = 0; i <= nphi; i++) {
+        const phi = p0 + (p1 - p0) * i / nphi;
+        for (let j = 0; j <= nr; j++) {
+          const rho = BF_RHO[j], q = i * W + j;
+          wingAt(phi, rho, BF_A);
+          M.P[q * 3] = BF_A[0]; M.P[q * 3 + 1] = BF_A[1]; M.P[q * 3 + 2] = BF_A[2];
+          const on = bfWingColour(fore, phi, rho, L, BF_C);
+          const sh = (0.8 + 0.2 * Math.sin(Math.PI * rho)) * (0.75 + 0.25 * Math.abs(Math.cos(pose.theta)));
+          const b2 = Math.min(1, sh * 1.1) * k;
+          M.L[q] = b2 * on;
+          M.C[q * 3] = BF_C[0] * (0.4 + 0.6 * b2); M.C[q * 3 + 1] = BF_C[1] * (0.4 + 0.6 * b2); M.C[q * 3 + 2] = BF_C[2] * (0.4 + 0.6 * b2);
+          M.K[q] = 0;
+        }
+      }
+      if (drawMesh(sub, cam, M, nphi, nr, BF_ID + wi)) drawn++;
+      if (span < 6) continue;
+      const veins = fore ? [-0.05, 0.22, 0.55] : [0.8, 1.15, 1.6];
+      const steps = Math.max(4, Math.round(span * 0.6));
+      for (const vp of veins) for (let s2 = 1; s2 < steps; s2++) {
+        wingAt(vp, 0.12 + 0.76 * s2 / steps, BF_A);
+        if (dotProject(cam, BF_A[0], BF_A[1], BF_A[2], BF_Q, 0)) dotDark(sub, BF_Q[0], BF_Q[1], BF_Q[2], BF_ID + wi, 0.05);
+      }
+      const ns = Math.max(3, Math.round(span * (fore ? 0.35 : 0.3)));
+      for (let s2 = 0; s2 < ns; s2++) {
+        wingAt(p0 + (p1 - p0) * (s2 + 0.5) / ns, 0.94, BF_A);
+        if (dotProject(cam, BF_A[0], BF_A[1], BF_A[2], BF_Q, 0)) dotPut(sub, BF_Q[0], BF_Q[1], BF_Q[2] * 0.999, 1, L.cream[0] * k, L.cream[1] * k, L.cream[2] * k, BF_ID + wi, 1);
+      }
+    }
+  }
+  const body = [[0.62, -0.03], [0.07, -0.03], [-0.12, 0.0], [-0.21, 0.01]];
+  const bq = body.map(([x, y]) => { bfWorld(R, pose.pos, sz, x, y, 0, BF_A); return dotProject(cam, BF_A[0], BF_A[1], BF_A[2], BF_Q, 0) ? [BF_Q[0], BF_Q[1], BF_Q[2] * 0.996] : null; });
+  const thick = span > 30 ? 3 : 2;
+  for (let i = 0; i + 1 < bq.length; i++) if (bq[i] && bq[i + 1]) dotLine(sub, bq[i][0], bq[i][1], bq[i][2], bq[i + 1][0], bq[i + 1][1], bq[i + 1][2], 0.8 * k, L.body[0] * k, L.body[1] * k, L.body[2] * k, BF_ID + 4, 1, i === 0 ? thick - 1 : thick);
+  for (const side of [-1, 1]) {
+    const a0 = bfWorld(R, pose.pos, sz, -0.22, 0.03, side * 0.02, [0, 0, 0]), a1 = bfWorld(R, pose.pos, sz, -0.7, 0.25 + 0.04 * Math.sin(t * 2.1), side * 0.07, [0, 0, 0]);
+    if (dotProject(cam, a0[0], a0[1], a0[2], BF_Q, 0) && dotProject(cam, a1[0], a1[1], a1[2], BF_Q, 3)) {
+      dotLine(sub, BF_Q[0], BF_Q[1], BF_Q[2] * 0.996, BF_Q[3], BF_Q[4], BF_Q[5] * 0.996, 0.7 * k, L.body[0] * 1.4 * k, L.body[1] * 1.4 * k, L.body[2] * 1.4 * k, BF_ID + 4, 1, 1);
+      dotPut(sub, BF_Q[3], BF_Q[4], BF_Q[5] * 0.995, 1, L.cream[0] * k, L.cream[1] * k, L.cream[2] * k, BF_ID + 4, 1);
+    }
+  }
+  return drawn;
+}
+
+function butterflyTrail(t) {
+  const path = tb => { const p = [0, 0, 0]; bfPath(tb, p); return p; };
+  const ok = tb => { const m = bfPath(tb, BF_P0); return m === 1 && bfRest(tb) < 0.5; };
+  return trail(tb => (ok(tb) ? path(tb) : [NaN, NaN, NaN]), t, 17, { rate: 26, life: 1.15, spread: 0.035, fall: 0.03 }).filter(p => Number.isFinite(p.x));
+}
+
+
+const SWIRL_ID = 440, SPARK_ID = 441, SPECK_ID = 442;
+DOT_FLAGS[SWIRL_ID] = DOT_FX; DOT_FLAGS[SPARK_ID] = DOT_FX | DOT_TOP; DOT_FLAGS[SPECK_ID] = DOT_FX;
+const SW_CREAM = [0.94, 0.86, 0.82], SW_ROSE = [0.84, 0.4, 0.5], SW_WINE = [0.62, 0.1, 0.2], SW_GOLD = [0.92, 0.64, 0.26];
+const SW_SPEED = 0.48, SW_HOLD = 1.6, SW_FADE = 1.8;
+
+function makeSwirl(t0, anchor, seed, count, length, opt = {}) {
+  const rnd = mulberry(seed * 9973 + 11);
+  const spread = opt.spread ?? TAU, colours = opt.colours || [SW_CREAM, SW_ROSE, SW_WINE];
+  const base = opt.aim === undefined ? TAU * rnd() : opt.aim - spread / 2;
+  const tendrils = [];
+  for (let i = 0; i < count; i++) {
+    const a = base + spread * (i + 0.5) / count + 0.4 * (rnd() - 0.5);
+    const ln = length * (0.75 + 0.4 * rnd());
+    tendrils.push(swTendril(rnd, a, ln, rnd() < 0.5 ? -1 : 1, 0.9 + 0.35 * rnd(), colours[i % colours.length], opt.thick ?? 1.2, 0.2 * rnd(), ln / SW_SPEED * (0.9 + 0.3 * rnd()), opt.fancy ?? true, opt.r0 ?? 0));
+  }
+  const grown = Math.max(...tendrils.map(td => td.delay + td.grow));
+  return { t0, anchor, tendrils, dissolveAt: grown + SW_HOLD, end: grown + SW_HOLD + SW_FADE, depth: opt.depth ?? 0.1 };
+}
+function swTendril(rnd, a0, length, side, turns, col, thick, delay, grow, fancy, r0) {
+  const td = { a0, length, side, turns, col, thick, delay, grow, fancy, r0, bend: 0.15 + 0.45 * rnd(), power: 2.1 + 0.5 * rnd(), seed: TAU * rnd(), rs: Math.floor(rnd() * 1e6), branch: null, seeds: [] };
+  if (fancy && length > 0.14) {
+    td.branchU = 0.3 + 0.2 * rnd();
+    td.branch = swTendril(rnd, 0, length * (0.25 + 0.13 * rnd()), -side, 0.85 + 0.25 * rnd(), col, thick * 0.4, 0, 1, false, 0);
+  }
+  const ns = fancy ? Math.floor(length / 0.05) : 0;
+  for (let i = 0; i < ns; i++) td.seeds.push({ u: 0.1 + 0.85 * rnd(), off: (2.5 + 3.5 * rnd()) * (rnd() < 0.5 ? -1 : 1), ph: TAU * rnd(), col: [SW_CREAM, SW_ROSE, SW_ROSE, SW_GOLD, SW_WINE][Math.floor(rnd() * 5)] });
+  return td;
+}
+
+const SW_A = new Float64Array(3);
+const SW_X = new Float64Array(400), SW_Y = new Float64Array(400), SW_H = new Float64Array(400);
+function swDrawTendril(sub, td, x0, y0, z, a0, kx, ky, t, g, dis, k) {
+  if (g <= 0) return;
+  const lenPx = td.length * ky, n = Math.max(8, Math.min(399, Math.round(lenPx / 0.6)));
+  const step = td.length / (n - 1);
+  let x = x0, y = y0;
+  for (let i = 0; i < n; i++) {
+    const u = i / (n - 1);
+    const h = a0 + td.side * (td.bend * u + td.turns * TAU * Math.pow(u, td.power)) + 0.07 * Math.sin(u * 6 + t * 1.3 + td.seed) * (1 - u);
+    SW_X[i] = x; SW_Y[i] = y; SW_H[i] = h;
+    x += Math.cos(h) * step * kx; y -= Math.sin(h) * step * ky;
+  }
+  const C = td.col;
+  for (let i = 0; i < n; i++) {
+    const u = i / (n - 1);
+    if (u > g) break;
+    if (dis > 0 && hash(td.rs, i, 7) * 0.75 + 0.25 * u <= dis) continue;
+    const nx = Math.sin(SW_H[i]), ny = Math.cos(SW_H[i]);
+    const width = 1 + td.thick * Math.pow(1 - u, 1.2);
+    let b = 0.6 + 0.4 * u;
+    if (g < 1) b += 0.7 * Math.exp(-(((u - g) / 0.025) ** 2));
+    b = Math.min(1.4, b) * k;
+    dotPut(sub, SW_X[i], SW_Y[i], z, 1, C[0] * b, C[1] * b, C[2] * b, SWIRL_ID, 1);
+    if (width > 1.5) dotPut(sub, SW_X[i] - nx, SW_Y[i] - ny, z, 1, C[0] * b, C[1] * b, C[2] * b, SWIRL_ID, 1);
+    if (width > 1.9) dotPut(sub, SW_X[i] + nx, SW_Y[i] + ny, z, 1, C[0] * b, C[1] * b, C[2] * b, SWIRL_ID, 1);
+  }
+  if (g < 1) {
+    const i = Math.min(n - 1, Math.floor(g * (n - 1)));
+    for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) dotPut(sub, SW_X[i] + dx, SW_Y[i] + dy, z * 0.999, 1, SW_CREAM[0] * k, SW_CREAM[1] * k, SW_CREAM[2] * k, SWIRL_ID, 1);
+  }
+  if (!td.fancy) return;
+  const off = 2.8 * td.side;
+  for (let i = 2; i < n; i += 5) {
+    const u = i / (n - 1);
+    if (u > g || u < 0.1 || u > 0.72) continue;
+    if (dis > 0 && hash(td.rs, i, 8) * 0.75 + 0.25 * u <= dis) continue;
+    const b = 0.75 * (0.6 + 0.4 * u) * k;
+    dotPut(sub, SW_X[i] + Math.sin(SW_H[i]) * off, SW_Y[i] + Math.cos(SW_H[i]) * off, z, 1, C[0] * b, C[1] * b, C[2] * b, SWIRL_ID, 1);
+  }
+  for (const sd of td.seeds) {
+    if (sd.u >= g - 0.05 || (dis > 0 && sd.u * 0.5 + 0.5 <= dis)) continue;
+    const i = Math.floor(sd.u * (n - 1));
+    const tw = (0.55 + 0.45 * Math.sin(t * 5 + sd.ph)) * k;
+    dotPut(sub, SW_X[i] + Math.sin(SW_H[i]) * sd.off, SW_Y[i] + Math.cos(SW_H[i]) * sd.off, z, 1, sd.col[0] * tw, sd.col[1] * tw, sd.col[2] * tw, SWIRL_ID, 1);
+  }
+  if (td.branch) {
+    const i = Math.floor(td.branchU * (n - 1));
+    const gb = clamp01((g - td.branchU) / (1 - td.branchU) * 1.3);
+    if (gb > 0) {
+      const bx = SW_X[i], by = SW_Y[i], bh = SW_H[i] - td.side * 0.75;
+      swDrawTendril(sub, td.branch, bx, by, z, bh, kx, ky, t, gb, dis, k);
+    }
+  }
+}
+
+function drawSwirl(sub, cam, sw, t, k = 1) {
+  const age = t - sw.t0;
+  if (age < 0) return true;
+  if (age > sw.end) return false;
+  if (!dotProject(cam, sw.anchor[0], sw.anchor[1], sw.anchor[2], SW_A, 0)) return true;
+  const ky = cam.focal / SW_A[2], kx = ky / cam.px, z = SW_A[2] + sw.depth;
+  const dis = clamp01((age - sw.dissolveAt) / SW_FADE);
+  for (const td of sw.tendrils) {
+    const g = easeOut(clamp01((age - td.delay) / td.grow));
+    const x0 = SW_A[0] + Math.cos(td.a0) * td.r0 * kx, y0 = SW_A[1] - Math.sin(td.a0) * td.r0 * ky;
+    swDrawTendril(sub, td, x0, y0, z, td.a0, kx, ky, t, g, dis, k);
+  }
+  return true;
+}
+
+const SP_DRAG = 2.4;
+function drawBurst(sub, cam, b, t, share = 1, k = 1) {
+  const a = t - b.t0;
+  if (a < 0 || a > b.life[1] + 0.1) return 0;
+  const n = Math.round(b.n * share), cols = b.colours || [SW_CREAM, SW_ROSE, SW_ROSE, SW_GOLD, SW_WINE];
+  const R = cam.r, U = cam.u, F = cam.f;
+  const e = (1 - Math.exp(-SP_DRAG * a)) / SP_DRAG;
+  const lift = (b.up ?? 0.03) * (a / SP_DRAG - e / SP_DRAG);
+  let drawn = 0;
+  for (let i = 0; i < n; i++) {
+    const h1 = hash(i, b.seed, 1), h2 = hash(i, b.seed, 2), h3 = hash(i, b.seed, 3), h4 = hash(i, b.seed, 4), h5 = hash(i, b.seed, 5);
+    const life = b.life[0] + (b.life[1] - b.life[0]) * h3;
+    if (a > life) continue;
+    const v = b.speed[0] + (b.speed[1] - b.speed[0]) * h2;
+    let dx, dy, dz;
+    if (b.dir) {
+      const th = (h1 - 0.5) * (b.cone ?? 1.2), ph = (h5 - 0.5) * (b.cone ?? 1.2);
+      dx = b.dir[0] + th * U[0] + ph * F[0]; dy = b.dir[1] + th * U[1] + ph * F[1]; dz = b.dir[2] + th * U[2] + ph * F[2];
+      const l = Math.hypot(dx, dy, dz) || 1; dx /= l; dy /= l; dz /= l;
+    } else {
+      const th = TAU * h1, ca = Math.cos(th), sa = Math.sin(th), fz = (h5 - 0.5) * 0.6;
+      dx = R[0] * ca + U[0] * sa + F[0] * fz; dy = R[1] * ca + U[1] * sa + F[1] * fz; dz = R[2] * ca + U[2] * sa + F[2] * fz;
+    }
+    const x = b.at[0] + dx * v * e, y = b.at[1] + dy * v * e + lift, z = b.at[2] + dz * v * e;
+    if (!dotProject(cam, x, y, z, SW_A, 0)) continue;
+    const tw = 0.6 + 0.4 * Math.sin(t * 9 + TAU * h4);
+    const br = Math.min(1, (1 - a / life) * 1.4) * tw * k;
+    if (br < 0.05) continue;
+    const C = cols[Math.floor(h4 * cols.length) % cols.length];
+    dotPut(sub, SW_A[0], SW_A[1], SW_A[2] * 0.995, 1, C[0] * br, C[1] * br, C[2] * br, SPARK_ID, 1);
+    if (br > 0.55) for (const [ox, oy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) dotPut(sub, SW_A[0] + ox, SW_A[1] + oy, SW_A[2] * 0.995, 1, C[0] * br * 0.6, C[1] * br * 0.6, C[2] * br * 0.6, SPARK_ID, 1);
+    drawn++;
+  }
+  return drawn;
+}
+
+const SPK_N = 90;
+const SPK = (() => {
+  const rnd = mulberry(4242), out = [];
+  for (let i = 0; i < SPK_N; i++) out.push({ x: -1.5 + 3 * rnd(), y0: 3.2 * rnd(), z: -1.3 + 1.7 * rnd(), vy: 0.024 + 0.05 * rnd(), ph: TAU * rnd(), big: rnd() < 0.35, col: [SW_CREAM, SW_ROSE, SW_GOLD, SW_WINE][Math.floor(rnd() * 4)] });
+  return out;
+})();
+function drawSpecks(sub, cam, t, amt, share = 1) {
+  if (amt <= 0.01) return 0;
+  const n = Math.round(SPK_N * share);
+  let drawn = 0;
+  for (let i = 0; i < n; i++) {
+    const s = SPK[i];
+    let y = (s.y0 + s.vy * t) % 3.2;
+    y -= 0.7;
+    const x = s.x + 0.016 * Math.sin(t * 0.8 + s.ph);
+    if (!dotProject(cam, x, y, s.z, SW_A, 0)) continue;
+    const tw = 0.5 + 0.5 * Math.sin(t * 3 + s.ph);
+    const b = tw * amt * 0.85;
+    if (b < 0.06) continue;
+    const C = s.col;
+    dotPut(sub, SW_A[0], SW_A[1], SW_A[2], 1, C[0] * b, C[1] * b, C[2] * b, SPECK_ID, 1);
+    if (s.big && tw > 0.6) for (const [ox, oy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) dotPut(sub, SW_A[0] + ox, SW_A[1] + oy, SW_A[2], 1, C[0] * b * 0.55, C[1] * b * 0.55, C[2] * b * 0.55, SPECK_ID, 1);
+    drawn++;
+  }
+  return drawn;
+}
+
+
+const TAP_PX = 8;
+const TAP_MS = 300;
+const IN_YAW_PX = 0.0062, IN_PITCH_PX = 0.0048, IN_FRICTION = 3.2, IN_VMAX = 6, IN_STALE_MS = 90;
+
+function makeInputState(o = {}) {
+  return {
+    enabled: false,
+    yaw: o.yaw ?? 0, pitch: o.pitch ?? 0.35, dist: o.dist ?? 3,
+    pitchMin: o.pitchMin ?? -5 * Math.PI / 180, pitchMax: o.pitchMax ?? 70 * Math.PI / 180,
+    distMin: o.distMin ?? 0.5, distMax: o.distMax ?? 12,
+    vyaw: 0, vpitch: 0, ptrs: new Map(), taps: [], pinch: 0, lastMove: 0, idle: 0, used: false,
+  };
+}
+
+const inSpan = s => {
+  const p = [...s.ptrs.values()];
+  return p.length < 2 ? 0 : Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+};
+
+function inputDown(s, id, x, y, ms) {
+  if (!s.enabled) return;
+  s.ptrs.set(id, { x, y, x0: x, y0: y, t0: ms, tLast: ms, travel: 0, tap: s.ptrs.size === 0 });
+  if (s.ptrs.size >= 2) {
+    for (const p of s.ptrs.values()) p.tap = false;
+    s.pinch = inSpan(s);
+  }
+  s.vyaw = 0; s.vpitch = 0; s.idle = 0;
+}
+
+function inputMove(s, id, x, y, ms) {
+  const p = s.ptrs.get(id);
+  if (!p || !s.enabled) return;
+  const dx = x - p.x, dy = y - p.y, dt = Math.max(1 / 240, (ms - p.tLast) / 1000);
+  p.travel = Math.max(p.travel, Math.hypot(x - p.x0, y - p.y0));
+  if (p.travel >= TAP_PX) p.tap = false;
+  p.x = x; p.y = y; p.tLast = ms;
+  s.idle = 0;
+  if (s.ptrs.size >= 2) {
+    const sp = inSpan(s);
+    if (s.pinch > 0 && sp > 0) s.dist = clamp(s.dist * s.pinch / sp, s.distMin, s.distMax);
+    s.pinch = sp;
+    s.used = true;
+    return;
+  }
+  if (p.tap) return;
+  const dyaw = -dx * IN_YAW_PX, dpitch = dy * IN_PITCH_PX;
+  s.yaw += dyaw;
+  s.pitch = clamp(s.pitch + dpitch, s.pitchMin, s.pitchMax);
+  s.vyaw = clamp(0.5 * s.vyaw + 0.5 * dyaw / dt, -IN_VMAX, IN_VMAX);
+  s.vpitch = clamp(0.5 * s.vpitch + 0.5 * dpitch / dt, -IN_VMAX, IN_VMAX);
+  s.lastMove = ms;
+  s.used = true;
+}
+
+function inputUp(s, id, x, y, ms, cancel = false) {
+  const p = s.ptrs.get(id);
+  if (!p) return;
+  if (s.enabled && !cancel && (x !== p.x || y !== p.y)) inputMove(s, id, x, y, ms);
+  s.ptrs.delete(id);
+  if (s.ptrs.size < 2) s.pinch = 0;
+  if (!s.enabled || cancel) { s.vyaw = 0; s.vpitch = 0; return; }
+  if (p.tap && p.travel < TAP_PX && ms - p.t0 < TAP_MS) { s.taps.push({ x, y }); s.used = true; }
+  if (ms - s.lastMove > IN_STALE_MS || s.ptrs.size > 0) { s.vyaw = 0; s.vpitch = 0; }
+}
+
+function inputWheel(s, deltaY) {
+  if (!s.enabled) return;
+  s.dist = clamp(s.dist * Math.exp(clamp(deltaY, -400, 400) * 0.0012), s.distMin, s.distMax);
+  s.idle = 0; s.used = true;
+}
+
+function inputStep(s, dtS) {
+  const dt = clamp(dtS || 0, 0, 0.1);
+  s.idle += dt;
+  if (s.ptrs.size > 0) return s;
+  if (s.vyaw || s.vpitch) {
+    s.yaw += s.vyaw * dt;
+    s.pitch += s.vpitch * dt;
+    if (s.pitch < s.pitchMin || s.pitch > s.pitchMax) { s.pitch = clamp(s.pitch, s.pitchMin, s.pitchMax); s.vpitch = 0; }
+    const k = Math.exp(-IN_FRICTION * dt);
+    s.vyaw *= k; s.vpitch *= k;
+    if (Math.abs(s.vyaw) < 1e-3) s.vyaw = 0;
+    if (Math.abs(s.vpitch) < 1e-3) s.vpitch = 0;
+  }
+  return s;
+}
+
+function takeTaps(s) {
+  const out = s.taps;
+  s.taps = [];
+  return out;
+}
+
+function inputReset(s) {
+  s.ptrs.clear(); s.taps = []; s.vyaw = 0; s.vpitch = 0; s.pinch = 0; s.idle = 0; s.used = false;
+}
+
+function makeInput(el, o = {}) {
+  const s = makeInputState(o);
+  const onButton = e => !!(e.target && e.target.closest && e.target.closest('button'));
+  el.addEventListener('pointerdown', e => {
+    if (!s.enabled || onButton(e)) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    try { el.setPointerCapture(e.pointerId); } catch (err) { }
+    inputDown(s, e.pointerId, e.clientX, e.clientY, e.timeStamp);
+  });
+  el.addEventListener('pointermove', e => inputMove(s, e.pointerId, e.clientX, e.clientY, e.timeStamp));
+  el.addEventListener('pointerup', e => inputUp(s, e.pointerId, e.clientX, e.clientY, e.timeStamp));
+  el.addEventListener('pointercancel', e => inputUp(s, e.pointerId, e.clientX, e.clientY, e.timeStamp, true));
+  el.addEventListener('lostpointercapture', e => { if (s.ptrs.has(e.pointerId)) inputUp(s, e.pointerId, e.clientX, e.clientY, e.timeStamp, true); });
+  el.addEventListener('wheel', e => inputWheel(s, e.deltaY * (e.deltaMode === 1 ? 33 : 1)), { passive: true });
+  return s;
+}
+
+
+
+function makeView(R, SX = 3, SY = 4) {
+  const sy = SY >= 3 ? 4 : 2, sx = 2;
+  return { R, sub: makeSub(R.cols, R.rows, sx, sy), SX: sx, SY: sy, px: (R.CW / sx) / (R.CH / sy), ax: R.CW / sx, ay: R.CH / sy };
+}
+
+function viewCamera(view, pos, target, fovY) {
+  return makeCamera({ pos, target, fovY, w: view.sub.w, h: view.sub.h, px: view.px });
+}
+
+const SCENE_TUNE = { gain: 1.05, bg: 1, floor: 0.17, depthGap: 0.012, partGap: 0.004, glowK: 0.45 };
+const SCENE_PROF = { on: false, t: {} };
+const SCENE_STATS = { heads: 0, open: 0, leaves: 0, name: 0, butterfly: 0, cells: 0, dots: 0, swirls: 0, sparks: 0 };
+const scMark = (k, t0) => { if (SCENE_PROF.on) { const n = performance.now(); SCENE_PROF.t[k] = (SCENE_PROF.t[k] || 0) + n - t0; return n; } return 0; };
+
+const scTrack = (keys, f = 'v') => { const tr = camTrack(keys.map(([t, v]) => ({ t, [f]: v })), [f]); return t => tr(t)[f]; };
+const SC_BRIGHT = scTrack([
+  [0, 0.9], [T.rise, 0.95], [T.swell, 1], [T.hush, 1], [T.hush + 0.6 * BAR, 0.8], [T.pickup, 0.84], [T.bloom, 0.92],
+  [T.bloom + 0.6, 1.04], [T.lift - 0.05, 1.02], [T.lift + 0.4, 1.1], [T.fadeFrom, 1.06], [T.end, 0.9],
+]);
+const SC_GLOW = scTrack([
+  [0, 0.25], [T.rise, 0.42], [T.swell, 0.42], [T.hush, 0.46], [T.pickup, 0.4], [T.bloom, 0.45], [T.bloom + 1.5, 0.62],
+  [T.lift - 0.05, 0.6], [T.lift + 0.4, 0.75], [T.fadeFrom, 0.66], [T.end, 0.5],
+]);
+const SC_SPECKS = scTrack([[T.fadeIn, 0], [T.firstDrop, 0.75], [T.rise, 0.9], [T.hush, 0.7], [T.bloom, 1], [T.end, 0.85]]);
+
+const SC_SWIRLS = (() => {
+  const out = [];
+  bouquetState(T.rise);
+  const bud = bqPerch(BQ_HERO, [0, 0, 0]).slice();
+  out.push(makeSwirl(T.rise, bud, 1, 7, 0.52, { r0: 0.022, thick: 1.6, fancy: true, depth: 0.25 }));
+  out.push(makeSwirl(T.rise + 0.45, bud, 2, 5, 0.23, { r0: 0.065, thick: 0.8, fancy: false, depth: 0.25 }));
+  for (let k = 0; k < BQ_COUNT; k++) {
+    const s = BQ_STEMS[k];
+    if (!(s.bloomAt < T.end)) continue;
+    bouquetState(s.bloomAt + 0.6);
+    const tip = bqHeadWorld(k).slice();
+    const side = s.ang > 0 ? 1 : -1, aim = Math.PI / 2 - s.ang * 1.5 - side * 0.6;
+    const cols = s.style === 'cream' ? [SW_CREAM, SW_ROSE] : [SW_ROSE, SW_WINE];
+    out.push(makeSwirl(s.bloomAt + 0.6, tip, 10 + k, 3, 0.15, { r0: BQ_LEN * s.size * 0.75, thick: 0.7, fancy: true, spread: 2.4, aim, colours: cols, depth: 0.2 }));
+  }
+  let j = 0;
+  for (const st of SNARE_T) {
+    if (st < T.centerOpen + 1 || st > T.fadeFrom) continue;
+    if (j++ % 2) continue;
+    const k = Math.floor(hash(j, 3, 97) * 8);
+    bouquetState(st);
+    const tip = bqHeadWorld(k), a = TAU * hash(j, 4, 97), r = BQ_LEN * (0.9 + 0.4 * hash(j, 5, 97));
+    out.push(makeSwirl(st, [tip[0] + Math.cos(a) * r, tip[1] + Math.sin(a) * r, tip[2] - 0.05], 40 + j, 2, 0.17, { thick: 0.7, fancy: true, depth: 0.15 }));
+  }
+  return out;
+})();
+
+const SC_BURSTS = (() => {
+  const out = [];
+  bouquetState(T.rise);
+  const bud = bqPerch(BQ_HERO, [0, 0, 0]).slice();
+  out.push({ t0: T.rise, at: bud, n: 60, speed: [0.1, 0.42], life: [1.0, 1.8], seed: 11, up: 0.03 });
+  for (let k = 0; k < BQ_COUNT; k++) {
+    const s = BQ_STEMS[k];
+    if (!(s.bloomAt < T.end)) continue;
+    bouquetState(s.bloomAt + 0.2);
+    const tip = bqHeadWorld(k).slice();
+    const big = k === BQ_HERO;
+    out.push({ t0: s.bloomAt, at: tip, n: big ? 96 : 22, speed: big ? [0.18, 0.7] : [0.08, 0.3], life: big ? [1.2, 2.4] : [0.8, 1.5], seed: 20 + k, up: 0.04,
+      colours: s.style === 'cream' ? [SW_CREAM, SW_CREAM, SW_ROSE, SW_GOLD] : [SW_ROSE, SW_ROSE, SW_WINE, SW_GOLD, SW_CREAM] });
+  }
+  bouquetState(T.lift);
+  for (let k = 0; k < 8; k++) {
+    const tip = bqHeadWorld(k).slice();
+    out.push({ t0: T.lift + 0.06 * k, at: tip, n: 9, speed: [0.25, 0.6], life: [1.2, 2.2], seed: 60 + k, up: 0.05, dir: [1, 0.3, 0.1], cone: 1.4 });
+  }
+  for (const [tk, seed] of [[T.leaf1, 80], [T.leaf2, 81]]) {
+    bouquetState(tk);
+    out.push({ t0: tk, at: bqHeadWorld(seed === 80 ? 2 : 3).slice(), n: 14, speed: [0.06, 0.2], life: [0.7, 1.3], seed, up: 0.02, colours: [SW_GOLD, SW_CREAM] });
+  }
+  return out;
+})();
+
+const SC_TAPS = [];
+function scTaps(ia, cam, t) {
+  SC_TAPS.length = 0;
+  if (!ia || !ia.taps) return SC_TAPS;
+  const o = [0, 0, 0];
+  for (const p of ia.taps) {
+    if (p._at === undefined) {
+      let best = -1, bd = Infinity, depth = 0;
+      const sx = Number.isFinite(p.sx) ? p.sx : cam.w / 2, sy = Number.isFinite(p.sy) ? p.sy : cam.h / 2;
+      for (let k = 0; k < 8; k++) {
+        const h = bqHeadWorld(k);
+        if (!dotProject(cam, h[0], h[1], h[2], o, 0)) continue;
+        const d = Math.hypot((o[0] - sx) * cam.px, o[1] - sy) / (cam.focal / o[2] * BQ_LEN);
+        if (d < bd) { bd = d; best = k; depth = o[2]; }
+      }
+      p._lily = bd < 1.6 ? best : -1;
+      const dist = depth || Math.hypot(cam.pos[0], cam.pos[1] - 1, cam.pos[2]);
+      p._at = unproject(cam, sx, sy, dist);
+    }
+    SC_TAPS.push({ t: p.t, lily: p._lily, at: p._at });
+  }
+  return SC_TAPS;
+}
+
+const SC_PERCH = [0, 0, 0];
+const SC_BOPT = { lod: 0, bright: 1, windAmt: 1, tie: 1 };
+const SC_TAPB = { t0: 0, at: null, n: 18, speed: [0.12, 0.38], life: [0.8, 1.4], seed: 0, up: 0.03 };
+
+function renderStory(t, view, grid, fx, ia, bgx) {
+  const live = !!(ia && ia.active) || t >= T.end;
+  const out = { shake: [0, 0], glow: 0 };
+  const aspect = viewAspect(view);
+  const c = shotCamera(t, aspect, ia);
+  const cam = viewCamera(view, c.pos, c.target, c.fov);
+  const share = view.particles ?? 1, lod = view.lod ?? 0;
+  const ts = Math.min(t, T.end);
+  const bloomFlash = t >= T.bloom ? Math.exp(-(t - T.bloom) / 0.35) : 0;
+  const liftFlash = t >= T.lift ? Math.exp(-(t - T.lift) / 0.3) : 0;
+  const kick = t > T.bloom + 0.5 && t < T.end ? impulse(t, KICK_T, 0.16) : 0;
+  const breath = live ? 0.03 * Math.sin(TAU * (t - T.end) / 7) : 0;
+  const bright = SC_BRIGHT(ts) + 0.16 * bloomFlash + 0.07 * liftFlash + 0.04 * kick + breath;
+  let pt = SCENE_PROF.on ? performance.now() : 0;
+
+  const sub = view.sub;
+  subClear(sub);
+  const taps = live ? scTaps(ia, cam, t) : null;
+  bouquetState(t, { taps });
+  const vis = smooth(T.fadeIn, T.fadeIn + 1.2, t);
+  SC_BOPT.lod = lod; SC_BOPT.bright = bright * vis; SC_BOPT.windAmt = 0; SC_BOPT.tie = smooth(T.rise + 1, T.leaf2, t);
+  SC_BOPT.windAmt = live ? 0.8 : 1;
+  const bs = drawBouquet(sub, cam, t, SC_BOPT);
+  SCENE_STATS.heads = bs.heads; SCENE_STATS.open = bs.open; SCENE_STATS.leaves = bs.leaves;
+  pt = scMark('bouquet', pt);
+
+  bqPerch(BQ_HERO, SC_PERCH);
+  const pose = butterflyPose(t, SC_PERCH);
+  SCENE_STATS.butterfly = pose ? drawButterfly(sub, cam, pose, t, { alpha: 1, bright: Math.min(1.1, bright), lod }) : 0;
+  if (pose) {
+    const tr = butterflyTrail(t), o = [0, 0, 0], cols = [SW_CREAM, SW_ROSE, SW_GOLD];
+    for (let i = 0; i < tr.length; i++) {
+      const p = tr[i];
+      if (!dotProject(cam, p.x, p.y, p.z, o, 0)) continue;
+      const C = cols[p.k % 3], b = Math.min(1, p.a) * 0.95;
+      dotPut(sub, o[0], o[1], o[2], 1, C[0] * b, C[1] * b, C[2] * b, SPARK_ID, 1);
+    }
+  }
+  pt = scMark('butterfly', pt);
+
+  const np = scriptProgress(t, BF_TIMES.write0, BF_TIMES.write1);
+  SCENE_STATS.name = np > 0 ? drawScript(sub, cam, t, np, (0.95 + 0.12 * smooth(T.lift, T.lift + 0.4, ts)) * (1 - 0.12 * smooth(T.fadeFrom, T.end, ts)), scriptFrame(cam)) : 0;
+
+  let nsw = 0;
+  for (const sw of SC_SWIRLS) if (t >= sw.t0 && t <= sw.t0 + sw.end) { drawSwirl(sub, cam, sw, t, 1); nsw++; }
+  SCENE_STATS.swirls = nsw;
+  let nsp = 0;
+  for (const b of SC_BURSTS) nsp += drawBurst(sub, cam, b, t, share, 1);
+  if (taps) for (let i = 0; i < taps.length; i++) {
+    const p = taps[i];
+    if (t < p.t || t - p.t > 1.6 || !p.at) continue;
+    SC_TAPB.t0 = p.t; SC_TAPB.at = p.at; SC_TAPB.seed = 900 + Math.round(p.t * 100) % 9973;
+    nsp += drawBurst(sub, cam, SC_TAPB, t, share, 1);
+  }
+  SCENE_STATS.sparks = nsp;
+  drawSpecks(sub, cam, t, SC_SPECKS(ts) * vis, share);
+  pt = scMark('fx', pt);
+
+  resolveDots(sub, grid, { gain: SCENE_TUNE.gain, bg: SCENE_TUNE.bg, floor: SCENE_TUNE.floor, depthGap: SCENE_TUNE.depthGap, partGap: SCENE_TUNE.partGap });
+  SCENE_STATS.cells = DOT_STATS.cells; SCENE_STATS.dots = DOT_STATS.dots;
+  pt = scMark('resolve', pt);
+
+  const dpr = view.R.dpr || 1;
+  const shk = 3 * dpr * bloomFlash * bloomFlash;
+  out.shake[0] = Math.round(shk * Math.sin(t * 83));
+  out.shake[1] = Math.round(shk * Math.cos(t * 71));
+  out.glow = (SC_GLOW(ts) + 0.25 * bloomFlash + 0.12 * liftFlash) * vis * SCENE_TUNE.glowK;
+  return out;
+}
+
+
+const FONT = "Consolas, 'Cascadia Mono', 'SF Mono', Menlo, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace";
+const R = {
+  W: 1, H: 1, CW: 4, CH: 6, cols: 1, rows: 1, offX: 0, offY: 0, fontPx: 10, dpr: 1, cssW: 1, cssH: 1,
+  gl: null, glBuf: null, glTex: null, glU: null, glData: new Float32Array(7),
+  slotsX: 1, slotMax: 1, slotUsed: 0, slotMap: new Map(), noGL: false,
+};
+let bgc, bg, cv, ctx, glc, fxc, fx, lyc, ly, atlas, actx, glowA, gA, glowB, gB;
+
+function initRender(opts) {
+  bgc = document.getElementById('bg'); bg = bgc.getContext('2d', { alpha: false });
+  cv = document.getElementById('c'); ctx = cv.getContext('2d', { alpha: true });
+  glc = document.getElementById('gl');
+  fxc = document.getElementById('fx'); fx = fxc.getContext('2d');
+  lyc = document.getElementById('ly'); ly = lyc.getContext('2d');
+  atlas = document.createElement('canvas'); actx = atlas.getContext('2d');
+  glowA = document.createElement('canvas'); gA = glowA.getContext('2d');
+  glowB = document.createElement('canvas'); gB = glowB.getContext('2d');
+  R.noGL = !!(opts && opts.noGL);
+  R.gl = R.noGL ? null : glInit();
+}
+
+const layers = () => ({ bg, fx, ly, W: R.W, H: R.H, dpr: R.dpr });
+const dims = () => R;
+
+function resizeRender(cssW, cssH, dpr, fontOverride) {
+  R.dpr = dpr; R.cssW = cssW; R.cssH = cssH;
+  R.W = Math.round(cssW * dpr); R.H = Math.round(cssH * dpr);
+  for (const c of [cv, bgc, fxc, lyc]) { c.width = R.W; c.height = R.H; }
+  const f = fontOverride || Math.max(6, Math.min(11, Math.sqrt(cssW * cssH / 9500)));
+  R.fontPx = f * dpr;
+  actx.font = `${R.fontPx}px ${FONT}`;
+  R.CW = Math.max(3, Math.round(actx.measureText('M').width));
+  R.CH = Math.max(5, Math.round(R.fontPx * 1.18));
+  R.cols = Math.max(10, Math.floor(R.W / R.CW)); R.rows = Math.max(10, Math.floor(R.H / R.CH));
+  R.offX = Math.floor((R.W - R.cols * R.CW) / 2); R.offY = Math.floor((R.H - R.rows * R.CH) / 2);
+  if (R.gl && !glSetup()) R.gl = null;
+  if (!R.gl) {
+    R.slotsX = Math.max(1, Math.floor(2048 / R.CW));
+    const slotsY = Math.max(1, Math.floor(2048 / R.CH));
+    atlas.width = R.slotsX * R.CW; atlas.height = slotsY * R.CH;
+    R.slotMax = R.slotsX * slotsY;
+    resetAtlas();
+  }
+  glc.style.display = R.gl ? '' : 'none';
+  cv.style.display = R.gl ? 'none' : '';
+  document.documentElement.setAttribute('data-renderer', R.gl ? 'webgl' : '2d');
+  glowA.width = Math.max(1, Math.round(R.W / 4)); glowA.height = Math.max(1, Math.round(R.H / 4));
+  glowB.width = Math.max(1, Math.round(R.W / 16)); glowB.height = Math.max(1, Math.round(R.H / 16));
+  gA.imageSmoothingQuality = 'high'; gB.imageSmoothingQuality = 'high';
+  return R;
+}
+
+function resetAtlas() {
+  actx.setTransform(1, 0, 0, 1, 0, 0);
+  actx.clearRect(0, 0, atlas.width, atlas.height);
+  actx.font = `${R.fontPx}px ${FONT}`;
+  actx.textAlign = 'center';
+  actx.textBaseline = 'middle';
+  R.slotMap.clear();
+  R.slotUsed = 0;
+  R.atlasGen = (R.atlasGen || 0) + 1;
+}
+
+const q5 = v => (v <= 0 ? 0 : v >= 1 ? 31 : Math.round(v * 31));
+function slotFor(gi, r, g, b) {
+  const key = gi * 32768 + ((q5(r) << 10) | (q5(g) << 5) | q5(b));
+  let s = R.slotMap.get(key);
+  if (s === undefined) {
+    if (R.slotUsed >= R.slotMax) resetAtlas();
+    s = R.slotUsed++;
+    const sx = (s % R.slotsX) * R.CW, sy = ((s / R.slotsX) | 0) * R.CH;
+    actx.save();
+    actx.beginPath(); actx.rect(sx, sy, R.CW, R.CH); actx.clip();
+    actx.fillStyle = `rgb(${q5(r) * 8.226 | 0},${q5(g) * 8.226 | 0},${q5(b) * 8.226 | 0})`;
+    paintGlyph(actx, gi, sx, sy, R.CW, R.CH);
+    actx.restore();
+    R.slotMap.set(key, s);
+  }
+  return s;
+}
+
+function flush2d(grid, sx, sy) {
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = 1;
+  ctx.clearRect(0, 0, R.W, R.H);
+  const { G, RGB, cols, N } = grid, BG = grid.BG;
+  if (!R.cellSlot || R.cellSlot.length < N) R.cellSlot = new Int32Array(N);
+  const CS = R.cellSlot;
+  for (let pass = 0, gen = -1; pass < 2 && gen !== R.atlasGen; pass++) {
+    gen = R.atlasGen;
+    for (let i = 0; i < N; i++) if (G[i] >= 0) CS[i] = slotFor(G[i], RGB[i * 3], RGB[i * 3 + 1], RGB[i * 3 + 2]);
+  }
+  for (let i = 0; i < N; i++) {
+    const gi = G[i];
+    if (gi < 0) continue;
+    const o = i * 3;
+    const r = (i / cols) | 0, c = i - r * cols;
+    const bk = BG ? BG[i] : 0;
+    if (bk > 0.01) {
+      const q = v => Math.max(0, Math.min(255, Math.round(v * bk * 255)));
+      ctx.fillStyle = `rgb(${q(RGB[o])},${q(RGB[o + 1])},${q(RGB[o + 2])})`;
+      ctx.fillRect(R.offX + sx + c * R.CW, R.offY + sy + r * R.CH, R.CW, R.CH);
+    }
+    const s = CS[i];
+    ctx.drawImage(atlas, (s % R.slotsX) * R.CW, ((s / R.slotsX) | 0) * R.CH, R.CW, R.CH,
+      R.offX + sx + c * R.CW, R.offY + sy + r * R.CH, R.CW, R.CH);
+  }
+}
+
+function glInit() {
+  let g = null;
+  try { g = glc.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: true }); } catch (e) { return null; }
+  if (!g) return null;
+  const VS = `
+    attribute vec2 aCell; attribute float aGlyph; attribute vec3 aColor; attribute float aBg;
+    uniform vec2 uRes, uCell, uOff; uniform float uPt;
+    varying float vGlyph; varying vec3 vColor; varying float vBg;
+    void main() {
+      vec2 p = uOff + aCell * uCell + uPt * 0.5;
+      vec2 c = p / uRes * 2.0 - 1.0;
+      gl_Position = vec4(c.x, -c.y, 0.0, 1.0);
+      gl_PointSize = uPt;
+      vGlyph = aGlyph; vColor = aColor; vBg = aBg;
+    }`;
+  const FS = `
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+    precision highp float;
+    #else
+    precision mediump float;
+    #endif
+    uniform sampler2D uAtlas; uniform vec2 uCell, uAtlasSize; uniform float uPt, uAtlasCols;
+    varying float vGlyph; varying vec3 vColor; varying float vBg;
+    void main() {
+      vec2 q = gl_PointCoord * uPt;
+      if (q.x >= uCell.x || q.y >= uCell.y) discard;
+      float gy = floor((vGlyph + 0.5) / uAtlasCols);
+      float gx = vGlyph - gy * uAtlasCols;
+      float a = texture2D(uAtlas, (vec2(gx, gy) * uCell + q) / uAtlasSize).a;
+      float m = a + vBg * (1.0 - a);
+      if (m < 0.01) discard;
+      gl_FragColor = vec4(vColor * m, m);
+    }`;
+  try {
+    const sh = (type, src) => {
+      const s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s);
+      if (!g.getShaderParameter(s, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(s));
+      return s;
+    };
+    const p = g.createProgram();
+    g.attachShader(p, sh(g.VERTEX_SHADER, VS)); g.attachShader(p, sh(g.FRAGMENT_SHADER, FS));
+    g.linkProgram(p);
+    if (!g.getProgramParameter(p, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(p));
+    g.useProgram(p);
+    const U = {};
+    for (const n of ['uRes', 'uCell', 'uOff', 'uPt', 'uAtlas', 'uAtlasSize', 'uAtlasCols']) U[n] = g.getUniformLocation(p, n);
+    U.aCell = g.getAttribLocation(p, 'aCell'); U.aGlyph = g.getAttribLocation(p, 'aGlyph'); U.aColor = g.getAttribLocation(p, 'aColor'); U.aBg = g.getAttribLocation(p, 'aBg');
+    R.glU = U;
+  } catch (e) { return null; }
+  R.glBuf = g.createBuffer();
+  R.glTex = g.createTexture();
+  g.enable(g.BLEND);
+  g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
+  glc.addEventListener('webglcontextlost', ev => { ev.preventDefault(); R.gl = null; resizeRender(R.cssW, R.cssH, R.dpr); });
+  return g;
+}
+
+function glSetup() {
+  const gl = R.gl, U = R.glU;
+  const pt = Math.max(R.CW, R.CH) + (Math.max(R.CW, R.CH) & 1);
+  const range = gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE);
+  if (!range || range[1] < pt) return false;
+  glc.width = R.W; glc.height = R.H;
+  gl.viewport(0, 0, R.W, R.H);
+  const ac = Math.max(1, Math.floor(2048 / R.CW));
+  atlas.width = ac * R.CW; atlas.height = Math.ceil(GLYPHS.length / ac) * R.CH;
+  actx.font = `${R.fontPx}px ${FONT}`; actx.textAlign = 'center'; actx.textBaseline = 'middle'; actx.fillStyle = '#fff';
+  GLYPHS.forEach((ch, i) => {
+    const sx = (i % ac) * R.CW, sy = Math.floor(i / ac) * R.CH;
+    actx.save(); actx.beginPath(); actx.rect(sx, sy, R.CW, R.CH); actx.clip();
+    paintGlyph(actx, i, sx, sy, R.CW, R.CH);
+    actx.restore();
+  });
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, R.glTex);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlas);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.uniform2f(U.uRes, R.W, R.H); gl.uniform2f(U.uCell, R.CW, R.CH); gl.uniform2f(U.uOff, R.offX, R.offY);
+  gl.uniform1f(U.uPt, pt); gl.uniform1i(U.uAtlas, 0);
+  gl.uniform2f(U.uAtlasSize, atlas.width, atlas.height); gl.uniform1f(U.uAtlasCols, ac);
+  R.glData = new Float32Array(R.cols * R.rows * 7);
+  gl.bindBuffer(gl.ARRAY_BUFFER, R.glBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, R.glData.byteLength, gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(U.aCell); gl.vertexAttribPointer(U.aCell, 2, gl.FLOAT, false, 28, 0);
+  gl.enableVertexAttribArray(U.aGlyph); gl.vertexAttribPointer(U.aGlyph, 1, gl.FLOAT, false, 28, 8);
+  gl.enableVertexAttribArray(U.aColor); gl.vertexAttribPointer(U.aColor, 3, gl.FLOAT, false, 28, 12);
+  gl.enableVertexAttribArray(U.aBg); gl.vertexAttribPointer(U.aBg, 1, gl.FLOAT, false, 28, 24);
+  return true;
+}
+
+function flushGL(grid, sx, sy) {
+  const gl = R.gl, d = R.glData;
+  const { G, RGB, cols, N } = grid, BG = grid.BG;
+  let n = 0;
+  for (let i = 0; i < N; i++) {
+    const gi = G[i];
+    if (gi < 0) continue;
+    const r = (i / cols) | 0, o = n * 7, ci = i * 3;
+    d[o] = i - r * cols; d[o + 1] = r; d[o + 2] = gi;
+    d[o + 3] = RGB[ci]; d[o + 4] = RGB[ci + 1]; d[o + 5] = RGB[ci + 2];
+    d[o + 6] = BG ? BG[i] : 0;
+    n++;
+  }
+  gl.uniform2f(R.glU.uOff, R.offX + sx, R.offY + sy);
+  gl.clearColor(0, 0, 0, 0);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  if (n) { gl.bufferSubData(gl.ARRAY_BUFFER, 0, d.subarray(0, n * 7)); gl.drawArrays(gl.POINTS, 0, n); }
+}
+
+function present(grid, shakeX = 0, shakeY = 0) {
+  if (R.gl) flushGL(grid, shakeX, shakeY); else flush2d(grid, shakeX, shakeY);
+}
+
+function clearLayers(bgColor) {
+  bg.globalAlpha = 1; bg.globalCompositeOperation = 'source-over';
+  bg.fillStyle = bgColor; bg.fillRect(0, 0, R.W, R.H);
+  fx.globalAlpha = 1; fx.globalCompositeOperation = 'source-over'; fx.clearRect(0, 0, R.W, R.H);
+  ly.globalAlpha = 1; ly.globalCompositeOperation = 'source-over'; ly.clearRect(0, 0, R.W, R.H);
+}
+
+function glow(amount) {
+  if (amount <= 0) return;
+  gA.globalCompositeOperation = 'copy'; gA.drawImage(R.gl ? glc : cv, 0, 0, glowA.width, glowA.height);
+  gB.globalCompositeOperation = 'copy'; gB.drawImage(glowA, 0, 0, glowB.width, glowB.height);
+  fx.save();
+  fx.globalCompositeOperation = 'lighter';
+  fx.globalAlpha = Math.min(1, amount * 0.55); fx.drawImage(glowA, 0, 0, R.W, R.H);
+  fx.globalAlpha = Math.min(1, amount * 0.85); fx.drawImage(glowB, 0, 0, R.W, R.H);
+  fx.restore();
+}
+
+
+const AUDIO_WAIT = 3;
+const SNAP = 0.25, SLEW = 0.12;
+
+function timeSource(s, nowS, a) {
+  let t0 = s.t0, wait = s.wait;
+  if (wait !== null) {
+    if (a.error || (a.currentTime > 0 && !a.paused)) wait = null;
+    else if (nowS < wait) return { t0: nowS, wait };
+    else wait = null;
+  }
+  const t = nowS - t0;
+  if (a.error || a.ended || a.currentTime <= 0 || t > T.end - 0.5) return { t0, wait };
+  if (a.paused) return { t0: nowS - a.currentTime, wait };
+  const d = a.currentTime - t;
+  t0 -= Math.abs(d) > SNAP ? d : d * SLEW;
+  return { t0, wait };
+}
+
+const QUALITY = [
+  { SX: 3, SY: 4, lod: 0, reflLod: 2, particles: 1 },
+  { SX: 2, SY: 3, lod: 1, reflLod: 2, particles: 0.7 },
+  { SX: 2, SY: 2, lod: 2, reflLod: 3, particles: 0.45 },
+];
+
+function qualityStep(level, hist) {
+  if (hist.length < 40 || level >= QUALITY.length - 1) return level;
+  const med = [...hist].sort((x, y) => x - y)[hist.length >> 1];
+  return med > 33 ? level + 1 : level;
+}
+
+
+const qs = new URLSearchParams(location.search);
+const STILL = qs.has('t') ? (parseFloat(qs.get('t')) || 0) : null;
+const REC = qs.has('rec');
+const TEST = qs.has('test');
+const BENCH = qs.has('bench');
+const FONT_PX = qs.has('f') ? parseFloat(qs.get('f')) : 0;
+const PAGE_BG = '#050407';
+
+const NOTE_LINE = 'bazı çiçekler solmaz, bu da onlardan biri.';
+const POEM_TITLE = 'Solmayan';
+const POEM = `Bütün çiçekler bir gün solar, derler.
+Bunu bilmeyen bir tane var.
+Rengi şaraptan, kadifeden, akşamdan alınmış.
+Bir gece suyun üstünde açtı,
+yansıması da hiç kıpırdamadan durdu yanında.
+
+Toprağı yok, mevsimi yok, vazosu yok.
+Ne zaman bakarsan
+ilk açtığı gün gibi duruyor.
+
+Çünkü bazı şeyler solmaz, Zeynep:
+birini düşünerek seçilmiş bir renk,
+yarıda kalmayan bir şarkı,
+ve senin için açan bu çiçek.`;
+const NOTE_FADE = 1.6, NOTE_ALPHA = 0.85, POEM_STEP = 0.35;
+if (qs.has('tune')) for (const kv of qs.get('tune').split(',')) {
+  const [k, v] = kv.split(':');
+  if (!k || v === undefined) continue;
+  const num = parseFloat(v), val = Number.isFinite(num) && /^[-\d.]+$/.test(v) ? num : v;
+  if (k.startsWith('L.')) LILY_LOOK[k.slice(2)] = val; else SCENE_TUNE[k] = val;
+}
+const TAP_LIFE = 12, TAP_MAX = 16;
+
+let grid = makeGrid(1, 1);
+let view = null;
+let RD = null;
+let level = 0;
+
+const ia = { active: false, since: T.end, orbit: null, taps: [], idle: 0 };
+
+function endOrbit() {
+  const o = storyCamera(T.end, viewAspect(view)).orbit;
+  return { yaw: o.yaw, pitch: o.pitch, dist: o.dist, target: o.target.slice() };
+}
+
+function iaFor(t) {
+  if (ia.active) return ia;
+  if (t < T.end) return null;
+  return { active: true, since: T.end, orbit: endOrbit(), taps: [], idle: t - T.end };
+}
+
+let noteEl = null, noteOp = -1;
+function noteAlpha(t) {
+  const u = Math.min(1, Math.max(0, (t - T.noteFrom) / NOTE_FADE));
+  return NOTE_ALPHA * u * u * (3 - 2 * u);
+}
+function setNote(t) {
+  if (!noteEl) return;
+  const a = Math.round(noteAlpha(t) * 1000) / 1000;
+  if (a !== noteOp) { noteOp = a; noteEl.style.opacity = String(a); }
+}
+
+function renderAt(t, iaOverride) {
+  clearLayers(PAGE_BG);
+  gridClear(grid);
+  const L = layers();
+  const o = renderStory(t, view, grid, L.fx, iaOverride !== undefined ? iaOverride : iaFor(t), L.bg);
+  present(grid, o.shake[0], o.shake[1]);
+  glow(o.glow);
+  setNote(t);
+}
+
+function buildPoem(box) {
+  const body = box.querySelector('.body');
+  body.textContent = '';
+  const title = document.createElement('div');
+  title.className = 't l';
+  title.textContent = POEM_TITLE;
+  body.appendChild(title);
+  POEM.split('\n').forEach((line, k) => {
+    const el = document.createElement('span');
+    el.className = 'l';
+    el.textContent = line || '\u00a0';
+    el.style.animationDelay = ((k + 1) * POEM_STEP).toFixed(2) + 's';
+    body.appendChild(el);
+  });
+}
+function openPoem(box) {
+  box.classList.add('on');
+  void box.offsetWidth;
+  box.classList.add('open');
+}
+function closePoem(box) {
+  box.classList.remove('open');
+  setTimeout(() => { if (!box.classList.contains('open')) box.classList.remove('on'); }, 700);
+}
+
+function buildView() {
+  const q = QUALITY[level];
+  view = makeView(RD, q.SX, q.SY);
+  view.lod = q.lod; view.reflLod = q.reflLod; view.particles = q.particles; view.q = level;
+}
+
+function onResize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  RD = resizeRender(Math.max(1, window.innerWidth), Math.max(1, window.innerHeight), dpr, FONT_PX * dpr || 0);
+  grid = makeGrid(RD.cols, RD.rows);
+  buildView();
+}
+
+function tapToWater(t, cssX, cssY, iaState) {
+  const c = shotCamera(t, viewAspect(view), iaState);
+  const cam = viewCamera(view, c.pos, c.target, c.fov);
+  const sx = ((cssX * RD.dpr - RD.offX) / RD.CW) * view.SX, sy = ((cssY * RD.dpr - RD.offY) / RD.CH) * view.SY;
+  const hit = rayWater(cam, sx, sy, 0);
+  return { x: hit ? hit.x : null, z: hit ? hit.z : null, t, sx, sy };
+}
+
+function inkAt(t, iaOverride) {
+  renderAt(t, iaOverride);
+  let n = 0;
+  for (const v of grid.G) if (v >= 0) n++;
+  return n;
+}
+
+function selfTest() {
+  const fails = [];
+  const check = (name, ok) => { if (!ok) fails.push(name); };
+  const TIMES = [0.1, 0.5, T.firstDrop, 2.5, T.rise, T.rise + 0.5, T.leaf1, T.leaf2 + 0.4, T.swell + 0.3, T.hush + 0.4, T.slowDrop + 0.2,
+    T.pickup, T.bloom, T.bloom + 0.3, T.bloom + 1.2, T.bloomEnd, T.centerOpen + 0.5, T.topView, T.nameFrom + 1, T.lift + 0.2,
+    T.fadeFrom + 1, T.hint, T.end - 0.02, T.end + 0.01, T.end + 3, T.end + 75];
+  const finite = () => {
+    for (let i = 0; i < grid.RGB.length; i++) if (!Number.isFinite(grid.RGB[i])) return false;
+    for (let i = 0; i < grid.BG.length; i++) if (!Number.isFinite(grid.BG[i])) return false;
+    return true;
+  };
+  let allFinite = true;
+  const tryAll = label => {
+    for (const t of TIMES) {
+      try { renderAt(t); if (!finite()) allFinite = false; } catch (e) { fails.push(`${label}@${t}: ${e.message}`); }
+    }
+  };
+  const glow = () => { let s = 0, n = 0; for (let i = 0; i < grid.N; i++) if (grid.G[i] >= 0) { s += grid.RGB[i * 3] + grid.RGB[i * 3 + 1] + grid.RGB[i * 3 + 2]; n++; } return n ? s / n : 0; };
+  tryAll('render');
+  check('finiteColours', allFinite);
+  check('blackAt0.1', inkAt(0.1) === 0);
+  {
+    const el = document.getElementById('note');
+    renderAt(T.noteFrom - 0.3);
+    const before = el ? parseFloat(el.style.opacity || '0') : -1;
+    renderAt(T.end);
+    const after = el ? parseFloat(el.style.opacity || '0') : -1;
+    check('noteLine', !!el && el.textContent === NOTE_LINE && before === 0 && after > 0.5);
+    const box = document.getElementById('poem');
+    check('poemBuilt', !!box && box.querySelectorAll('.l').length === POEM.split('\n').length + 1);
+  }
+  renderAt(2.5);
+  check('butterflyArrives', SCENE_STATS.butterfly > 0 && SCENE_STATS.heads === 1);
+  renderAt(T.pickup);
+  check('budsBeforeBloom', SCENE_STATS.open === 0 && SCENE_STATS.heads >= 10 && SCENE_STATS.leaves > 10);
+  renderAt(T.bloom + 2.4);
+  check('bloomOpens', SCENE_STATS.open >= 1);
+  check('inkAfterBloom', inkAt(T.bloomEnd) > grid.N * 0.01);
+  renderAt(T.centerOpen + 3);
+  check('butterflyCircles', SCENE_STATS.butterfly > 0);
+  renderAt(T.nameFrom + 1.5);
+  const partName = SCENE_STATS.name;
+  renderAt(T.lift + 0.5);
+  check('nameWritten', partName > 0 && SCENE_STATS.name > 20 && SCENE_STATS.name > partName);
+  {
+    const inkFade = inkAt(T.fadeFrom - 0.05), gFade = glow();
+    const inkEnd = inkAt(T.end - 0.05), gEnd = glow();
+    check('allOpenAtEnd', SCENE_STATS.open >= 7 && SCENE_STATS.name > 20);
+    check('notBlackAtEnd', inkEnd > grid.N * 0.01);
+    check('neverFades', inkEnd >= 0.8 * inkFade && gEnd >= 0.7 * gFade);
+  }
+  renderAt(T.end + 2);
+  check('butterflyGone', SCENE_STATS.butterfly === 0);
+  {
+    const live = { active: true, since: T.end, orbit: endOrbit(), taps: [], idle: 0 };
+    check('interactiveInk', inkAt(T.end + 20, live) > grid.N * 0.01);
+    const c = shotCamera(T.end + 1, viewAspect(view), live);
+    const cam = viewCamera(view, c.pos, c.target, c.fov), o = [0, 0, 0];
+    let ok = project(cam, [-0.03, 1.0, 0.13], o);
+    if (ok) {
+      const cssX = ((o[0] / view.SX) * RD.CW + RD.offX) / RD.dpr, cssY = ((o[1] / view.SY) * RD.CH + RD.offY) / RD.dpr;
+      const hit = tapToWater(T.end + 1, cssX, cssY, live);
+      ok = Math.abs(hit.sx - o[0]) < 1 && Math.abs(hit.sy - o[1]) < 1;
+      live.taps = [hit];
+      try { renderAt(T.end + 1.3, live); } catch (e) { fails.push('tapRender: ' + e.message); }
+      ok = ok && SCENE_STATS.sparks > 0 && hit._lily >= 0;
+    }
+    check('tapSparks', ok);
+    live.taps = [];
+    for (const pitch of [PITCH_MIN, PITCH_MAX]) {
+      live.orbit = { ...endOrbit(), pitch, yaw: 2.5 };
+      try { renderAt(T.end + 9, live); } catch (e) { fails.push(`orbitPitch${pitch}: ${e.message}`); }
+      check(`orbitFinite${pitch > 0 ? 'Max' : 'Min'}`, finite());
+    }
+  }
+  {
+    const keep = [window.innerWidth, window.innerHeight];
+    for (const [w, h] of [[360, 640], [390, 844], [1920, 1080], [640, 360]]) {
+      RD = resizeRender(w, h, 1, 0);
+      grid = makeGrid(RD.cols, RD.rows);
+      buildView();
+      tryAll(`resize${w}x${h}`);
+      check(`ink${w}x${h}`, inkAt(T.bloomEnd) > 0);
+    }
+    RD = resizeRender(keep[0], keep[1], Math.min(window.devicePixelRatio || 1, 2), 0);
+    grid = makeGrid(RD.cols, RD.rows);
+    buildView();
+  }
+  {
+    const l0 = level;
+    level = qualityStep(level, Array(60).fill(45));
+    buildView();
+    check('qualityStepsDown', level === l0 + 1 && view.lod === QUALITY[level].lod && view.particles === QUALITY[level].particles);
+    tryAll('lowQuality');
+    check('lowQualityInk', inkAt(T.bloomEnd) > 0);
+    level = l0;
+    buildView();
+  }
+  return fails;
+}
+
+function bench() {
+  const out = [];
+  for (const t0 of [5, T.swell, T.bloom + 0.5, 22, T.topView, 36, T.lift + 1.5, T.end + 5]) {
+    for (let i = 0; i < 5; i++) renderAt(t0 + i / 30);
+    const a = performance.now();
+    for (let i = 0; i < 30; i++) renderAt(t0 + i / 30);
+    out.push(`${t0.toFixed(1)}:${((performance.now() - a) / 30).toFixed(1)}`);
+  }
+  return out.join(' ');
+}
+
+function boot() {
+  const html = document.documentElement;
+  window.addEventListener('error', e => html.setAttribute('data-err', String(e.message || e)));
+  initRender({ noGL: qs.has('nogl') });
+  onResize();
+  const start = document.getElementById('start');
+  const replayBtn = document.getElementById('replay');
+  const hint = document.getElementById('hint');
+  const audio = document.getElementById('music');
+  const noteBtn = document.getElementById('notebtn');
+  const poemBox = document.getElementById('poem');
+  noteEl = document.getElementById('note');
+  noteEl.textContent = NOTE_LINE;
+  buildPoem(poemBox);
+  const stop = ev => ev.stopPropagation();
+  for (const k of ['pointerdown', 'pointermove', 'pointerup', 'wheel']) poemBox.addEventListener(k, stop);
+  poemBox.addEventListener('click', ev => { ev.stopPropagation(); closePoem(poemBox); });
+  noteBtn.addEventListener('pointerdown', stop);
+  noteBtn.addEventListener('click', ev => { ev.stopPropagation(); openPoem(poemBox); });
+  if (qs.has('poem')) openPoem(poemBox);
+  if (qs.has('ui')) { hint.classList.add('show'); replayBtn.classList.add('show'); noteBtn.classList.add('show'); }   // layout check in stills
+  const coarse = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+  if (coarse) { start.querySelector('.label').textContent = 'dokun'; hint.textContent = 'sürükle · dokun'; }
+  window.__renderAt = t => { renderAt(t); return dims().cols + 'x' + dims().rows; };
+  if (TEST || BENCH || REC || STILL !== null) {
+    start.classList.add('hide');
+    start.style.display = 'none';
+    window.addEventListener('resize', () => { onResize(); if (STILL !== null) renderAt(STILL); });
+    if (TEST) {
+      let fails;
+      try { fails = selfTest(); } catch (e) { fails = ['selfTest: ' + e.message]; }
+      html.setAttribute('data-test', fails.length ? fails.join('; ') : 'ok');
+      return;
+    }
+    if (BENCH) { html.setAttribute('data-bench', bench()); return; }
+    if (STILL !== null) renderAt(STILL);
+    return;
+  }
+
+  const now = () => performance.now() / 1000;
+  const inp = makeInput(document.body, { pitchMin: PITCH_MIN, pitchMax: PITCH_MAX });
+  let started = false, clock = { t0: 0, wait: null }, lastT = 0, endDist = 1;
+  let hist = [], lastFrame = 0, hintShown = false;
+  const play = from => {
+    try { audio.currentTime = from; } catch (e) { }
+    try { const p = audio.play(); if (p && p.catch) p.catch(() => { }); } catch (e) { }
+  };
+  const enterInteractive = () => {
+    const o = endOrbit();
+    Object.assign(inp, { yaw: o.yaw, pitch: o.pitch, dist: o.dist, distMin: 0.6 * o.dist, distMax: 1.8 * o.dist, enabled: true });
+    inputReset(inp);
+    endDist = o.dist;
+    Object.assign(ia, { active: true, since: T.end, orbit: o, taps: [], idle: 0 });
+    html.classList.add('ia');
+    replayBtn.classList.add('show');
+    noteBtn.classList.add('show');
+  };
+  const leaveInteractive = () => {
+    inp.enabled = false;
+    inputReset(inp);
+    Object.assign(ia, { active: false, orbit: null, taps: [], idle: 0 });
+    html.classList.remove('ia');
+    replayBtn.classList.remove('show');
+    noteBtn.classList.remove('show');
+    closePoem(poemBox);
+    hint.classList.remove('show');
+    hintShown = false;
+  };
+  const begin = () => {
+    leaveInteractive();
+    clock = { t0: now(), wait: now() + AUDIO_WAIT };
+    lastT = 0;
+    play(0);
+  };
+  const resume = () => {
+    if (!started || !audio.paused || audio.ended || lastT > T.end - 0.5) return;
+    play(Math.max(0, lastT));
+  };
+  start.addEventListener('click', () => {
+    if (started) return;
+    started = true;
+    start.classList.add('hide');
+    begin();
+    const el = document.documentElement;
+    try {
+      const fs = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (fs) { const p = fs.call(el); if (p && p.catch) p.catch(() => { }); }
+    } catch (e) { }
+  });
+  replayBtn.addEventListener('click', ev => { ev.stopPropagation(); begin(); });
+  window.addEventListener('pointerdown', ev => { if (!(ev.target && ev.target.closest && ev.target.closest('button'))) resume(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { lastFrame = 0; resume(); } });
+  audio.addEventListener('ended', () => { if (started) clock = timeSource(clock, now(), audio); });
+  let resizeQueued = false;
+  window.addEventListener('resize', () => {
+    if (resizeQueued) return;
+    resizeQueued = true;
+    requestAnimationFrame(() => {
+      resizeQueued = false;
+      onResize();
+      if (ia.active) {
+        const o = endOrbit(), k = o.dist / endDist;
+        endDist = o.dist;
+        inp.dist *= k; inp.distMin = 0.6 * o.dist; inp.distMax = 1.8 * o.dist;
+        ia.orbit = { yaw: inp.yaw, pitch: inp.pitch, dist: inp.dist, target: o.target };
+      }
+      renderAt(started ? lastT : 0);
+    });
+  });
+  renderAt(0);
+  const loop = () => {
+    if (started) {
+      const n = now();
+      const dt = lastFrame ? n - lastFrame : 0;
+      clock = timeSource(clock, n, audio);
+      lastT = n - clock.t0;
+      if (!hintShown && lastT >= T.hint) { hintShown = true; hint.classList.add('show'); }
+      if (lastT >= T.end && !ia.active) enterInteractive();
+      if (ia.active) {
+        inputStep(inp, dt);
+        ia.orbit = { yaw: inp.yaw, pitch: inp.pitch, dist: inp.dist, target: ia.orbit.target };
+        ia.idle = inp.idle;
+        for (const p of takeTaps(inp)) ia.taps.push(tapToWater(lastT, p.x, p.y, ia));
+        ia.taps = ia.taps.filter(p => lastT - p.t < TAP_LIFE).slice(-TAP_MAX);
+        if (inp.used || lastT > T.end + 9) hint.classList.remove('show');
+      }
+      renderAt(lastT);
+      if (dt > 0 && dt < 0.25 && lastT > 0.5) {
+        hist.push(dt * 1000);
+        if (hist.length > 90) hist.shift();
+        const next = qualityStep(level, hist);
+        if (next !== level) { level = next; hist = []; buildView(); }
+      }
+      lastFrame = n;
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+
+boot();
+
+})();
+</script>
+</body>
+</html>
