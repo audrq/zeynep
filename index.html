@@ -7,11 +7,13 @@
 <title>zeynep</title>
 <meta property="og:title" content="✿ zeynep">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050407'/%3E%3Cg transform='translate(16 16)'%3E%3Cg fill='%23800020'%3E%3Cellipse rx='3.3' ry='10'/%3E%3Cellipse rx='3.3' ry='10' transform='rotate(45)'/%3E%3Cellipse rx='3.3' ry='10' transform='rotate(90)'/%3E%3Cellipse rx='3.3' ry='10' transform='rotate(135)'/%3E%3C/g%3E%3Cg fill='%23b3364d' transform='rotate(22.5)'%3E%3Cellipse rx='2.4' ry='6.6'/%3E%3Cellipse rx='2.4' ry='6.6' transform='rotate(45)'/%3E%3Cellipse rx='2.4' ry='6.6' transform='rotate(90)'/%3E%3Cellipse rx='2.4' ry='6.6' transform='rotate(135)'/%3E%3C/g%3E%3Ccircle r='2.6' fill='%234a0a17'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050407'/%3E%3Cg transform='translate(16 17)'%3E%3Cpath fill='%235a0a1c' d='M0 0C2.4-3.6 2.3-8.6 0-13.2C-2.3-8.6-2.4-3.6 0 0Z' transform='rotate(60) scale(.92)'/%3E%3Cpath fill='%235a0a1c' d='M0 0C2.4-3.6 2.3-8.6 0-13.2C-2.3-8.6-2.4-3.6 0 0Z' transform='rotate(180) scale(.92)'/%3E%3Cpath fill='%235a0a1c' d='M0 0C2.4-3.6 2.3-8.6 0-13.2C-2.3-8.6-2.4-3.6 0 0Z' transform='rotate(300) scale(.92)'/%3E%3Cpath fill='%23800020' d='M0 0C2.4-3.6 2.3-8.6 0-13.2C-2.3-8.6-2.4-3.6 0 0Z' transform='rotate(0)'/%3E%3Cpath fill='%23800020' d='M0 0C2.4-3.6 2.3-8.6 0-13.2C-2.3-8.6-2.4-3.6 0 0Z' transform='rotate(120)'/%3E%3Cpath fill='%23800020' d='M0 0C2.4-3.6 2.3-8.6 0-13.2C-2.3-8.6-2.4-3.6 0 0Z' transform='rotate(240)'/%3E%3Cpath d='M0 0L-3-6.5M0 0V-8M0 0L3-6.5' stroke='%23a8324a' stroke-width='.8'/%3E%3Ccircle cx='-3' cy='-6.8' r='1.3' fill='%23c08a2a'/%3E%3Ccircle cy='-8.4' r='1.3' fill='%23c08a2a'/%3E%3Ccircle cx='3' cy='-6.8' r='1.3' fill='%23c08a2a'/%3E%3Ccircle r='1.5' fill='%233a0812'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   html, body { margin: 0; height: 100%; background: #050407; overflow: hidden; }
-  body { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
-  html.ia body { touch-action: none; cursor: grab; }
+  /* touch-action none from the first moment: a page pinched during the film could not be pinched back once the
+     orbit takes the gestures. Taps (click) still work; only the poem text scrolls (pan-y below). */
+  body { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+  html.ia body { cursor: grab; }
   html.ia body:active { cursor: grabbing; }
   canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
   #fx { mix-blend-mode: screen; pointer-events: none; }
@@ -27,7 +29,7 @@
   #start .label { animation: blink 2.6s ease-in-out infinite; text-shadow: 0 0 14px rgba(179, 54, 77, .55); padding-left: .38em; }
   #start .hint { font-size: 11px; opacity: .45; letter-spacing: .28em; padding-left: .28em; }
   #start.hide { opacity: 0; pointer-events: none; }
-  #start .dahlia {
+  #start .lily {
     margin: 0 0 8px; padding: 18px 26px 6px; font: 12px/1.12 Consolas, 'Cascadia Mono', 'SF Mono', Menlo, 'DejaVu Sans Mono', monospace;
     background: radial-gradient(ellipse 56% 40% at 50% 34%, rgba(128, 0, 32, .16), rgba(58, 8, 18, .05) 55%, transparent 75%);
     letter-spacing: 0; text-transform: none; white-space: pre; text-align: left;
@@ -37,8 +39,9 @@
   #start .h { color: #a8324a; text-shadow: 0 0 7px rgba(128, 0, 32, .6), 0 0 18px rgba(80, 0, 22, .3); }
   #start .s { color: #3a0812; text-shadow: 0 0 6px rgba(58, 8, 18, .6); }
   #start .c { color: #5a0a1c; text-shadow: 0 0 5px rgba(168, 50, 74, .35); }
-  #start .g { color: #24503a; text-shadow: 0 0 6px rgba(36, 80, 58, .4); }
-  #start .w { color: #2c3a58; opacity: .9; }
+  #start .g { color: #2b4a3a; text-shadow: 0 0 6px rgba(43, 74, 58, .4); }
+  #start .a { color: #c08a2a; text-shadow: 0 0 6px rgba(192, 138, 42, .5), 0 0 14px rgba(128, 0, 32, .35); }
+  #start .f { color: #8c4a58; text-shadow: 0 0 5px rgba(128, 0, 32, .4); }
   @keyframes blink { 0%, 100% { opacity: .28; } 50% { opacity: 1; } }
   @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
   #endbar {
@@ -48,15 +51,16 @@
   #endbar button {
     color: #e2c6cc; font: 13px/1 Consolas, 'Cascadia Mono', 'SF Mono', Menlo, monospace; letter-spacing: .2em;
     padding: 0 12px; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap;
-    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+    opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 1.4s ease, visibility 0s linear 1.4s;
   }
-  #endbar button.show { opacity: .7; pointer-events: auto; }
+  /* hidden buttons are invisible to Tab and screen readers too (visibility), not only transparent */
+  #endbar button.show { opacity: .7; pointer-events: auto; visibility: visible; transition: opacity 1.4s ease, visibility 0s; }
+  #endbar button:focus-visible, #poemx:focus-visible, #resume:focus-visible { outline: 1px solid rgba(226, 198, 204, .55); outline-offset: -6px; opacity: 1; }
   #notebtn.show { animation: letterCall 2.2s ease-in-out 1.6s 3; }
   @keyframes letterCall {
     0%, 100% { opacity: .7; text-shadow: none; }
     50% { opacity: 1; text-shadow: 0 0 9px rgba(168, 50, 74, .95), 0 0 22px rgba(128, 0, 32, .6); }
   }
-  @media (prefers-reduced-motion: reduce) { #notebtn.show { animation: none; } }
   #note {
     position: fixed; left: 0; right: 0; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 11vh); padding: 0 max(18px, env(safe-area-inset-left));
     text-align: center; color: #c9a0a8; opacity: 0; pointer-events: none;
@@ -67,12 +71,23 @@
     position: fixed; inset: 0; display: none; align-items: center; justify-content: center; box-sizing: border-box;
     padding: max(48px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
     background: rgba(5, 4, 7, .86); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
-    color: #d8b4bb; font: italic min(2.15vh, 3.7vw, 19px)/1.55 Georgia, 'Times New Roman', serif; letter-spacing: .02em;
-    opacity: 0; transition: opacity .7s ease; touch-action: manipulation; cursor: default; z-index: 5;
+    color: #d8b4bb; font: italic clamp(14px, min(2.15vh, 3.7vw), 19px)/1.55 Georgia, 'Times New Roman', serif; letter-spacing: .02em;
+    opacity: 0; transition: opacity .7s ease; cursor: default; z-index: 5;
   }
   #poem.on { display: flex; }
   #poem.open { opacity: 1; }
-  #poem .body { text-align: center; text-shadow: 0 0 12px rgba(110, 0, 28, .75); max-width: 34em; }
+  /* a poem taller than the screen (landscape phone) scrolls inside its box; the page and the scene never move */
+  #poem .body {
+    text-align: center; text-shadow: 0 0 12px rgba(110, 0, 28, .75); max-width: 34em; max-height: 100%; box-sizing: border-box;
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; padding: .2em 1em;
+    scrollbar-width: thin; scrollbar-color: rgba(168, 50, 74, .45) transparent; outline: none;
+  }
+  #poem .body:focus-visible { box-shadow: inset 0 0 0 1px rgba(226, 198, 204, .25); }
+  #poem .body * { touch-action: pan-y; }
+  @media (max-height: 520px) {
+    #poem { padding-top: max(14px, env(safe-area-inset-top)); padding-bottom: max(12px, env(safe-area-inset-bottom)); line-height: 1.45; }
+    #poem .t { margin-bottom: .6em; }
+  }
   #poem .t { font-size: 1.3em; letter-spacing: .32em; margin: 0 0 1.1em; padding-left: .32em; color: #e3c1c7; }
   #poem .l { display: block; min-height: 1.55em; opacity: 0; }
   #poem.open .l { animation: lineIn 1.1s ease forwards; }
@@ -87,6 +102,25 @@
     opacity: 0; pointer-events: none; transition: opacity 2.6s ease;
   }
   #hint.show { opacity: .3; }
+  /* shown while the music is stopped by the system (call, lock screen) before the end: a tap resumes it */
+  #resume {
+    position: fixed; left: 50%; bottom: max(26px, calc(env(safe-area-inset-bottom) + 18px)); transform: translateX(-50%);
+    color: #e2c6cc; font: 13px/1 Consolas, 'Cascadia Mono', 'SF Mono', Menlo, monospace; letter-spacing: .3em;
+    padding: 0 16px 0 calc(16px + .3em); min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap;
+    opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility 0s linear .8s; z-index: 4;
+    text-shadow: 0 0 10px rgba(128, 0, 32, .8);
+  }
+  #resume.show { opacity: .75; visibility: visible; transition: opacity .8s ease, visibility 0s; animation: blink 2.6s ease-in-out .8s infinite; }
+  /* reduced motion (system setting; html.calm = the same from ?calm, set by main.js together with PREFS.reducedMotion) */
+  @media (prefers-reduced-motion: reduce) {
+    #start .label, #start .lily, #notebtn.show, #resume.show { animation: none; }
+    #start .label { opacity: .85; }
+    #poem.open .l { animation: none; opacity: 1; }
+    #start, #endbar button, #poem, #hint, #resume { transition-duration: .01s !important; }
+  }
+  html.calm #start .label, html.calm #start .lily, html.calm #notebtn.show, html.calm #resume.show { animation: none; }
+  html.calm #start .label { opacity: .85; }
+  html.calm #poem.open .l { animation: none; opacity: 1; }
 </style>
 </head>
 <body>
@@ -96,32 +130,36 @@
 <canvas id="fx" aria-hidden="true"></canvas>
 <canvas id="ly" aria-hidden="true"></canvas>
 <button id="start" aria-label="başlat">
-<span class="dahlia" aria-hidden="true">      <span class="o">_.-'''-._</span>
-   <span class="o">.-'</span><span class="h"> (  |  ) </span><span class="o">'-.</span>
- <span class="o">.'</span><span class="h"> (  </span><span class="s">\  |  /</span><span class="h">  ) </span><span class="o">'.</span>
-<span class="o">/</span><span class="h">  -.  </span><span class="s">\ \|/ /</span><span class="h">  .-  </span><span class="o">\</span>
-<span class="o">(</span><span class="h"> --   </span><span class="s">--</span><span class="c">(@)</span><span class="s">--</span><span class="h">   -- </span><span class="o">)</span>
-<span class="o">\</span><span class="h">  -'  </span><span class="s">/ /|\ \</span><span class="h">  '-  </span><span class="o">/</span>
- <span class="o">'.</span><span class="h"> (  </span><span class="s">/  |  \</span><span class="h">  ) </span><span class="o">.'</span>
-   <span class="o">'-.</span><span class="h"> (  |  ) </span><span class="o">.-'</span>
-      <span class="o">'-.___.-'</span>
-          <span class="g">|</span>
-     <span class="g">.--. |</span>
-      <span class="g">'-.\|</span>
-          <span class="g">|</span>
- <span class="w">~ ~~  ~-~-~-~  ~~ ~</span></span>
+<span class="lily" aria-hidden="true">   <span class="h">_</span>        <span class="a">o</span>        <span class="h">_</span>   
+  <span class="h">(</span> <span class="o">'.</span>   <span class="a">o</span>  <span class="f">|</span>  <span class="a">o</span>   <span class="o">.'</span> <span class="h">)</span>  
+   <span class="h">\</span>  <span class="o">'.</span>  <span class="f">\ | /</span>  <span class="o">.'</span>  <span class="h">/</span>   
+    <span class="h">\</span>   <span class="o">'.</span> <span class="f">\|/</span> <span class="o">.'</span>   <span class="h">/</span>    
+ <span class="h">_.._</span><span class="o">'.  '.'</span><span class="f">|</span><span class="o">'.'  .'</span><span class="h">_.._</span> 
+<span class="h">(</span>  <span class="c">.-.</span><span class="o">'-.__.</span><span class="s">:</span><span class="o">.__.-'</span><span class="c">.-.</span>  <span class="h">)</span>
+ <span class="c">''</span>   <span class="o">''--..</span><span class="s">'</span><span class="o">..--''</span>   <span class="c">''</span> 
+       <span class="o">.-' .</span><span class="g">|</span><span class="o">. '-.</span>       
+     <span class="h">.'</span>  <span class="o">.'</span> <span class="g">|</span> <span class="o">'.</span>  <span class="h">'.</span>     
+    <span class="h">/</span>  <span class="o">.'</span>   <span class="g">|</span>   <span class="o">'.</span>  <span class="h">\</span>    
+   <span class="h">(</span>  <span class="o">.'</span>    <span class="g">|</span>    <span class="o">'.</span>  <span class="h">)</span>   
+    <span class="c">''</span>      <span class="g">|</span>      <span class="c">''</span>    
+            <span class="g">|      _.-'</span>  
+   <span class="g">'-._     |  _.-' _.'</span>  
+    <span class="g">'-.'-._ |-' _.-'</span>     
+       <span class="g">'-.__|.-'</span>         </span>
   <span class="label">tıkla</span>
   <span class="hint">sesi aç ♪</span>
 </button>
 <div id="hint" aria-hidden="true">sürükle · tıkla</div>
-<div id="note" aria-live="polite"></div>
+<div id="note" aria-hidden="true"></div>
 <div id="endbar"><button id="notebtn" aria-label="mektubu aç">✉︎ mektup</button><button id="replay">↻ tekrar</button></div>
+<button id="resume" aria-label="müziği sürdür">dokun ▶</button>
 <div id="poem" role="dialog" aria-modal="true" aria-label="Solmayan"><button id="poemx" aria-label="kapat">×</button><div class="body"></div></div>
 <audio id="music" src="music.m4a" preload="auto" playsinline></audio>
 <script>
 (() => {
 'use strict';
 const TAU = Math.PI * 2;
+const PREFS = { reducedMotion: false };
 const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const lerp = (a, b, u) => a + (b - a) * u;
@@ -776,24 +814,24 @@ const CAM_DEG = Math.PI / 180;
 const PITCH_MIN = -5 * CAM_DEG;
 const PITCH_MAX = 70 * CAM_DEG;
 const CAM_MIN_Y = -1.5;
-const CAM_FOV_P = 0.98, CAM_FOV_L = 0.64, CAM_SAFE = 1.14;
+const CAM_FOV_P = 0.98, CAM_FOV_L = 0.64, CAM_SAFE = 1.14, CAM_WIDE_P = 0.14;
 
 const CAM_KEYS = [
-  { t: 0, yaw: -7, pitch: 4.5, w: 0.44, h: 0.9, ty: 0.92, tz: 0.05, sink: 0.6, refl: 0 },
-  { t: T.rise, yaw: -5, pitch: 5, w: 0.46, h: 0.92, ty: 0.92, tz: 0.05, sink: 0.6, refl: 0 },
-  { t: T.leaf2, yaw: 1, pitch: 6, w: 0.55, h: 1.0, ty: 0.95, tz: 0, sink: 0.55, refl: 0 },
-  { t: T.hush, yaw: 4.5, pitch: 6.5, w: 0.55, h: 1.0, ty: 0.97, tz: 0, sink: 0.55, refl: 0 },
-  { t: T.pickup, yaw: 5, pitch: 6.5, w: 0.535, h: 0.98, ty: 0.98, tz: 0, sink: 0.55, refl: 0 },
-  { t: T.bloom, yaw: 5, pitch: 6.5, w: 0.535, h: 0.98, ty: 0.98, tz: 0, sink: 0.55, refl: 0 },
-  { t: T.bloom + 0.6 * BAR, yaw: 2, pitch: 7, w: 0.57, h: 1.02, ty: 0.95, tz: 0, sink: 0.55, refl: 0, ease: 'out' },
-  { t: T.centerOpen, yaw: -7, pitch: 8, w: 0.57, h: 1.02, ty: 0.95, tz: 0, sink: 0.55, refl: 0 },
-  { t: T.topView, yaw: 8, pitch: 8.5, w: 0.575, h: 1.03, ty: 0.95, tz: 0, sink: 0.55, refl: 0 },
-  { t: T.nameFrom, yaw: 2, pitch: 6, w: 0.63, h: 1.315, ty: 0.565, tz: 0, sink: 1, refl: 0 },
-  { t: T.lift, yaw: 0, pitch: 6, w: 0.63, h: 1.315, ty: 0.565, tz: 0, sink: 1, refl: 0 },
-  { t: T.fadeFrom, yaw: -1, pitch: 6.5, w: 0.645, h: 1.33, ty: 0.565, tz: 0, sink: 1, refl: 0 },
-  { t: T.end, yaw: -2, pitch: 7, w: 0.67, h: 1.36, ty: 0.565, tz: 0, sink: 1, refl: 0 },
+  { t: 0, yaw: -7, pitch: 4.5, w: 0.44, h: 0.9, ty: 0.92, tz: 0.05, sink: 0.6 },
+  { t: T.rise, yaw: -5, pitch: 5, w: 0.46, h: 0.92, ty: 0.92, tz: 0.05, sink: 0.6 },
+  { t: T.leaf2, yaw: 1, pitch: 6, w: 0.55, h: 1.0, ty: 0.95, tz: 0, sink: 0.55 },
+  { t: T.hush, yaw: 4.5, pitch: 6.5, w: 0.55, h: 1.0, ty: 0.97, tz: 0, sink: 0.55 },
+  { t: T.pickup, yaw: 5, pitch: 6.5, w: 0.535, h: 0.98, ty: 0.98, tz: 0, sink: 0.55 },
+  { t: T.bloom, yaw: 5, pitch: 6.5, w: 0.535, h: 0.98, ty: 0.98, tz: 0, sink: 0.55 },
+  { t: T.bloom + 0.6 * BAR, yaw: 2, pitch: 7, w: 0.57, h: 1.02, ty: 0.95, tz: 0, sink: 0.55, ease: 'out' },
+  { t: T.centerOpen, yaw: -7, pitch: 8, w: 0.57, h: 1.02, ty: 0.95, tz: 0, sink: 0.55 },
+  { t: T.topView, yaw: 8, pitch: 8.5, w: 0.575, h: 1.03, ty: 0.95, tz: 0, sink: 0.55 },
+  { t: T.nameFrom, yaw: 2, pitch: 6, w: 0.63, h: 1.315, ty: 0.565, tz: 0, sink: 1 },
+  { t: T.lift, yaw: 0, pitch: 6, w: 0.63, h: 1.315, ty: 0.565, tz: 0, sink: 1 },
+  { t: T.fadeFrom, yaw: -1, pitch: 6.5, w: 0.645, h: 1.33, ty: 0.565, tz: 0, sink: 1 },
+  { t: T.end, yaw: -2, pitch: 7, w: 0.67, h: 1.36, ty: 0.565, tz: 0, sink: 1 },
 ];
-const CAM_FIELDS = ['yaw', 'pitch', 'w', 'h', 'ty', 'tz', 'sink', 'refl'];
+const CAM_FIELDS = ['yaw', 'pitch', 'w', 'h', 'ty', 'tz', 'sink'];
 const CAM_EASE = { out: easeOut, inout: easeInOut };
 
 function camTangents(ts, vs, keys) {
@@ -858,14 +896,14 @@ function camPlace(target, yaw, pitch, dist) {
 function storyCamera(t, aspect = 390 / 844) {
   const k = CAM_STORY(Math.min(t, T.end));
   const fov = fovFor(aspect);
-  const portrait = 1 - smooth(0.75, 1.1, aspect), land = (1 - portrait) * k.refl * 0.5;
-  const dist = framingDist(k.w, k.h + land, fov, aspect);
-  const spare = Math.max(0, dist * Math.tan(fov / 2) - CAM_SAFE * (k.h + land));
+  const portrait = 1 - smooth(0.75, 1.1, aspect);
+  const dist = framingDist(k.w * (1 + CAM_WIDE_P * portrait), k.h, fov, aspect);
+  const spare = Math.max(0, dist * Math.tan(fov / 2) - CAM_SAFE * k.h);
   const quiet = 1 - 0.75 * (smooth(T.hush, T.hush + 0.5, t) - smooth(T.bloom, T.bloom + 0.3, t));
   const live = quiet * (1 - smooth(T.hint, T.end, t));
   const yaw = (k.yaw + 0.9 * live * CAM_DRIFT_Y(t)) * CAM_DEG;
   const pitch = clampPitch((k.pitch + 0.5 * live * CAM_DRIFT_P(t)) * CAM_DEG);
-  const target = [0, k.ty - (portrait * k.sink * spare + land) * Math.cos(pitch), k.tz];
+  const target = [0, k.ty - portrait * k.sink * spare * Math.cos(pitch), k.tz];
   return { pos: camPlace(target, yaw, pitch, dist), target, fov, orbit: { yaw, pitch, dist, target } };
 }
 
@@ -891,21 +929,12 @@ function viewAspect(view) {
   return (view.sub.w * view.px) / view.sub.h;
 }
 
-function rayWater(cam, sx, sy, waterY = 0, maxDist = 60) {
-  const p = unproject(cam, sx, sy, 1);
-  const dx = p[0] - cam.pos[0], dy = p[1] - cam.pos[1], dz = p[2] - cam.pos[2];
-  if (dy > -1e-6) return null;
-  const s = (waterY - cam.pos[1]) / dy;
-  if (!(s > 0) || s * Math.hypot(dx, dy, dz) > maxDist) return null;
-  return { x: cam.pos[0] + dx * s, z: cam.pos[2] + dz * s };
-}
-
 
 
 const LILY_DEEP = [0.165, 0.024, 0.063];
-const LILY_BODY = [0.52, 0.0, 0.13];
-const LILY_ROSE = [0.62, 0.12, 0.23];
-const LILY_ROSE_HI = [0.72, 0.22, 0.31];
+const LILY_BODY = [0.47, 0.0, 0.108];
+const LILY_ROSE = [0.54, 0.045, 0.125];
+const LILY_ROSE_HI = [0.62, 0.1, 0.155];
 const LILY_CREAM = [0.86, 0.7, 0.68];
 const LILY_CREAM_HI = [0.94, 0.84, 0.8];
 const LILY_GREEN = [0.15, 0.30, 0.17];
@@ -2256,6 +2285,17 @@ function inputWheel(s, deltaY) {
   s.idle = 0; s.used = true;
 }
 
+function inputScale(s, ratio) {
+  if (!s.enabled || !(ratio > 0)) return;
+  s.dist = clamp(s.dist / ratio, s.distMin, s.distMax);
+  s.idle = 0; s.used = true;
+}
+
+function wheelDelta(e) {
+  const k = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 800 : 1;
+  return (e.deltaY || 0) * k * (e.ctrlKey ? 5 : 1);
+}
+
 function inputStep(s, dtS) {
   const dt = clamp(dtS || 0, 0, 0.1);
   s.idle += dt;
@@ -2295,7 +2335,17 @@ function makeInput(el, o = {}) {
   el.addEventListener('pointerup', e => inputUp(s, e.pointerId, e.clientX, e.clientY, e.timeStamp));
   el.addEventListener('pointercancel', e => inputUp(s, e.pointerId, e.clientX, e.clientY, e.timeStamp, true));
   el.addEventListener('lostpointercapture', e => { if (s.ptrs.has(e.pointerId)) inputUp(s, e.pointerId, e.clientX, e.clientY, e.timeStamp, true); });
-  el.addEventListener('wheel', e => inputWheel(s, e.deltaY * (e.deltaMode === 1 ? 33 : 1)), { passive: true });
+  el.addEventListener('wheel', e => {
+    if (s.enabled || e.ctrlKey) e.preventDefault();
+    inputWheel(s, wheelDelta(e));
+  }, { passive: false });
+  let gScale = 1;
+  const gesture = e => {
+    e.preventDefault();
+    if (e.type === 'gesturestart') gScale = 1;
+    else if (e.type === 'gesturechange' && s.ptrs.size === 0 && e.scale > 0) { inputScale(s, e.scale / gScale); gScale = e.scale; }
+  };
+  for (const k of ['gesturestart', 'gesturechange', 'gestureend']) el.addEventListener(k, gesture, { passive: false });
   return s;
 }
 
@@ -2415,9 +2465,10 @@ function renderStory(t, view, grid, fx, ia, bgx) {
   const cam = viewCamera(view, c.pos, c.target, c.fov);
   const share = view.particles ?? 1, lod = view.lod ?? 0;
   const ts = Math.min(t, T.end);
-  const bloomFlash = t >= T.bloom ? Math.exp(-(t - T.bloom) / 0.35) : 0;
-  const liftFlash = t >= T.lift ? Math.exp(-(t - T.lift) / 0.3) : 0;
-  const kick = t > T.bloom + 0.5 && t < T.end ? impulse(t, KICK_T, 0.16) : 0;
+  const calm = PREFS.reducedMotion ? 0.33 : 1;
+  const bloomFlash = t >= T.bloom ? calm * Math.exp(-(t - T.bloom) / 0.35) : 0;
+  const liftFlash = t >= T.lift ? calm * Math.exp(-(t - T.lift) / 0.3) : 0;
+  const kick = t > T.bloom + 0.5 && t < T.end ? calm * impulse(t, KICK_T, 0.16) : 0;
   const breath = live ? 0.03 * Math.sin(TAU * (t - T.end) / 7) : 0;
   const bright = SC_BRIGHT(ts) + 0.16 * bloomFlash + 0.07 * liftFlash + 0.04 * kick + breath;
   let pt = SCENE_PROF.on ? performance.now() : 0;
@@ -2470,7 +2521,7 @@ function renderStory(t, view, grid, fx, ia, bgx) {
   pt = scMark('resolve', pt);
 
   const dpr = view.R.dpr || 1;
-  const shk = 3 * dpr * bloomFlash * bloomFlash;
+  const shk = PREFS.reducedMotion ? 0 : 3 * dpr * bloomFlash * bloomFlash;
   out.shake[0] = Math.round(shk * Math.sin(t * 83));
   out.shake[1] = Math.round(shk * Math.cos(t * 71));
   out.glow = (SC_GLOW(ts) + 0.25 * bloomFlash + 0.12 * liftFlash) * vis * SCENE_TUNE.glowK;
@@ -2482,7 +2533,7 @@ const FONT = "Consolas, 'Cascadia Mono', 'SF Mono', Menlo, 'DejaVu Sans Mono', '
 const R = {
   W: 1, H: 1, CW: 4, CH: 6, cols: 1, rows: 1, offX: 0, offY: 0, fontPx: 10, dpr: 1, cssW: 1, cssH: 1,
   gl: null, glBuf: null, glTex: null, glU: null, glData: new Float32Array(7),
-  slotsX: 1, slotMax: 1, slotUsed: 0, slotMap: new Map(), noGL: false,
+  slotsX: 1, slotMax: 1, slotUsed: 0, slotMap: new Map(), noGL: false, glCtx: null, fontOverride: 0,
 };
 let bgc, bg, cv, ctx, glc, fxc, fx, lyc, ly, atlas, actx, glowA, gA, glowB, gB;
 
@@ -2497,13 +2548,19 @@ function initRender(opts) {
   glowB = document.createElement('canvas'); gB = glowB.getContext('2d');
   R.noGL = !!(opts && opts.noGL);
   R.gl = R.noGL ? null : glInit();
+  glc.addEventListener('webglcontextlost', ev => { ev.preventDefault(); R.gl = null; resizeRender(R.cssW, R.cssH, R.dpr, R.fontOverride); });
+  glc.addEventListener('webglcontextrestored', () => {
+    if (R.noGL || !R.glCtx) return;
+    R.gl = glBuild(R.glCtx) ? R.glCtx : null;
+    resizeRender(R.cssW, R.cssH, R.dpr, R.fontOverride);
+  });
 }
 
 const layers = () => ({ bg, fx, ly, W: R.W, H: R.H, dpr: R.dpr });
 const dims = () => R;
 
 function resizeRender(cssW, cssH, dpr, fontOverride) {
-  R.dpr = dpr; R.cssW = cssW; R.cssH = cssH;
+  R.dpr = dpr; R.cssW = cssW; R.cssH = cssH; R.fontOverride = fontOverride || 0;
   R.W = Math.round(cssW * dpr); R.H = Math.round(cssH * dpr);
   for (const c of [cv, bgc, fxc, lyc]) { c.width = R.W; c.height = R.H; }
   const f = fontOverride || Math.max(6, Math.min(11, Math.sqrt(cssW * cssH / 9500)));
@@ -2559,6 +2616,10 @@ function slotFor(gi, r, g, b) {
   return s;
 }
 
+const BK_STYLE = new Array(1 << 18);
+const q6 = v => (v <= 0 ? 0 : v >= 1 ? 63 : Math.round(v * 63));
+const q6c = n => Math.round(n * 255 / 63);
+
 function flush2d(grid, sx, sy) {
   ctx.globalCompositeOperation = 'source-over';
   ctx.globalAlpha = 1;
@@ -2566,6 +2627,7 @@ function flush2d(grid, sx, sy) {
   const { G, RGB, cols, N } = grid, BG = grid.BG;
   if (!R.cellSlot || R.cellSlot.length < N) R.cellSlot = new Int32Array(N);
   const CS = R.cellSlot;
+  let lastKey = -1;
   for (let pass = 0, gen = -1; pass < 2 && gen !== R.atlasGen; pass++) {
     gen = R.atlasGen;
     for (let i = 0; i < N; i++) if (G[i] >= 0) CS[i] = slotFor(G[i], RGB[i * 3], RGB[i * 3 + 1], RGB[i * 3 + 2]);
@@ -2577,8 +2639,8 @@ function flush2d(grid, sx, sy) {
     const r = (i / cols) | 0, c = i - r * cols;
     const bk = BG ? BG[i] : 0;
     if (bk > 0.01) {
-      const q = v => Math.max(0, Math.min(255, Math.round(v * bk * 255)));
-      ctx.fillStyle = `rgb(${q(RGB[o])},${q(RGB[o + 1])},${q(RGB[o + 2])})`;
+      const key = (q6(RGB[o] * bk) << 12) | (q6(RGB[o + 1] * bk) << 6) | q6(RGB[o + 2] * bk);
+      if (key !== lastKey) { lastKey = key; ctx.fillStyle = BK_STYLE[key] || (BK_STYLE[key] = `rgb(${q6c(key >> 12)},${q6c((key >> 6) & 63)},${q6c(key & 63)})`); }
       ctx.fillRect(R.offX + sx + c * R.CW, R.offY + sy + r * R.CH, R.CW, R.CH);
     }
     const s = CS[i];
@@ -2591,6 +2653,11 @@ function glInit() {
   let g = null;
   try { g = glc.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: true }); } catch (e) { return null; }
   if (!g) return null;
+  R.glCtx = g;
+  return glBuild(g) ? g : null;
+}
+
+function glBuild(g) {
   const VS = `
     attribute vec2 aCell; attribute float aGlyph; attribute vec3 aColor; attribute float aBg;
     uniform vec2 uRes, uCell, uOff; uniform float uPt;
@@ -2635,13 +2702,12 @@ function glInit() {
     for (const n of ['uRes', 'uCell', 'uOff', 'uPt', 'uAtlas', 'uAtlasSize', 'uAtlasCols']) U[n] = g.getUniformLocation(p, n);
     U.aCell = g.getAttribLocation(p, 'aCell'); U.aGlyph = g.getAttribLocation(p, 'aGlyph'); U.aColor = g.getAttribLocation(p, 'aColor'); U.aBg = g.getAttribLocation(p, 'aBg');
     R.glU = U;
-  } catch (e) { return null; }
+  } catch (e) { return false; }
   R.glBuf = g.createBuffer();
   R.glTex = g.createTexture();
   g.enable(g.BLEND);
   g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
-  glc.addEventListener('webglcontextlost', ev => { ev.preventDefault(); R.gl = null; resizeRender(R.cssW, R.cssH, R.dpr); });
-  return g;
+  return true;
 }
 
 function glSetup() {
@@ -2742,15 +2808,19 @@ function timeSource(s, nowS, a) {
 }
 
 const QUALITY = [
-  { SX: 3, SY: 4, lod: 0, reflLod: 2, particles: 1 },
-  { SX: 2, SY: 3, lod: 1, reflLod: 2, particles: 0.7 },
-  { SX: 2, SY: 2, lod: 2, reflLod: 3, particles: 0.45 },
+  { SX: 3, SY: 4, lod: 0, particles: 1 },
+  { SX: 2, SY: 3, lod: 1, particles: 0.7 },
+  { SX: 2, SY: 2, lod: 2, particles: 0.45 },
 ];
 
+const Q_DOWN_MS = 22, Q_UP_MS = 8, Q_UP_N = 150;
+
 function qualityStep(level, hist) {
-  if (hist.length < 40 || level >= QUALITY.length - 1) return level;
+  if (hist.length < 40) return level;
   const med = [...hist].sort((x, y) => x - y)[hist.length >> 1];
-  return med > 33 ? level + 1 : level;
+  if (med > Q_DOWN_MS && level < QUALITY.length - 1) return level + 1;
+  if (med < Q_UP_MS && level > 0 && hist.length >= Q_UP_N) return level - 1;
+  return level;
 }
 
 
@@ -2765,10 +2835,10 @@ const PAGE_BG = '#050407';
 const NOTE_LINE = 'bazı çiçekler solmaz, bu da onlardan biri.';
 const POEM_TITLE = 'Solmayan';
 const POEM = `Bütün çiçekler bir gün solar, derler.
-Bunu bilmeyen bir tane var.
+Bunu bilmeyen bir demet var.
 Rengi şaraptan, kadifeden, akşamdan alınmış.
-Bir gece suyun üstünde açtı,
-yansıması da hiç kıpırdamadan durdu yanında.
+Bir gece, karanlığın tam ortasında açtı;
+bir kelebek konup bir süre kaldı yanında.
 
 Toprağı yok, mevsimi yok, vazosu yok.
 Ne zaman bakarsan
@@ -2777,7 +2847,7 @@ ilk açtığı gün gibi duruyor.
 Çünkü bazı şeyler solmaz, Zeynep:
 birini düşünerek seçilmiş bir renk,
 yarıda kalmayan bir şarkı,
-ve senin için açan bu çiçek.`;
+ve senin için açan bu çiçekler.`;
 const NOTE_FADE = 1.6, NOTE_ALPHA = 0.85, POEM_STEP = 0.35;
 if (qs.has('tune')) for (const kv of qs.get('tune').split(',')) {
   const [k, v] = kv.split(':');
@@ -2805,7 +2875,7 @@ function iaFor(t) {
   return { active: true, since: T.end, orbit: endOrbit(), taps: [], idle: t - T.end };
 }
 
-let noteEl = null, noteOp = -1;
+let noteEl = null, noteOp = -1, noteSeen = false;
 function noteAlpha(t) {
   const u = Math.min(1, Math.max(0, (t - T.noteFrom) / NOTE_FADE));
   return NOTE_ALPHA * u * u * (3 - 2 * u);
@@ -2814,6 +2884,8 @@ function setNote(t) {
   if (!noteEl) return;
   const a = Math.round(noteAlpha(t) * 1000) / 1000;
   if (a !== noteOp) { noteOp = a; noteEl.style.opacity = String(a); }
+  const seen = a > 0.05;
+  if (seen !== noteSeen) { noteSeen = seen; noteEl.setAttribute('aria-hidden', seen ? 'false' : 'true'); }
 }
 
 function renderAt(t, iaOverride) {
@@ -2841,20 +2913,45 @@ function buildPoem(box) {
     body.appendChild(el);
   });
 }
-function openPoem(box) {
+let poemBack = null;
+function poemStops(box) {
+  const body = box.querySelector('.body'), x = box.querySelector('#poemx');
+  const scrolls = body.scrollHeight > body.clientHeight + 1;
+  body.tabIndex = scrolls ? 0 : -1;
+  return scrolls ? [x, body] : [x];
+}
+function openPoem(box, back) {
+  poemBack = back || null;
   box.classList.add('on');
   void box.offsetWidth;
   box.classList.add('open');
+  box.querySelector('.body').scrollTop = 0;
+  poemStops(box);
+  try { box.querySelector('#poemx').focus({ preventScroll: true }); } catch (e) { }
 }
 function closePoem(box) {
+  const had = box.classList.contains('on');
   box.classList.remove('open');
   setTimeout(() => { if (!box.classList.contains('open')) box.classList.remove('on'); }, 700);
+  if (had && box.contains(document.activeElement)) {
+    const b = poemBack;
+    if (b && getComputedStyle(b).visibility !== 'hidden') { try { b.focus({ preventScroll: true }); } catch (e) { } }
+    else document.activeElement.blur();
+  }
+}
+function poemKey(box, ev) {
+  if (!box.classList.contains('open')) return;
+  if (ev.key === 'Escape') { ev.preventDefault(); closePoem(box); return; }
+  if (ev.key !== 'Tab') return;
+  const stops = poemStops(box), k = stops.indexOf(document.activeElement);
+  ev.preventDefault();
+  stops[(k + (ev.shiftKey ? stops.length - 1 : 1)) % stops.length].focus({ preventScroll: true });
 }
 
 function buildView() {
   const q = QUALITY[level];
   view = makeView(RD, q.SX, q.SY);
-  view.lod = q.lod; view.reflLod = q.reflLod; view.particles = q.particles; view.q = level;
+  view.lod = q.lod; view.particles = q.particles; view.q = level;
 }
 
 function onResize() {
@@ -2864,12 +2961,9 @@ function onResize() {
   buildView();
 }
 
-function tapToWater(t, cssX, cssY, iaState) {
-  const c = shotCamera(t, viewAspect(view), iaState);
-  const cam = viewCamera(view, c.pos, c.target, c.fov);
+function tapPoint(t, cssX, cssY) {
   const sx = ((cssX * RD.dpr - RD.offX) / RD.CW) * view.SX, sy = ((cssY * RD.dpr - RD.offY) / RD.CH) * view.SY;
-  const hit = rayWater(cam, sx, sy, 0);
-  return { x: hit ? hit.x : null, z: hit ? hit.z : null, t, sx, sy };
+  return { t, sx, sy };
 }
 
 function inkAt(t, iaOverride) {
@@ -2940,7 +3034,7 @@ function selfTest() {
     let ok = project(cam, [-0.03, 1.0, 0.13], o);
     if (ok) {
       const cssX = ((o[0] / view.SX) * RD.CW + RD.offX) / RD.dpr, cssY = ((o[1] / view.SY) * RD.CH + RD.offY) / RD.dpr;
-      const hit = tapToWater(T.end + 1, cssX, cssY, live);
+      const hit = tapPoint(T.end + 1, cssX, cssY);
       ok = Math.abs(hit.sx - o[0]) < 1 && Math.abs(hit.sy - o[1]) < 1;
       live.taps = [hit];
       try { renderAt(T.end + 1.3, live); } catch (e) { fails.push('tapRender: ' + e.message); }
@@ -3002,18 +3096,33 @@ function boot() {
   const audio = document.getElementById('music');
   const noteBtn = document.getElementById('notebtn');
   const poemBox = document.getElementById('poem');
+  const resumeBtn = document.getElementById('resume');
+  const motionQ = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const setMotion = () => {
+    PREFS.reducedMotion = qs.has('calm') || !!(motionQ && motionQ.matches);
+    html.classList.toggle('calm', PREFS.reducedMotion);
+  };
+  setMotion();
+  if (motionQ && motionQ.addEventListener) motionQ.addEventListener('change', setMotion);
   noteEl = document.getElementById('note');
   noteEl.textContent = NOTE_LINE;
   buildPoem(poemBox);
   const stop = ev => ev.stopPropagation();
-  for (const k of ['pointerdown', 'pointermove', 'pointerup', 'wheel']) poemBox.addEventListener(k, stop);
-  poemBox.addEventListener('click', ev => { ev.stopPropagation(); closePoem(poemBox); });
+  for (const k of ['pointerdown', 'pointermove', 'pointerup', 'wheel', 'touchmove']) poemBox.addEventListener(k, stop);
+  poemBox.addEventListener('click', ev => {
+    ev.stopPropagation();
+    const body = poemBox.querySelector('.body');
+    if (ev.target === body && body.scrollHeight > body.clientHeight + 1) return;   // the scrollbar, not a tap
+    closePoem(poemBox);
+  });
+  document.addEventListener('keydown', ev => poemKey(poemBox, ev));
   noteBtn.addEventListener('pointerdown', stop);
-  noteBtn.addEventListener('click', ev => { ev.stopPropagation(); openPoem(poemBox); });
-  if (qs.has('poem')) openPoem(poemBox);
+  noteBtn.addEventListener('click', ev => { ev.stopPropagation(); openPoem(poemBox, noteBtn); });
+  if (qs.has('poem')) openPoem(poemBox, noteBtn);
   if (qs.has('ui')) { hint.classList.add('show'); replayBtn.classList.add('show'); noteBtn.classList.add('show'); }   // layout check in stills
   const coarse = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
   if (coarse) { start.querySelector('.label').textContent = 'dokun'; hint.textContent = 'sürükle · dokun'; }
+  else resumeBtn.textContent = 'tıkla ▶';
   window.__renderAt = t => { renderAt(t); return dims().cols + 'x' + dims().rows; };
   if (TEST || BENCH || REC || STILL !== null) {
     start.classList.add('hide');
@@ -3033,7 +3142,7 @@ function boot() {
   const now = () => performance.now() / 1000;
   const inp = makeInput(document.body, { pitchMin: PITCH_MIN, pitchMax: PITCH_MAX });
   let started = false, clock = { t0: 0, wait: null }, lastT = 0, endDist = 1;
-  let hist = [], lastFrame = 0, hintShown = false;
+  let hist = [], lastFrame = 0, hintShown = false, stallSince = -1, stallShown = false, warm = 0;
   const play = from => {
     try { audio.currentTime = from; } catch (e) { }
     try { const p = audio.play(); if (p && p.catch) p.catch(() => { }); } catch (e) { }
@@ -3047,6 +3156,7 @@ function boot() {
     html.classList.add('ia');
     replayBtn.classList.add('show');
     noteBtn.classList.add('show');
+    if (!hintShown) { hintShown = true; hint.classList.add('show'); }
   };
   const leaveInteractive = () => {
     inp.enabled = false;
@@ -3066,7 +3176,7 @@ function boot() {
     play(0);
   };
   const resume = () => {
-    if (!started || !audio.paused || audio.ended || lastT > T.end - 0.5) return;
+    if (!started || !audio.paused || audio.ended || audio.error || lastT > T.end - 0.5) return;
     play(Math.max(0, lastT));
   };
   start.addEventListener('click', () => {
@@ -3081,7 +3191,9 @@ function boot() {
     } catch (e) { }
   });
   replayBtn.addEventListener('click', ev => { ev.stopPropagation(); begin(); });
-  window.addEventListener('pointerdown', ev => { if (!(ev.target && ev.target.closest && ev.target.closest('button'))) resume(); });
+  window.addEventListener('pointerup', ev => { if (!(ev.target && ev.target.closest && ev.target.closest('button'))) resume(); });
+  resumeBtn.addEventListener('pointerdown', stop);
+  resumeBtn.addEventListener('click', ev => { ev.stopPropagation(); resume(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { lastFrame = 0; resume(); } });
   audio.addEventListener('ended', () => { if (started) clock = timeSource(clock, now(), audio); });
   let resizeQueued = false;
@@ -3107,22 +3219,27 @@ function boot() {
       const dt = lastFrame ? n - lastFrame : 0;
       clock = timeSource(clock, n, audio);
       lastT = n - clock.t0;
-      if (!hintShown && lastT >= T.hint) { hintShown = true; hint.classList.add('show'); }
       if (lastT >= T.end && !ia.active) enterInteractive();
+      const stalled = clock.wait === null && audio.paused && !audio.ended && !audio.error && lastT > 0.3 && lastT < T.end - 0.5;
+      if (!stalled) stallSince = -1; else if (stallSince < 0) stallSince = n;
+      const showStall = stalled && n - stallSince > 0.6;
+      if (showStall !== stallShown) { stallShown = showStall; resumeBtn.classList.toggle('show', showStall); }
       if (ia.active) {
         inputStep(inp, dt);
         ia.orbit = { yaw: inp.yaw, pitch: inp.pitch, dist: inp.dist, target: ia.orbit.target };
         ia.idle = inp.idle;
-        for (const p of takeTaps(inp)) ia.taps.push(tapToWater(lastT, p.x, p.y, ia));
+        for (const p of takeTaps(inp)) ia.taps.push(tapPoint(lastT, p.x, p.y));
         ia.taps = ia.taps.filter(p => lastT - p.t < TAP_LIFE).slice(-TAP_MAX);
         if (inp.used || lastT > T.end + 9) hint.classList.remove('show');
       }
+      const w0 = performance.now();
       renderAt(lastT);
-      if (dt > 0 && dt < 0.25 && lastT > 0.5) {
-        hist.push(dt * 1000);
-        if (hist.length > 90) hist.shift();
+      const work = performance.now() - w0;
+      if (dt > 0 && dt < 0.25 && lastT > 0.5 && document.visibilityState === 'visible' && warm++ > 10) {
+        hist.push(work);
+        if (hist.length > 200) hist.shift();
         const next = qualityStep(level, hist);
-        if (next !== level) { level = next; hist = []; buildView(); }
+        if (next !== level) { level = next; hist = []; warm = 0; buildView(); }
       }
       lastFrame = n;
     }
